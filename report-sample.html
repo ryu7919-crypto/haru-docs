@@ -251,7 +251,7 @@ body.editing #editbar{display:flex}
 .toc .n{font-size:12px;font-weight:800;color:var(--accent2);letter-spacing:.12em}
 .toc h3{font-size:17px;font-weight:900;margin:6px 0 5px}
 .toc p{font-size:13.5px;line-height:1.55;color:var(--muted);font-weight:500}
-@media (max-width:900px){.cond-grid,.toc{grid-template-columns:1fr 1fr}.rank{grid-template-columns:44px 1fr}.rank p{grid-column:2}#dots{display:none}table{font-size:11px}th,td{padding:7px 4px;white-space:normal}.table-card{overflow-x:visible;padding:8px 10px}}
+@media (max-width:900px){.cond-grid,.toc{grid-template-columns:1fr 1fr}.rank{grid-template-columns:44px 1fr}.rank p{grid-column:2}#dots{display:none}table{font-size:11px}th,td{padding:7px 4px;white-space:normal}.table-card{overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch;flex-shrink:0;padding:8px 10px}}
 
 .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
 .vs{padding:26px}
@@ -882,12 +882,27 @@ body.editing #editbar{display:flex}
     var now=Date.now();if(now-wheelLock<950||Math.abs(e.deltaY)<24)return;
     wheelLock=now;go(current+(e.deltaY>0?1:-1));
   },{passive:true});
-  var touchX=null;
-  document.addEventListener("touchstart",function(e){touchX=e.touches[0].clientX;},{passive:true});
+  var touchX=null,touchY=null,touchSkip=false;
+  document.addEventListener("touchstart",function(e){
+    touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;touchSkip=false;
+    if(document.getElementById("sidebar").classList.contains("open")||document.getElementById("sourceDialog").open){touchSkip=true;return;}
+    /* 표 등 가로 스크롤 영역 안에서 시작한 터치는 장 넘기기 대신 그 영역의 스크롤에 맡긴다. */
+    var node=e.target;
+    while(node&&node!==document.body){
+      if(node.nodeType===1){
+        if(node.classList&&node.classList.contains("table-card")){touchSkip=true;break;}
+        if(node.scrollWidth>node.clientWidth+2){
+          var ox=window.getComputedStyle(node).overflowX;
+          if(ox==="auto"||ox==="scroll"){touchSkip=true;break;}
+        }
+      }
+      node=node.parentNode;
+    }
+  },{passive:true});
   document.addEventListener("touchend",function(e){
-    if(touchX===null||editing)return;
-    var dx=e.changedTouches[0].clientX-touchX;
-    if(Math.abs(dx)>56)go(current+(dx<0?1:-1));
+    if(touchX===null||editing||touchSkip){touchX=null;return;}
+    var dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;
+    if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy))go(current+(dx<0?1:-1));
     touchX=null;
   },{passive:true});
   /* parallax + tilt */
