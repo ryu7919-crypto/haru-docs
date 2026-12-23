@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="night">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>경영학과 실속 비교</title>
+<style>
+*{box-sizing:border-box}html[data-saved="true"] [data-edit-ui]{display:none!important}
+body{margin:0;font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;background:#071230;color:#fff;overflow:hidden}
+body.day{background:#eef2f8;color:#0a1a40}
+#progress{position:fixed;top:0;left:0;height:6px;background:#ffcd00;z-index:50;transition:width .4s}
+.slide{position:absolute;inset:0;padding:64px 7vw 90px;display:none;overflow-y:auto;scrollbar-width:thin}
+.slide.active{display:block}
+.slide::before{content:"";position:fixed;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(0,220,235,.28),transparent 70%);right:-160px;top:-160px;transform:translate(var(--px,0),var(--py,0));pointer-events:none}
+h1{font-size:clamp(44px,7vw,92px);line-height:1.08;text-wrap:balance;margin:.2em 0}
+h2{font-size:clamp(34px,5vw,64px);line-height:1.15;text-wrap:balance;margin:.2em 0 .4em}
+p,li{font-size:clamp(17px,2vw,23px);line-height:1.65}
+.badge{display:inline-block;background:#ffcd00;color:#0a1a40;font-weight:800;border-radius:999px;padding:8px 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:28px 0}
+.card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:24px;transition:transform .25s;transform-style:preserve-3d}
+body.day .card{background:#fff;border-color:#d5deee;box-shadow:0 10px 30px rgba(10,26,64,.08)}
+.big{font-size:clamp(36px,4.5vw,58px);font-weight:900;color:#ffcd00}
+body.day .big{color:#0b4fa2}.cyan{color:#00dceb}body.day .cyan{color:#007b8a}
+.bar-row{margin:18px 0}.bar-label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px}
+.bar{height:26px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#00dceb,#ffcd00);border-radius:999px}
+table{width:100%;border-collapse:collapse;font-size:clamp(15px,1.8vw,20px)}
+th,td{padding:12px;border-bottom:1px solid rgba(140,160,200,.35);text-align:left}
+.src{opacity:.75;font-size:15px;margin-top:22px}
+nav{position:fixed;bottom:22px;left:0;right:0;display:flex;justify-content:center;gap:10px;align-items:center;z-index:40}
+button{border:0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;background:#ffcd00;color:#0a1a40}
+.dot{width:12px;height:12px;padding:0;background:#8aa3cc}.dot.on{background:#ffcd00;transform:scale(1.35)}
+#tools{position:fixed;top:18px;right:18px;display:flex;gap:8px;z-index:60;flex-wrap:wrap;justify-content:flex-end}
+#tools button{background:rgba(255,255,255,.92)}
+#page{position:fixed;bottom:24px;right:26px;font-weight:800;z-index:40}
+#sidebar,#modal{position:fixed;top:0;right:0;height:100%;width:min(430px,92vw);background:#0d2150;color:#fff;z-index:70;padding:34px;transform:translateX(105%);transition:transform .35s;overflow-y:auto;box-shadow:-20px 0 50px rgba(0,0,0,.35)}
+#sidebar.open,#modal.open{transform:none}
+#modal{left:50%;right:auto;top:50%;height:auto;max-height:86vh;width:min(720px,94vw);border-radius:24px;transform:translate(-50%,-50%) scale(.96);opacity:0;pointer-events:none}
+#modal.open{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+[contenteditable="true"]{outline:2px dashed #ffcd00;outline-offset:4px}
+@media print{body{overflow:visible;background:#fff;color:#000}nav,#tools,#page,#progress,#sidebar,#modal{display:none!important}.slide{position:relative;display:block!important;page-break-after:always;overflow:visible;padding:40px}.card{border:1px solid #ccc;background:#fff}.big{color:#000}}
+#editBtn{display:none !important}
+</style><script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div id="progress"></div>
+<div id="tools" data-edit-ui>
+<button onclick="toggleTheme()">낮↔밤</button><button onclick="openSidebar()">세부 내용</button>
+<button onclick="openModal()">출처</button><button onclick="toggleEdit()" id="editBtn">수정모드</button>
+<button onclick="saveHtml()">저장(발표용 HTML)</button>
+</div>
+
+<section class="slide" data-detail="표지|경영학은 개설 규모가 가장 큰 소계열 중 하나입니다. 같은 이름이라도 모집 단위와 세부전공이 대학마다 다릅니다.|대학알리미 2026 공시">
+<span class="badge">대학 실속 비교 · 학과별 시리즈</span>
+<h1>경영학과<br><span class="cyan">실속 비교</span></h1>
+<p>112곳이 뽑는 학과, 취업률 70.2%의 분모를 확인합니다.</p>
+<div class="grid"><div class="card"><div class="big"><span data-count="112">0</span>곳</div><p>개설 대학 (학과·전공 193개)</p></div>
+<div class="card"><div class="big"><span data-count="12741">0</span>명</div><p>정원내 모집</p></div>
+<div class="card"><div class="big">70.2%</div><p>취업률 (계열 합산)</p></div></div>
+<p class="src">출처 배지: 대학알리미 2026 공시 · 한국교육개발원 졸업 후 상황(2024-12-31 조사) · 수정일 2026-12-21</p>
+</section>
+
+<section class="slide" data-detail="결론 먼저|규모는 크고 취업률은 평균 이상이지만, 대학별·세부전공별 격차가 실속을 가릅니다.|대학알리미 2026 공시, 교육부 2024 졸업자 취업통계">
+<h2>결론 먼저</h2>
+<div class="grid">
+<div class="card"><h3>규모</h3><p>112곳·193개 전공에서 12,741명을 모집합니다. 선택지는 넓지만 같은 이름의 비교가 어렵습니다.</p></div>
+<div class="card"><h3>취업</h3><p>계열 합산 취업률 70.2%. 단, 분모는 졸업자가 아닌 취업대상자 28,364명입니다.</p></div>
+<div class="card"><h3>실속</h3><p>등록금보다 세부전공·복수전공·자격 경로가 졸업 후 격차를 만듭니다.</p></div></div>
+<p class="src">기준: 대학알리미 2026 공시 / 취업률 2024-12-31 조사</p></section>
+
+<section class="slide" data-detail="개설 규모|표준분류 인문사회계열 › 경영·경제 › 경영학 기준입니다. 방송통신대·사이버대 등 모집 단위 차이를 확인하세요.|대학알리미 학과별 공시 2026">
+<h2>얼마나 많이 뽑나</h2>
+<div class="grid"><div class="card"><div class="big">112곳</div><p>4년제 개설 대학</p></div>
+<div class="card"><div class="big">193개</div><p>학과·전공 수</p></div>
+<div class="card"><div class="big">151,826명</div><p>지원자</p></div>
+<div class="card"><div class="big">97.5%</div><p>충원율 (입학 12,417명)</p></div></div>
+<p>학과별 경쟁률 중앙값은 7.8:1로, 전체 경쟁률 11.9:1보다 낮습니다. 인기 대학에 지원이 몰린다는 뜻입니다.</p>
+<p class="src">출처: 대학알리미 학과별 공시 2026 (정원내 모집 기준)</p></section>
+
+<section class="slide" data-detail="경쟁률|전체 경쟁률은 지원자 합계÷모집 합계입니다. 전형별 경쟁률과 다릅니다.|대학알리미 2026 공시">
+<h2>경쟁률 11.9:1의 해석</h2>
+<div class="bar-row"><div class="bar-label"><span>전체 경쟁률</span><span>11.9:1</span></div><div class="bar"><i style="width:100%"></i></div></div>
+<div class="bar-row"><div class="bar-label"><span>학과별 중앙값</span><span>7.8:1</span></div><div class="bar"><i style="width:65.5%"></i></div></div>
+<p>막대는 실제 수치에 비례합니다(11.9 기준). 중앙값이 낮다는 것은 절반의 학과가 7.8:1 이하라는 의미입니다.</p>
+<p class="src">출처: 대학알리미 2026 공시 · 정원내 모집 12,741명에 지원 151,826명</p></section>
+
+<section class="slide" data-detail="지역 분포|서울 비중이 3분의 1입니다. 거주지·통학·생활비를 함께 계산하세요.|대학알리미 2026 공시 지역별 정원내 모집">
+<h2>어디에 정원이 몰렸나</h2>
+<div class="bar-row"><div class="bar-label"><span>서울</span><span>4,175명 · 33%</span></div><div class="bar"><i style="width:100%"></i></div></div>
+<div class="bar-row"><div class="bar-label"><span>경기</span><span>1,523명 · 12%</span></div><div class="bar"><i style="width:36.5%"></i></div></div>
+<div class="bar-row"><div class="bar-label"><span>부산</span><span>1,521명 · 12%</span></div><div class="bar"><i style="width:36.4%"></i></div></div>
+<div class="bar-row"><div class="bar-label"><span>대전</span><span>1,053명 · 8%</span></div><div class="bar"><i style="width:25.2%"></i></div></div>
+<p class="src">출처: 대학알리미 2026 공시 · 전체 정원내 모집 12,741명 중 지역별 분포</p></section>
+
+<section class="slide" data-detail="취업률 분모|취업률 = 취업자 ÷ (졸업자 − 진학·입대·취업불가·외국인유학생·제외인정자) × 100. 학과 342개 합산에는 전문대학 동일 명칭 학과가 섞였을 수 있습니다.|한국교육개발원 2024-12-31 조사">
+<h2>취업률 70.2%, 분모는?</h2>
+<div class="grid"><div class="card"><div class="big">36,644명</div><p>졸업자</p></div>
+<div class="card"><div class="big">28,364명</div><p>취업대상자 (분모)</p></div>
+<div class="card"><div class="big">19,914명</div><p>취업자</p></div>
+<div class="card"><div class="big">728명</div><p>진학자</p></div></div>
+<p>19,914 ÷ 28,364 = 70.2%. 학과별 취업률 중앙값은 69.0%입니다. 졸업자 전체를 분모로 쓰면 다른 숫자가 됩니다.</p>
+<p class="src">출처: 한국교육개발원 졸업 후 상황 2024-12-31 조사 · 학과 342개 합산</p></section>
+
+<section class="slide" data-detail="계열 비교|사회계열에는 경영 외에도 행정·법·심리·미디어 등이 포함됩니다. 경영학과만의 수치로 해석하면 안 됩니다.|교육부 2024년도 고등교육기관 졸업자 취업통계 (2025-12-30 발표)">
+<h2>다른 계열과 나란히</h2>
+<table><tr><th>구분</th><th>취업률</th><th>기준</th></tr>
+<tr><td>경영학 (계열 합산)</td><td>70.2%</td><td>2024-12-31 조사, 분모 28,364명</td></tr>
+<tr><td>사회계열 전체</td><td>69.0%</td><td>2024년 졸업자</td></tr>
+<tr><td>고등교육기관 전체</td><td>69.5%</td><td>2024년 졸업자</td></tr>
+<tr><td>일반대학 전체</td><td>62.8%</td><td>2024년 졸업자</td></tr></table>
+<p class="src">출처: 교육부·한국교육개발원 2024년도 졸업자 취업통계 / 경영학 합산은 별도 산식</p></section>
+
+<section class="slide" data-detail="대학별 격차|대학별 수치는 재수록 자료를 참고한 것으로, 지원 전 대학알리미 원표로 반드시 다시 확인하세요. 순위가 아니라 분모·졸업자 규모를 함께 보세요.|교육부 2024 졸업자 취업통계 재수록 자료">
+<h2>대학별 격차가 실속이다</h2>
+<p>재수록 자료 기준 상위권 경영학과 취업률은 70~80%대, 중위권은 60%대로 보고됩니다. 다만 이는 재수록·정리 자료이므로 공식 원표 대조가 필요합니다.</p>
+<div class="grid"><div class="card"><h3>확인법 1</h3><p>대학알리미에서 학과별 취업률과 졸업자 수를 함께 봅니다.</p></div>
+<div class="card"><h3>확인법 2</h3><p>유지취업률로 취업의 지속성을 봅니다.</p></div>
+<div class="card"><h3>확인법 3</h3><p>모집 단위가 학과·학부·단과대 중 무엇인지 확인합니다.</p></div></div>
+<p class="src">주의: 대학별 개별 수치는 재수록 자료 기반이라 이 문서에서는 단정하지 않습니다.</p></section>
+
+<section class="slide" data-detail="세부전공|대학마다 트랙 구성이 다릅니다. 입학 후 전공 선택 방식과 복수전공 가능 여부를 모집요강에서 확인하세요.|각 대학 경영학과 교육과정 안내">
+<h2>세부전공이 진로를 가른다</h2>
+<div class="grid">
+<div class="card"><h3>마케팅</h3><p>브랜드·상품기획·유통·광고</p></div>
+<div class="card"><h3>재무·회계</h3><p>금융기관·기업 재무·회계사·세무사</p></div>
+<div class="card"><h3>인사조직</h3><p>채용·교육·노무·공공기관</p></div>
+<div class="card"><h3>운영·MIS</h3><p>생산·물류·데이터·경영정보</p></div>
+<div class="card"><h3>전략·국제경영</h3><p>기획·컨설팅·창업·글로벌</p></div></div>
+<p class="src">출처: 각 대학 경영학과 전공 안내 (트랙 명칭은 대학마다 다름)</p></section>
+
+<section class="slide" data-detail="전문자격|공인회계사 합격자는 상경계열 비중이 높지만, 경영학과 졸업이 합격을 보장하지 않습니다.|금융위원회·금융감독원 공인회계사시험 발표">
+<h2>자격 경로: 공인회계사</h2>
+<div class="grid"><div class="card"><div class="big">1,150명</div><p>2026년 최종 합격자</p></div>
+<div class="card"><div class="big">4,368명</div><p>2차시험 응시자</p></div>
+<div class="card"><div class="big">26.3%</div><p>합격률 (분모: 응시자)</p></div>
+<div class="card"><div class="big">69.2%</div><p>합격자 중 경상계열 비중</p></div></div>
+<p>2025년에는 1,200명 합격, 합격률 27.9%(응시 4,308명)였습니다. 선발 인원은 해마다 달라집니다.</p>
+<p class="src">출처: 금융위원회 2026년도 제61회 공인회계사시험 최종 합격자 발표</p></section>
+
+<section class="slide" data-detail="등록금|인문사회계열 평균은 경영학과 개별 등록금이 아닙니다. 지원 대학 학과별 금액을 대학알리미에서 확인하세요.|교육부·한국대학교육협의회 2026년 4월 대학정보공시 분석 (전년도 값 포함)">
+<h2>등록금: 전년도 공시로 보기</h2>
+<div class="grid"><div class="card"><div class="big">628.3만원</div><p>인문사회계열 연평균 (2025학년도)</p></div>
+<div class="card"><div class="big">712.3만원</div><p>4년제 전체 연평균 (2025학년도, 192개교)</p></div></div>
+<div class="bar-row"><div class="bar-label"><span>인문사회</span><span>628.3만원</span></div><div class="bar"><i style="width:88.2%"></i></div></div>
+<div class="bar-row"><div class="bar-label"><span>전체 평균</span><span>712.3만원</span></div><div class="bar"><i style="width:100%"></i></div></div>
+<p class="src">출처: 교육부·대교협 2026년 4월 공시 분석에 실린 2025학년도 값 (전년도 공시) · 입학정원 가중평균</p></section>
+
+<section class="slide" data-detail="체크리스트와 출처|최신 모집요강과 대학알리미 공시를 최종 확인하세요. 다음 편은 심리학과입니다.|전체 출처는 출처 모달 참조">
+<h2>지원 전 체크리스트</h2>
+<ul><li>모집 단위(학과·학부·단과대)와 세부전공 선택 방식</li>
+<li>취업률의 분모(취업대상자)와 졸업자 규모</li>
+<li>학과별 등록금과 장학금 (대학알리미)</li>
+<li>복수전공·연계전공 가능 여부와 자격 경로</li>
+<li>지역·통학·생활비까지 포함한 총비용</li></ul>
+<p>다음 편 예고: 심리학과 실속 비교</p>
+<p class="src">자료: 하루 한컷 · 공공데이터 기반 대학 실속 비교 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com</p>
+<p class="src">수정일 2026-12-21</p></section>
+
+<aside id="sidebar" data-edit-ui><button onclick="closeSidebar()">닫기</button><div id="sideBody"></div></aside>
+<div id="modal" data-edit-ui><button onclick="closeModal()">닫기</button><h3>출처와 기준</h3>
+<ul>
+<li>대학알리미 학과별 공시 2026: 개설 112곳, 학과·전공 193개, 정원내 모집 12,741명, 지원 151,826명, 경쟁률 11.9:1, 중앙값 7.8:1, 충원율 97.5%, 지역별 정원</li>
+<li>한국교육개발원 졸업 후 상황 2024-12-31 조사: 졸업자 36,644명, 취업자 19,914명, 취업대상자(분모) 28,364명, 취업률 70.2%, 학과 342개 합산 (전문대학 동일 명칭 학과가 섞였을 수 있음)</li>
+<li>교육부 2024년도 고등교육기관 졸업자 취업통계 (2025-12-30 발표): 전체 69.5%, 사회계열 69.0%, 일반대학 62.8%</li>
+<li>교육부·한국대학교육협의회 2026년 4월 대학정보공시 분석: 2025학년도 인문사회 628.3만원, 전체 712.3만원 (192개교, 전년도 공시 값)</li>
+<li>금융위원회 2026년도 제61회 공인회계사시험: 합격 1,150명, 응시 4,368명, 합격률 26.3%, 경상계열 69.2%</li>
+<li>대학별 경영학과 취업률 격차 서술은 재수록 자료 참고로, 개별 수치는 단정하지 않았습니다.</li>
+</ul><p>공개 통계와 공시 자료를 바탕으로 정리한 일반 정보입니다. 최신 모집요강과 공시를 꼭 확인하세요.</p></div>
+
+<nav data-edit-ui><button onclick="move(-1)">이전</button><span id="dots"></span><button onclick="move(1)">다음</button></nav>
+<div id="page"></div>
+<script>
+let cur=0,editing=false;const slides=[...document.querySelectorAll('.slide')];
+const dots=document.getElementById('dots');
+slides.forEach((_,i)=>{let b=document.createElement('button');b.className='dot';b.onclick=()=>go(i);dots.appendChild(b)});
+function countUp(el){let t=+el.dataset.count,s=performance.now();function f(n){let p=Math.min((n-s)/900,1);el.textContent=Math.round(t*p).toLocaleString();if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));
+document.getElementById('progress').style.width=((cur+1)/slides.length*100)+'%';
+document.getElementById('page').textContent=(cur+1)+' / '+slides.length;
+slides[cur].querySelectorAll('[data-count]').forEach(countUp);slides[cur].scrollTop=0}
+function move(d){if(!editing)go(cur+d)}
+addEventListener('keydown',e=>{if(editing)return;if(['ArrowRight','PageDown',' '].includes(e.key))move(1);if(['ArrowLeft','PageUp'].includes(e.key))move(-1)});
+let wheelLock=false;
+addEventListener('wheel',e=>{if(editing||wheelLock)return;let s=slides[cur];
+let canDown=s.scrollTop+s.clientHeight<s.scrollHeight-4,canUp=s.scrollTop>4;
+if(e.deltaY>30&&!canDown){wheelLock=true;move(1);setTimeout(()=>wheelLock=false,700)}
+if(e.deltaY<-30&&!canUp){wheelLock=true;move(-1);setTimeout(()=>wheelLock=false,700)}},{passive:true});
+let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)move(dx<0?1:-1)},{passive:true});
+addEventListener('mousemove',e=>{if(editing)return;document.documentElement.style.setProperty('--px',(e.clientX/innerWidth-.5)*30+'px');document.documentElement.style.setProperty('--py',(e.clientY/innerHeight-.5)*30+'px')});
+document.querySelectorAll('.card').forEach(c=>{c.addEventListener('mousemove',e=>{let r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateX(${-(e.clientY-r.top)/r.height*6+3}deg) rotateY(${(e.clientX-r.left)/r.width*6-3}deg)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
+function toggleTheme(){document.body.classList.toggle('day')}
+function openSidebar(){let [t,b,s]=slides[cur].dataset.detail.split('|');document.getElementById('sideBody').innerHTML=`<h3>${t}</h3><p>${b}</p><p class="src">출처: ${s}</p>`;document.getElementById('sidebar').classList.add('open')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open')}
+function openModal(){document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function toggleEdit(){editing=!editing;document.getElementById('editBtn').textContent=editing?'수정 종료':'수정모드';
+document.querySelectorAll('h1,h2,h3,p,li,td,.big').forEach(el=>el.contentEditable=editing)}
+function saveHtml(){let clone=document.documentElement.cloneNode(true);clone.setAttribute('data-saved','true');
+clone.querySelectorAll('[data-edit-ui]').forEach(e=>e.remove());
+clone.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
+clone.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('active',i===0));
+let blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'});let a=document.createElement('a');
+a.href=URL.createObjectURL(blob);a.download='경영학과-실속비교-발표용.html';a.click()}
+go(0);
+</script></body></html>
