@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="night">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI·데이터학과 실속 비교</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow:hidden;background:#071230;color:#fff}
+html[data-theme=day] body{background:#eef3fb;color:#10204a}
+#progress{position:fixed;top:0;left:0;height:5px;background:linear-gradient(90deg,#ffcd00,#00dceb);z-index:60;transition:width .35s}
+.deck{position:relative;width:100vw;height:100dvh}
+.slide{position:absolute;inset:0;padding:64px 72px 92px;opacity:0;pointer-events:none;transform:translateX(40px);transition:.45s;overflow-y:auto;background:radial-gradient(700px 420px at 88% -10%,rgba(0,180,220,.35),transparent 60%),radial-gradient(600px 400px at -10% 110%,rgba(255,205,0,.18),transparent 60%),linear-gradient(160deg,#071230,#102a60)}
+html[data-theme=day] .slide{background:radial-gradient(700px 420px at 88% -10%,rgba(0,180,220,.22),transparent 60%),linear-gradient(160deg,#f4f8ff,#dfeaff)}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+.kicker{display:inline-block;background:#ffcd00;color:#0a1a40;font-weight:800;padding:8px 18px;border-radius:999px;font-size:15px}
+h1{font-size:clamp(44px,6.2vw,84px);line-height:1.12;margin:26px 0 18px;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,58px);line-height:1.18;margin:20px 0 16px;text-wrap:balance}
+.lead{font-size:clamp(18px,2vw,25px);line-height:1.55;opacity:.92;max-width:1050px}
+.hl{color:#ffcd00}html[data-theme=day] .hl{color:#b88600}.cy{color:#00dceb}html[data-theme=day] .cy{color:#0077a8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:30px}
+.card{background:rgba(238,242,248,.96);color:#0a1a40;border-radius:22px;padding:26px;transition:transform .2s;transform-style:preserve-3d;cursor:pointer}
+.card .big{font-size:clamp(36px,4vw,56px);font-weight:900;line-height:1.05}
+.card .small{margin-top:10px;font-size:16px;line-height:1.45;color:#465a82}
+.panel{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:26px;margin-top:24px;line-height:1.65;font-size:18px}
+html[data-theme=day] .panel{background:rgba(255,255,255,.75);border-color:#c4d4f2}
+table{width:100%;border-collapse:collapse;margin-top:22px;font-size:17px;background:rgba(255,255,255,.08);border-radius:16px;overflow:hidden}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid rgba(255,255,255,.16)}
+html[data-theme=day] th,html[data-theme=day] td{border-color:#c4d4f2}
+.bar-row{display:grid;grid-template-columns:150px 1fr 110px;gap:14px;align-items:center;margin:14px 0;font-size:17px}
+.bar{height:26px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#00dceb,#ffcd00)}
+.src{margin-top:22px;font-size:14px;opacity:.78;line-height:1.55}
+.badge{display:inline-block;margin-top:22px;padding:10px 16px;border:1px solid rgba(255,255,255,.4);border-radius:999px;font-size:14px}
+ul{line-height:1.75;font-size:19px;padding-left:22px}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:14px 22px;z-index:50;background:linear-gradient(transparent,rgba(0,0,0,.35))}
+html[data-theme=day] .nav{background:linear-gradient(transparent,rgba(255,255,255,.7))}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:#ffcd00;color:#0a1a40}
+button.ghost{background:rgba(255,255,255,.16);color:inherit;border:1px solid rgba(255,255,255,.35)}
+#dots{display:flex;gap:8px;margin:0 auto}.dot{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer;padding:0}
+html[data-theme=day] .dot{background:#9db4dd}.dot.on{background:#ffcd00;transform:scale(1.25)}
+#pageNum{font-weight:800;min-width:64px;text-align:right}
+#sidebar{position:fixed;top:0;right:0;height:100dvh;width:min(420px,92vw);background:#0c1d47;color:#fff;z-index:70;transform:translateX(105%);transition:.35s;padding:34px;overflow-y:auto;box-shadow:-12px 0 40px rgba(0,0,0,.4)}
+#sidebar.open{transform:none}#sidebar h3{font-size:28px;line-height:1.3}#sidebar p,#sidebar li{line-height:1.65}
+#modal{position:fixed;inset:0;background:rgba(0,0,10,.62);z-index:80;display:none;align-items:center;justify-content:center;padding:24px}
+#modal.open{display:flex}.modal-box{background:#fff;color:#10204a;max-width:820px;max-height:86dvh;overflow-y:auto;border-radius:24px;padding:34px;line-height:1.65}
+.brand{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.3);font-size:16px;line-height:1.6}
+[contenteditable=true]{outline:2px dashed #ffcd00;outline-offset:3px}
+html[data-saved="true"] [data-edit-ui]{display:none!important}
+@media(max-width:760px){.slide{padding:40px 24px 96px}.bar-row{grid-template-columns:96px 1fr 84px;font-size:15px}}
+@page{size:A4 landscape;margin:0}
+@media print{body{overflow:visible}.nav,#sidebar,#modal,#progress{display:none!important}.deck{height:auto}.slide{position:relative;opacity:1!important;pointer-events:auto;transform:none;width:297mm;height:210mm;page-break-after:always;overflow:hidden;padding:14mm 16mm}}
+#editBtn{display:none !important}
+</style>
+<script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div id="progress"></div>
+<main class="deck" id="deck">
+
+<section class="slide active" data-title="표지" data-detail="AI 특화 학과를 컴퓨터공학과와 구분해, 공시 분류 기준으로 규모·경쟁률·취업률을 비교합니다.|핵심: 42곳·2,522명·경쟁률 10.3:1·취업률 합산 75.3%|출처: 대학알리미 2026 공시, 교육부">
+<span class="kicker">대학 실속 비교 · 학과별 시리즈</span>
+<h1>AI·데이터학과<br><span class="hl">실속 비교</span></h1>
+<p class="lead">학과 이름은 화려한데, 실제 규모와 졸업 지표는 어떨까요?<br>인공지능공학 소계열 공시로 숫자를 확인합니다.</p>
+<div class="grid">
+<div class="card"><div class="big"><span class="count" data-to="42">0</span>곳</div><div class="small">개설 4년제 대학 (학과·전공 50개)</div></div>
+<div class="card"><div class="big"><span class="count" data-to="2522">0</span>명</div><div class="small">정원내 모집 인원</div></div>
+<div class="card"><div class="big"><span class="count" data-to="10.3" data-dec="1">0</span>:1</div><div class="small">전체 경쟁률 (지원 26,100명)</div></div>
+<div class="card"><div class="big"><span class="count" data-to="75.3" data-dec="1">0</span>%</div><div class="small">취업률 합산 (학과 18개)</div></div>
+</div>
+<div><span class="badge">출처: 대학알리미 2026 공시 · 교육부 · 수정일 2026-12-21</span></div>
+</section>
+
+<section class="slide" data-title="결론 먼저" data-detail="이름보다 공시 분류와 교육과정을 봐야 합니다.|신설 학과가 많아 졸업 지표가 쌓인 기간이 짧습니다.|취업률은 분모(취업대상자)를 함께 확인하세요.">
+<span class="kicker">결론 먼저</span><h2>이름보다 <span class="hl">분류와 교육과정</span>을 보세요</h2>
+<div class="grid">
+<div class="card"><div class="big">제각각</div><div class="small">인공지능학과·AI융합학과·AI소프트웨어학부 등 학과명이 대학마다 다릅니다.</div></div>
+<div class="card"><div class="big">신설 많음</div><div class="small">최근 늘어난 소계열이라 졸업생 지표가 있는 학과는 일부뿐입니다.</div></div>
+<div class="card"><div class="big">분모 확인</div><div class="small">취업률 75.3%는 졸업자 471명이 아니라 취업대상자 393명이 분모입니다.</div></div>
+</div>
+<p class="src">기준: 대학알리미 학과별 공시 2026, 표준분류 공학계열 › 전기·전자·컴퓨터 › 인공지능공학. 카드를 누르면 세부 내용이 열립니다.</p>
+</section>
+
+<section class="slide" data-title="범위 정의" data-detail="이 자료의 범위는 대학알리미 표준분류 인공지능공학 소계열입니다.|데이터사이언스학과 일부도 이 분류에 포함될 수 있어 학과명을 함께 봐야 합니다.|컴퓨터공학과(전산학·컴퓨터공학 소계열)와는 별도 분류입니다.">
+<span class="kicker">범위 정의</span><h2>무엇을 <span class="cy">AI학과</span>로 셌을까요?</h2>
+<div class="panel"><b>인공지능공학 소계열</b> — 대학알리미 표준분류(공학계열 › 전기·전자·컴퓨터)에 속한 학과만 모았습니다. 4년제 <b>42곳, 학과·전공 50개</b>가 2026 공시에서 정원내 신입생을 뽑았습니다.</div>
+<ul>
+<li>학과명에 AI·인공지능이 있어도 분류가 다르면 이 집계에 없을 수 있습니다.</li>
+<li>가톨릭대 데이터사이언스학과, 한양대 데이터사이언스학부처럼 데이터 학과 일부가 이 소계열에 포함됩니다.</li>
+<li>컴퓨터공학과는 전산학·컴퓨터공학 소계열로 따로 집계되므로 이 편과 겹치지 않습니다.</li>
+</ul>
+<p class="src">출처: 대학알리미 2026 공시(학과별). 분류 기준이 다르면 개설 대학 수가 달라지므로, 다른 집계와 직접 비교하지 마세요.</p>
+</section>
+
+<section class="slide" data-title="규모와 지역" data-detail="서울 비중이 37%로 가장 큽니다.|대전 397명, 경기 340명이 뒤를 잇습니다.|지역별 모집은 정원내 모집 2,522명 기준입니다.">
+<span class="kicker">규모 · 지역</span><h2>정원내 모집 2,522명, <span class="hl">서울이 37%</span></h2>
+<div style="margin-top:28px">
+<div class="bar-row"><span>서울</span><div class="bar"><i style="width:100%"></i></div><b>942명 · 37%</b></div>
+<div class="bar-row"><span>대전</span><div class="bar"><i style="width:42.1%"></i></div><b>397명 · 16%</b></div>
+<div class="bar-row"><span>경기</span><div class="bar"><i style="width:36.1%"></i></div><b>340명 · 13%</b></div>
+<div class="bar-row"><span>강원</span><div class="bar"><i style="width:24.6%"></i></div><b>232명 · 9%</b></div>
+<div class="bar-row"><span>충남</span><div class="bar"><i style="width:14.3%"></i></div><b>135명 · 5%</b></div>
+<div class="bar-row"><span>인천</span><div class="bar"><i style="width:10.7%"></i></div><b>101명 · 4%</b></div>
+</div>
+<p class="src">막대 길이는 서울 942명을 100으로 한 비례입니다. 출처: 대학알리미 2026 공시, 정원내 모집 기준. 그 밖 지역은 충북 90명, 부산·대구·전남광주 각 70~80명 등입니다.</p>
+</section>
+
+<section class="slide" data-title="경쟁률" data-detail="전체 경쟁률 10.3:1, 학과별 중앙값 7.8:1입니다.|모집 인원이 적은 학과는 경쟁률이 크게 흔들립니다.|충원율은 99.9%(입학 2,519명)입니다.">
+<span class="kicker">경쟁률</span><h2>전체 <span class="hl">10.3 : 1</span>, 중앙값은 7.8 : 1</h2>
+<div class="grid">
+<div class="card"><div class="big">26,100명</div><div class="small">정원내 지원자 (모집 2,522명)</div></div>
+<div class="card"><div class="big">99.9%</div><div class="small">충원율 (입학 2,519명)</div></div>
+<div class="card"><div class="big">7.8 : 1</div><div class="small">학과별 경쟁률 중앙값 (50개 학과)</div></div>
+</div>
+<table><tr><th>예시 학과</th><th>정원내 모집</th><th>경쟁률</th></tr>
+<tr><td>서강대 인공지능학과</td><td>29명</td><td>23.5 : 1</td></tr>
+<tr><td>국민대 인공지능학부</td><td>38명</td><td>18.5 : 1</td></tr>
+<tr><td>고려대 인공지능학과</td><td>102명</td><td>14.3 : 1</td></tr>
+<tr><td>인하대 인공지능공학과</td><td>101명</td><td>10.4 : 1</td></tr></table>
+<p class="src">출처: 대학알리미 2026 공시. 경쟁률은 합격선이 아닙니다. 모집이 적은 학과는 지원자 몇 명에도 크게 움직입니다.</p>
+</section>
+
+<section class="slide" data-title="합격선 참고" data-detail="2026학년도 수시 최종등록자 70% 컷(9등급제) 참고값입니다.|대학어디가 공개 결과를 재집계한 자체 정리이므로 공식 합격선 통계가 아닙니다.|전형·반영 방식이 대학마다 다릅니다.">
+<span class="kicker">합격선 참고</span><h2>수시 70% 컷, 상위권은 <span class="hl">1등급대</span></h2>
+<table><tr><th>대학 · 학과</th><th>대표 전형</th><th>모집</th><th>70% 컷</th></tr>
+<tr><td>고려대 인공지능학과</td><td>교과 학교추천</td><td>16명</td><td><b>1.35등급</b></td></tr>
+<tr><td>이화여대 인공지능데이터사이언스학부(자연)</td><td>교과 고교추천</td><td>9명</td><td><b>1.44등급</b></td></tr>
+<tr><td>중앙대 AI학과</td><td>교과</td><td>확인 필요</td><td><b>1.60등급</b></td></tr>
+<tr><td>서울시립대 인공지능학과</td><td>교과 지역균형</td><td>4명</td><td><b>1.76등급</b></td></tr>
+<tr><td>고려대 데이터과학과</td><td>교과 학교추천</td><td>7명</td><td><b>1.35등급</b></td></tr>
+<tr><td>한양대 데이터사이언스학부</td><td>교과 추천형</td><td>7명</td><td><b>1.50등급</b></td></tr></table>
+<p class="src">기준: 2026학년도 최종등록자 학생부 70% 컷, 당시 9등급제. 대학어디가 공개 입시결과를 재집계한 자체 정리(에듀폴리오 등)이며 공식 합격선 통계가 아닙니다. 모집 인원이 적은 전형은 해마다 흔들립니다.</p>
+</section>
+
+<section class="slide" data-title="취업률" data-detail="취업률 합산 75.3% = 취업자 296명 ÷ 취업대상자 393명.|졸업자 471명, 진학자 37명, 학과 18개 합산입니다.|데이터사이언스학과명 기준 재집계는 64.4%(112÷174)로 분모가 다릅니다.">
+<span class="kicker">취업률</span><h2>취업률 합산 <span class="hl">75.3%</span>, 분모를 보세요</h2>
+<div class="bar-row" style="margin-top:30px"><span>인공지능공학</span><div class="bar"><i style="width:75.3%"></i></div><b>75.3%</b></div>
+<div class="bar-row"><span>데이터사이언스*</span><div class="bar"><i style="width:64.4%"></i></div><b>64.4%</b></div>
+<div class="grid">
+<div class="card"><div class="big">296 / 393명</div><div class="small">취업자 ÷ 취업대상자 (졸업자 471명, 진학 37명, 학과 18개)</div></div>
+<div class="card"><div class="big">78.0%</div><div class="small">학과별 취업률 중앙값</div></div>
+<div class="card"><div class="big">112 / 174명</div><div class="small">*데이터사이언스학과명 재집계 (졸업자 207명, 진학률 15.0%)</div></div>
+</div>
+<p class="src">기준: 한국교육개발원 졸업 후 상황 2024-12-31 조사. 취업률 = 취업자 ÷ (졸업자 − 진학·입대·취업불가·외국인유학생·제외인정자) × 100. *는 학과명 기준 재집계값이라 소계열 합산과 직접 비교할 수 없습니다. 신설 학과는 졸업 지표가 아직 없습니다.</p>
+</section>
+
+<section class="slide" data-title="학과 차이" data-detail="AI학과는 모델·알고리즘, 데이터학과는 통계·분석, 컴퓨터공학과는 시스템·소프트웨어 전반이 중심입니다.|대학마다 교육과정이 달라 학과 소개와 교과목 표를 확인해야 합니다.">
+<span class="kicker">학과 차이</span><h2>AI · 데이터 · 컴퓨터공학, <span class="cy">뭐가 다를까?</span></h2>
+<table><tr><th>구분</th><th>중심</th><th>잘 맞는 학생</th></tr>
+<tr><td><b>AI·인공지능학과</b></td><td>머신러닝·딥러닝, 모델 설계와 구현</td><td>수학·프로그래밍을 깊게 파고 싶은 학생</td></tr>
+<tr><td><b>데이터사이언스·빅데이터학과</b></td><td>통계·데이터 분석, 의사결정 지원</td><td>숫자로 문제를 해석하는 데 강한 학생</td></tr>
+<tr><td><b>컴퓨터공학과</b></td><td>운영체제·네트워크·소프트웨어 전반</td><td>진로 선택 폭을 넓게 두고 싶은 학생</td></tr></table>
+<div class="panel">같은 이름이어도 대학마다 교과목 구성이 다릅니다. 학과 소개 페이지의 <b>학년별 교과목 표</b>와 전임교원 구성을 꼭 대조하세요.</div>
+<p class="src">정성 비교입니다. 수치 지표는 앞 장의 공시 기준을 따릅니다.</p>
+</section>
+
+<section class="slide" data-title="2027 신설·증원" data-detail="성균관대 인공지능학과 30명 신설(탐구인재 15·논술 5·정시 다군 10).|건국대 인공지능학과 50명 신설.|주요 10곳 759명 집계는 베리타스알파 전형계획 보도 기준입니다.">
+<span class="kicker">2027학년도 변화</span><h2>신설이 이어집니다, <span class="hl">성균관대·건국대</span></h2>
+<div class="grid">
+<div class="card"><div class="big">30명</div><div class="small">성균관대 인공지능학과 신설 (탐구인재 15 · 논술 수리형 5 · 정시 다군 10)</div></div>
+<div class="card"><div class="big">50명</div><div class="small">건국대 인공지능학과 신설 (컴퓨터공학과 70명과 분리)</div></div>
+<div class="card"><div class="big">759명</div><div class="small">주요 대학 10곳 AI 관련 학과 모집 (수시 413 · 정시 346)</div></div>
+</div>
+<div class="panel">교육부는 2021~2027학년도 7년간 인공지능·반도체·소프트웨어·통신 분야 정원이 <b>약 7,100명</b> 늘었다고 밝혔습니다. 단, 이 수치에는 편입학 여석과 결손 인원 활용분이 포함됩니다.</div>
+<p class="src">출처: 성균관대·건국대 공지, 베리타스알파 2027학년도 전형계획 보도 집계(상위 15개 대학 중 10곳), 교육부 첨단분야 인재양성 발표(2026-07-09). 모집 인원은 모집요강에서 최종 확인하세요.</p>
+</section>
+
+<section class="slide" data-title="등록금" data-detail="2026학년도 공학계열 평균 등록금은 연 767.7만 원입니다.|2027학년도 등록금은 정시 등록기간 전이라 확정 안내 전이므로 전년도 공시를 사용했습니다.|4년 합계는 단순 곱셈 계산값입니다.">
+<span class="kicker">등록금</span><h2>공학계열 평균 <span class="hl">연 767.7만 원</span></h2>
+<div style="margin-top:26px">
+<div class="bar-row"><span>공학</span><div class="bar"><i style="width:100%"></i></div><b>767.7만 원</b></div>
+<div class="bar-row"><span>자연과학</span><div class="bar"><i style="width:95.4%"></i></div><b>732.3만 원</b></div>
+<div class="bar-row"><span>전체 평균</span><div class="bar"><i style="width:94.7%"></i></div><b>727.0만 원</b></div>
+<div class="bar-row"><span>인문사회</span><div class="bar"><i style="width:83.8%"></i></div><b>643.4만 원</b></div>
+</div>
+<div class="panel">공학계열 4년 단순 합계는 <b>약 3,071만 원</b>(767.7만 원 × 4, 직접 계산)입니다. 실제 금액은 대학·학과마다 다릅니다.</div>
+<p class="src">출처: 교육부·한국대학교육협의회 「2026년 4월 대학정보공시 분석 결과」, 2026학년도 4년제 192개교 평균(학생 1인 연간). 2027학년도 등록금은 정시 등록기간 전 확정 안내 전이라 전년도(2026학년도) 공시 자료를 사용했습니다.</p>
+</section>
+
+<section class="slide" data-title="체크리스트" data-detail="지원 전 다섯 가지를 확인하세요.|전임교원, 수학 교과목, 실습 인프라, 졸업 지표, 모집요강입니다.">
+<span class="kicker">지원 전 체크리스트</span><h2>숫자 다음은 <span class="cy">조건 확인</span>입니다</h2>
+<ul>
+<li><b>전임교원</b> — 모집 규모에 비해 소속 전임교수가 충분한지, 겸임 비중은 어떤지</li>
+<li><b>수학·기초 교과목</b> — 선형대수·확률통계·미적분이 교육과정에 있는지</li>
+<li><b>실습 인프라</b> — GPU 서버·연구실 조기 입실·산학 프로젝트 기회</li>
+<li><b>졸업 지표</b> — 신설 학과면 취업률 공시가 있는지, 없으면 그 사실을 알고 지원하는지</li>
+<li><b>모집요강</b> — 전형별 모집 인원·수능 최저·반영 방식 최종 확인</li>
+</ul>
+<p class="src">전임교원 확보는 AI 학과 확산 보도에서 반복 지적된 사항입니다. 대학알리미 교원 지표와 학과 소개를 함께 보세요.</p>
+</section>
+
+<section class="slide" data-title="출처와 한계" data-detail="공식 공시를 우선했고, 재집계·보도 집계는 그렇게 표기했습니다.|확인 못 한 값은 비우거나 확인 필요로 표시했습니다.">
+<span class="kicker">출처 · 한계</span><h2>어디까지가 <span class="hl">공식 숫자</span>일까요?</h2>
+<ul>
+<li><b>대학알리미 2026 공시</b> — 개설 42곳·50개, 모집 2,522명, 지원 26,100명, 경쟁률 10.3:1, 충원율 99.9%</li>
+<li><b>한국교육개발원 졸업 후 상황(2024-12-31)</b> — 취업률 합산 75.3%(296÷393, 학과 18개)</li>
+<li><b>교육부·대교협 2026년 4월 공시 분석</b> — 공학계열 등록금 연 767.7만 원(2026학년도)</li>
+<li><b>재집계·보도 집계 표기</b> — 수시 70% 컷(대학어디가 공개 결과 재집계), 주요 10곳 759명(베리타스알파 전형계획 보도), 데이터사이언스 취업률 64.4%(학과명 재집계)</li>
+<li>확인 못 한 값은 비우거나 ‘확인 필요’로 표시했고, 순위를 매기지 않았습니다.</li>
+</ul>
+<p class="src">수정일 2026-12-21. 지원 전 각 대학 모집요강과 대학알리미 원자료를 확인하세요.</p>
+<div class="brand">자료: 하루 한컷 · 공공데이터 기반 대학 실속 비교 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com</div>
+</section>
+</main>
+
+<aside id="sidebar" aria-label="세부 내용"><button class="ghost" id="sideClose">닫기</button><h3 id="sideTitle"></h3><div id="sideBody"></div></aside>
+<div id="modal"><div class="modal-box"><h3>출처 모달</h3>
+<p>· 대학알리미(academyinfo.go.kr) 학과별 공시 2026 — 인공지능공학 소계열 개설·모집·경쟁률·충원율<br>
+· 한국교육개발원 고등교육기관 졸업자 학과별 졸업 후 상황(2024-12-31 기준) — 취업률 분모·분자<br>
+· 교육부·한국대학교육협의회 「2026년 4월 대학정보공시 분석 결과」 — 2026학년도 계열별 평균 등록금<br>
+· 교육부 첨단분야 인재양성 발표(2026-07-09) — 2021~2027학년도 정원 약 7,100명(편입 여석 등 포함)<br>
+· 성균관대학교·건국대학교 공지 — 2027학년도 인공지능학과 신설 정원<br>
+· 베리타스알파 전형계획 보도 집계, 대학어디가 공개 입시결과 재집계 — 자체·보도 집계로 표기한 참고값</p>
+<button id="modalClose">닫기</button></div></div>
+
+<nav class="nav">
+<button class="ghost" id="prevBtn">이전</button>
+<button class="ghost" id="themeBtn" data-edit-ui>낮/밤</button>
+<button class="ghost" id="srcBtn" data-edit-ui>출처</button>
+<button class="ghost" id="editBtn" data-edit-ui>수정모드</button>
+<button class="ghost" id="saveBtn" data-edit-ui>저장(발표용 HTML)</button>
+<div id="dots"></div><span id="pageNum"></span>
+<button id="nextBtn">다음</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots');
+let cur=0,editing=false;
+slides.forEach((s,i)=>{const d=document.createElement('button');d.className='dot';d.setAttribute('aria-label',(i+1)+'장');d.onclick=()=>go(i);dots.appendChild(d);
+s.querySelectorAll('.card').forEach(c=>{c.addEventListener('click',()=>openSide(i));
+c.addEventListener('mousemove',e=>{if(editing)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`});
+c.addEventListener('mouseleave',()=>c.style.transform='')})});
+function countUp(s){s.querySelectorAll('.count').forEach(el=>{const to=parseFloat(el.dataset.to),dec=+(el.dataset.dec||0),t0=performance.now();
+const tick=t=>{const p=Math.min((t-t0)/900,1);el.textContent=(to*p).toLocaleString('ko-KR',{minimumFractionDigits:dec,maximumFractionDigits:dec});if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur));
+document.getElementById('pageNum').textContent=(cur+1)+' / '+slides.length;
+document.getElementById('progress').style.width=((cur+1)/slides.length*100)+'%';
+slides[cur].scrollTop=0;countUp(slides[cur])}
+document.getElementById('prevBtn').onclick=()=>go(cur-1);
+document.getElementById('nextBtn').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(editing)return;if(['ArrowRight','ArrowDown',' '].includes(e.key))go(cur+1);if(['ArrowLeft','ArrowUp'].includes(e.key))go(cur-1);if(e.key==='Escape'){closeSide();modal.classList.remove('open')}});
+let wheelLock=false;
+addEventListener('wheel',e=>{if(editing||wheelLock)return;const s=slides[cur],down=e.deltaY>0;
+const atBottom=s.scrollTop+s.clientHeight>=s.scrollHeight-4,atTop=s.scrollTop<=4;
+if(down&&!atBottom)return;if(!down&&!atTop)return; // 내부 스크롤 끝에 닿을 때만 장 넘김
+wheelLock=true;setTimeout(()=>wheelLock=false,650);go(cur+(down?1:-1))},{passive:true});
+let tx=null;
+addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null||editing)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));tx=null},{passive:true});
+addEventListener('mousemove',e=>{if(editing)return;const x=(e.clientX/innerWidth-.5)*14,y=(e.clientY/innerHeight-.5)*10;
+slides[cur].style.backgroundPosition=`${x}px ${y}px,${-x}px ${-y}px,0 0`});
+const sidebar=document.getElementById('sidebar'),modal=document.getElementById('modal');
+function openSide(i){const s=slides[i];document.getElementById('sideTitle').textContent=s.dataset.title;
+document.getElementById('sideBody').innerHTML='<ul>'+(s.dataset.detail||'').split('|').map(t=>'<li>'+t+'</li>').join('')+'</ul>';sidebar.classList.add('open')}
+function closeSide(){sidebar.classList.remove('open')}
+document.getElementById('sideClose').onclick=closeSide;
+document.getElementById('srcBtn').onclick=()=>modal.classList.add('open');
+document.getElementById('modalClose').onclick=()=>modal.classList.remove('open');
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.getElementById('themeBtn').onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='day'?'night':'day'};
+document.getElementById('editBtn').onclick=e=>{editing=!editing;e.target.textContent=editing?'수정 종료':'수정모드';
+document.querySelectorAll('h1,h2,.lead,.card .big,.card .small,.panel,li,td').forEach(el=>el.contentEditable=editing)};
+document.getElementById('saveBtn').onclick=()=>{const clone=document.documentElement.cloneNode(true);
+clone.setAttribute('data-saved','true');clone.querySelectorAll('[data-edit-ui]').forEach(el=>el.remove());
+clone.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+clone.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('active',i===0));
+const blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'}),a=document.createElement('a');
+a.href=URL.createObjectURL(blob);a.download='ai-deiteohaggwa-silsog-bigyo.html';a.click();URL.revokeObjectURL(a.href)};
+go(0);
+</script>
+</body>
+</html>
