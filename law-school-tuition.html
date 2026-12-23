@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>법학전문대학원 실속 비교</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap">
+<style>
+:root{
+  --bg:#eef1f6; --stage:#fbfcfe; --ink:#16213a; --sub:#55617a; --line:#d9dfea;
+  --navy:#16294f; --navy2:#1f3a6e; --gold:#b98a2f; --gold-soft:#f3e8cf;
+  --teal:#14707a; --teal-soft:#e0f0f1; --red:#b3402e; --red-soft:#f7e6e2;
+  --card:#ffffff; --card2:#f2f5fa; --shadow:0 24px 60px rgba(18,32,64,.16);
+  --bar-track:#e4e9f2;
+}
+html[data-theme="dark"]{
+  --bg:#0a0f1c; --stage:#10182b; --ink:#edf1fa; --sub:#a7b2c9; --line:#2a3752;
+  --navy:#8fb0e8; --navy2:#b9cdf2; --gold:#d9ae55; --gold-soft:#2e2a1c;
+  --teal:#4fc3cf; --teal-soft:#12303a; --red:#ef8a76; --red-soft:#38211d;
+  --card:#16203a; --card2:#1a2745; --shadow:0 24px 60px rgba(0,0,0,.5);
+  --bar-track:#263453;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  background:var(--bg); color:var(--ink);
+  word-break:keep-all; overflow-wrap:break-word;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  overflow:hidden;
+}
+html[data-saved="true"] [data-edit-ui]{display:none!important}
+button{font:inherit;cursor:pointer;min-height:36px}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+.serif{font-family:"Noto Serif KR",serif}
+
+/* ---------- stage ---------- */
+#viewport{position:fixed;inset:0;display:grid;place-items:center;background:
+  radial-gradient(900px 520px at 12% -10%, color-mix(in srgb,var(--navy) 14%, transparent), transparent 60%),
+  radial-gradient(800px 500px at 105% 110%, color-mix(in srgb,var(--gold) 16%, transparent), transparent 60%),
+  var(--bg)}
+#stage{position:relative;width:min(100vw,177.78vh);height:min(56.25vw,100vh);background:var(--stage);overflow:hidden;box-shadow:var(--shadow)}
+.orb{position:absolute;border-radius:50%;filter:blur(46px);opacity:.5;pointer-events:none;transition:transform .6s ease-out}
+.orb.a{width:340px;height:340px;background:color-mix(in srgb,var(--navy) 26%,transparent);top:-130px;right:-70px}
+.orb.b{width:260px;height:260px;background:color-mix(in srgb,var(--gold) 34%,transparent);bottom:-110px;left:-60px}
+#progress{position:absolute;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--teal));width:0;z-index:40;transition:width .45s ease}
+
+.slide{position:absolute;inset:0;padding:52px 64px 76px;opacity:0;visibility:hidden;transform:translateX(46px) scale(.995);transition:opacity .5s ease,transform .5s ease,visibility .5s;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;display:flex;flex-direction:column}
+.slide.active{opacity:1;visibility:visible;transform:none;z-index:2}
+.slide.prev{transform:translateX(-46px) scale(.995)}
+.kicker{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
+.kicker::after{content:"";height:1px;flex:0 0 44px;background:var(--gold)}
+.slide h2{font-size:clamp(26px,3.4vw,42px);line-height:1.16;font-weight:850;letter-spacing:-.02em}
+.slide h2 em{font-style:normal;color:var(--navy);box-shadow:inset 0 -.34em 0 var(--gold-soft)}
+.lead{margin-top:12px;font-size:clamp(14px,1.35vw,17.5px);line-height:1.55;color:var(--sub);max-width:62em}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;margin-top:20px}
+.foot-note{margin-top:14px;font-size:12.5px;line-height:1.5;color:var(--sub)}
+.brand-line{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5;color:var(--sub);text-align:center}
+.doc-meta{margin-top:14px;font-size:12px;line-height:1.5;color:var(--sub);text-align:center}
+.source-badge{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 14px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:999px;background:var(--gold-soft);color:var(--ink);font-size:12.5px;font-weight:750;line-height:1.4}
+.source-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);flex:0 0 auto}
+
+/* ---------- components ---------- */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;transition:transform .25s ease,box-shadow .25s ease;will-change:transform}
+.card:hover{box-shadow:0 14px 34px rgba(18,32,64,.13)}
+.card h3{font-size:18px;font-weight:800;margin-bottom:8px}
+.card p{font-size:14.5px;line-height:1.6;color:var(--sub)}
+.card .tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold);margin-bottom:10px}
+.card .tag.teal{background:var(--teal-soft);color:var(--teal)}
+.card .tag.red{background:var(--red-soft);color:var(--red)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;text-align:left}
+.stat .num{font-size:clamp(28px,3vw,40px);font-weight:900;letter-spacing:-.03em;color:var(--navy);line-height:1.05}
+.stat .num small{font-size:.52em;font-weight:800;color:var(--gold)}
+.stat .lab{margin-top:6px;font-size:13.5px;line-height:1.45;color:var(--sub);font-weight:600}
+
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar-row{display:grid;grid-template-columns:104px 1fr 86px;align-items:center;gap:12px;font-size:14px}
+.bar-row .name{font-weight:750;text-align:right}
+.bar-track{height:20px;background:var(--bar-track);border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--navy2),var(--navy));transition:width 1s cubic-bezier(.22,.8,.3,1)}
+.bar-fill.gold{background:linear-gradient(90deg,#d9ae55,var(--gold))}
+.bar-fill.teal{background:linear-gradient(90deg,#2b9aa6,var(--teal))}
+.bar-fill.red{background:linear-gradient(90deg,#cf6a55,var(--red))}
+.slide.active .bar-fill{width:var(--w)}
+.bar-row .val{font-weight:850;font-variant-numeric:tabular-nums}
+.bar-row.dim{color:var(--sub)}
+.bar-row.hl .name{color:var(--gold)}
+
+table.cmp{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+table.cmp th,table.cmp td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);line-height:1.45}
+table.cmp th{background:var(--card2);font-weight:850}
+table.cmp tr:last-child td{border-bottom:none}
+table.cmp td:first-child{font-weight:800;white-space:nowrap}
+
+.callout{display:flex;gap:14px;align-items:flex-start;background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 38%,transparent);border-radius:16px;padding:16px 20px;font-size:15px;line-height:1.6}
+.callout.teal{background:var(--teal-soft);border-color:color-mix(in srgb,var(--teal) 38%,transparent)}
+.callout b{color:var(--navy)}
+.callout .ico{flex:0 0 auto;width:26px;height:26px;margin-top:1px}
+
+ul.check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ul.check li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px 15px 46px;position:relative;font-size:14.5px;line-height:1.55;color:var(--sub)}
+ul.check li b{color:var(--ink);display:block;font-size:15.5px;margin-bottom:2px}
+ul.check li::before{content:"✓";position:absolute;left:15px;top:14px;width:21px;height:21px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center}
+
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700}
+.pill b{color:var(--navy)}
+.pill.gold{background:var(--gold-soft);border-color:transparent}
+
+/* cover */
+.cover{justify-content:center}
+.cover .rule{width:64px;height:4px;background:var(--gold);border-radius:2px;margin:22px 0}
+.cover h1{font-size:clamp(40px,5.6vw,74px);line-height:1.12;font-weight:900;letter-spacing:-.03em}
+.cover h1 .gold{color:var(--gold)}
+.cover .sub{font-size:clamp(16px,1.7vw,21px);line-height:1.6;color:var(--sub);max-width:34em}
+.cover-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px;max-width:980px}
+.scale-ico{position:absolute;right:56px;top:50%;transform:translateY(-54%);width:min(30vw,380px);opacity:.16;pointer-events:none;color:var(--navy)}
+
+/* chrome */
+#chrome{position:absolute;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:10px;padding:14px 22px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.nav-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;display:grid;place-items:center;transition:transform .15s,background .15s}
+.nav-btn:hover{background:var(--card2);transform:translateY(-1px)}
+#dots{display:flex;gap:7px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.dot{width:9px;height:9px;border-radius:99px;border:none;background:var(--line);padding:0;min-height:9px;transition:all .3s}
+.dot.on{width:26px;background:var(--gold)}
+#pageno{font-size:13px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums;min-width:52px;text-align:center}
+.tool-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:750;display:inline-flex;align-items:center;gap:6px}
+.tool-btn:hover{background:var(--card2)}
+.tool-btn.on{background:var(--navy);color:#fff;border-color:transparent}
+html[data-theme="dark"] .tool-btn.on{background:var(--gold);color:#141414}
+#top-tools{position:absolute;top:16px;right:22px;z-index:50;display:flex;gap:8px}
+
+/* sidebar & modal */
+#sidebar{position:absolute;top:0;right:0;bottom:0;width:min(400px,92vw);background:var(--card);border-left:1px solid var(--line);z-index:70;transform:translateX(105%);transition:transform .4s cubic-bezier(.22,.8,.3,1);padding:28px 26px;overflow-y:auto;box-shadow:-20px 0 50px rgba(10,20,45,.18)}
+#sidebar.open{transform:none}
+#sidebar h3{font-size:21px;font-weight:850;line-height:1.35;margin:6px 0 12px}
+#sidebar p,#sidebar li{font-size:14.5px;line-height:1.65;color:var(--sub)}
+#sidebar ul{margin:12px 0;padding-left:18px}
+#sidebar .src{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px}
+#scrim{position:absolute;inset:0;background:rgba(10,18,38,.45);z-index:60;opacity:0;visibility:hidden;transition:.3s}
+#scrim.on{opacity:1;visibility:visible}
+#modal{position:absolute;inset:0;z-index:80;display:grid;place-items:center;padding:22px;visibility:hidden}
+#modal.on{visibility:visible}
+#modal .box{background:var(--card);border-radius:20px;max-width:720px;width:100%;max-height:86%;overflow-y:auto;padding:30px 32px;box-shadow:var(--shadow);transform:translateY(14px);opacity:0;transition:.3s}
+#modal.on .box{transform:none;opacity:1}
+#modal h3{font-size:22px;font-weight:850;margin-bottom:14px}
+#modal li{font-size:14px;line-height:1.65;color:var(--sub);margin-bottom:9px}
+#modal a{color:var(--teal);font-weight:700;word-break:break-all}
+.x-btn{float:right;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:16px}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:16px}
+.tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 18px;font-size:14.5px;font-weight:800;transition:.2s}
+.tab.on{background:var(--navy);border-color:transparent;color:#fff}
+html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
+.tab-panel{display:none}
+.tab-panel.on{display:block;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+[contenteditable="true"]{outline:2px dashed var(--gold);outline-offset:3px;border-radius:6px}
+#edit-bar{position:absolute;top:16px;left:22px;z-index:55;display:none;gap:8px;align-items:center;background:var(--card);border:1px solid var(--gold);border-radius:999px;padding:6px 8px 6px 16px;font-size:13px;font-weight:800;box-shadow:var(--shadow)}
+#edit-bar.on{display:flex}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:760px){
+  #stage{width:100vw;height:100dvh}
+  .slide{padding:64px 20px 150px;overflow-y:auto}
+  .cover{justify-content:flex-start;padding-top:56px}
+  .cover h1{font-size:42px}
+  .cover .rule{margin:14px 0}
+  .cover .sub{font-size:15.5px;line-height:1.5}
+  .cover .stat{padding:13px 15px}
+  .cover .stat .num{font-size:27px}
+  .cover .stat .lab{font-size:12.5px}
+  .cover-stats{margin-top:22px}
+  #dots{gap:5px}
+  .dot{width:7px;height:7px;min-height:7px}
+  .dot.on{width:18px}
+  #pageno{min-width:42px;font-size:12px}
+  .body{justify-content:flex-start}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .g4.keep,.cover-stats{grid-template-columns:1fr 1fr}
+  ul.check{grid-template-columns:1fr}
+  .scale-ico{display:none}
+  .bar-row{grid-template-columns:76px 1fr 70px;font-size:13px}
+  #top-tools{top:12px;right:12px}
+  .tool-btn{padding:7px 11px;font-size:12.5px}
+  #chrome{padding-left:12px;padding-right:12px;gap:6px}
+  table.cmp{font-size:13px}
+  table.cmp th,table.cmp td{padding:10px 11px}
+}
+
+/* ---------- print: 장마다 한 페이지 ---------- */
+@page{size:A4 landscape;margin:0}
+@media print{
+  :root,html[data-theme="dark"]{
+    --bg:#ffffff; --stage:#ffffff; --ink:#16213a; --sub:#55617a; --line:#d9dfea;
+    --navy:#16294f; --navy2:#1f3a6e; --gold:#b98a2f; --gold-soft:#f3e8cf;
+    --teal:#14707a; --teal-soft:#e0f0f1; --red:#b3402e; --red-soft:#f7e6e2;
+    --card:#ffffff; --card2:#f2f5fa; --shadow:none; --bar-track:#e4e9f2;
+  }
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{height:auto;overflow:visible;background:#fff}
+  body{padding-bottom:0}
+  #viewport{position:static;display:block;background:#fff}
+  #stage{width:auto;height:auto;overflow:visible;background:#fff;box-shadow:none}
+  .orb,#progress,#chrome,#top-tools,#edit-bar,#sidebar,#scrim,#modal{display:none!important}
+  .slide{position:relative;inset:auto;height:100vh;padding:40px 56px 44px;opacity:1;visibility:visible;transform:none;overflow:hidden;break-inside:avoid;break-after:page;page-break-after:always}
+  .slide:last-of-type{break-after:auto;page-break-after:auto}
+  .bar-fill{width:var(--w)}
+}
+</style>
+<style>#btn-edit,#edit-bar{display:none !important}</style>
+<script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div id="viewport">
+<div id="stage">
+  <div class="orb a"></div><div class="orb b"></div>
+  <div id="progress"></div>
+
+  <div id="top-tools" data-edit-ui>
+    <button class="tool-btn" id="btn-detail" type="button">세부 내용</button>
+    <button class="tool-btn" id="btn-source" type="button">출처</button>
+    <button class="tool-btn" id="btn-edit" type="button">수정모드</button>
+    <button class="tool-btn" id="btn-theme" type="button" aria-label="낮밤 전환">🌙 밤</button>
+  </div>
+  <div id="edit-bar" data-edit-ui>
+    <span>수정 중 — 제목·본문을 눌러 고치세요</span>
+    <button class="tool-btn on" id="btn-save" type="button">저장(발표용 HTML 다운로드)</button>
+    <button class="tool-btn" id="btn-edit-off" type="button">종료</button>
+  </div>
+
+  <!-- 1 표지 -->
+  <section class="slide cover">
+    <svg class="scale-ico" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+      <circle cx="100" cy="26" r="8"/><path d="M100 34v118M58 52h84M100 152l-26 22h52l-26-22z"/>
+      <path d="M58 52L36 96M58 52l22 44M30 96a28 14 0 0 0 56 0zM142 52l-22 44M142 52l22 44M114 96a28 14 0 0 0 56 0z"/>
+    </svg>
+    <div class="kicker">Law School · 실속 비교 시리즈</div>
+    <h1 data-editable>법학전문대학원<br><span class="gold">실속 비교</span></h1>
+    <div class="rule"></div>
+    <p class="sub" data-editable>전국 25개 로스쿨을 등록금·장학금·변호사시험 합격률·특성화로 비교합니다.
+    이름값이 아니라, <b>3년의 비용과 합격 확률</b>로 고르는 법을 정리했습니다.</p>
+    <div class="cover-stats">
+      <div class="stat"><div class="num"><span data-count="25">0</span><small>개교</small></div><div class="lab">전국 법학전문대학원</div></div>
+      <div class="stat"><div class="num"><span data-count="2000">0</span><small>명</small></div><div class="lab">연간 총 입학정원</div></div>
+      <div class="stat"><div class="num"><span data-count="910">0</span><small>만원</small></div><div class="lab">장학금 차감 후 연평균 실질 등록금(2022년 기준)</div></div>
+      <div class="stat"><div class="num"><span data-count="52.28" data-dec="2">0</span><small>%</small></div><div class="lab">제14회 변호사시험 전체 합격률(2025년)</div></div>
+    </div>
+    <p class="foot-note">기준: 법무부 변호사시험 통계(제14회·2025년, 제15회·2026년 업데이트 병기) · 법학전문대학원협의회 · 법률저널 분석 · 등록금 연평균(표면 약 1,425만원·실질 약 910만원)은 2022년 기준(대학알리미 자료 기반 분석)이며, 2025학년도 표면 등록금 연평균은 1,495만2,946원입니다. 지원 전 모집요강과 대학알리미 공시를 반드시 확인하세요.</p>
+    <div><span class="source-badge">출처: 법무부 변호사시험 통계 · 법학전문대학원협의회 · 대학알리미 공시 기반</span></div>
+  </section>
+
+  <!-- 2 핵심 요약 -->
+  <section class="slide">
+    <div class="kicker">결론 먼저</div>
+    <h2 data-editable>실속의 핵심은 <em>국공립의 비용</em>과 <em>수도권의 합격률</em></h2>
+    <p class="lead" data-editable>어느 한쪽이 정답은 아닙니다. 비용을 줄일수록 합격률 평균은 낮아지고, 합격률이 높은 학교는 입학 문턱과 등록금이 함께 높습니다.</p>
+    <div class="body">
+      <div class="grid g3">
+        <article class="card tilt"><span class="tag">비용</span><h3>국공립이 연 400만~500만원 저렴</h3>
+          <p>장학금을 뺀 실질 등록금은 서울시립대 연 435만원, 충북대 451만원 수준. 사립 상위권은 표면 등록금만 연 1,900만원대입니다. 3년이면 1,200만원 이상 벌어집니다.</p></article>
+        <article class="card tilt"><span class="tag teal">합격률</span><h3>상위 11곳이 모두 수도권</h3>
+          <p>제14회(2025년) 응시자 대비 합격률 상위 11개교가 전부 수도권이었고, 비수도권 최고는 강원대 49.3%였습니다. 서울대 86.7%와 최하위권의 격차는 60%p를 넘습니다.</p></article>
+        <article class="card tilt"><span class="tag red">주의</span><h3>경쟁률이 낮다고 쉬운 게 아닙니다</h3>
+          <p>2027학년도 평균 경쟁률은 4.74:1인데 서울권은 3.43:1로 오히려 낮습니다. 상위권일수록 지원자가 스스로 걸러지는 자기선발 구조이기 때문입니다.</p></article>
+      </div>
+      <div class="callout" style="margin-top:16px">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.5"/></svg>
+        <p data-editable><b>한 줄 요약:</b> 돈이 먼저면 국공립, 합격 확률이 먼저면 수도권 상위권, 지역 정착이 목표면 그 지역 거점 로스쿨이 실속입니다. 장학금 구조 덕분에 실제 부담은 표면 등록금보다 훨씬 낮아질 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 전국 분포와 정원 -->
+  <section class="slide">
+    <div class="kicker">전체 현황</div>
+    <h2 data-editable>25개교, 정원 2,000명 — <em>서울에 절반</em>이 몰려 있습니다</h2>
+    <p class="lead" data-editable>법학전문대학원협의회 구분으로 수도권(강원 포함) 15개교, 지방권 10개교. 서울 소재 12개교의 정원만 1,000명으로 전체의 절반입니다.</p>
+    <div class="body">
+      <div class="grid g4 keep" style="margin-bottom:16px">
+        <div class="stat"><div class="num">12<small>개교 · 1,000명</small></div><div class="lab">서울 소재 (서울대·고려대·연세대 등)</div></div>
+        <div class="stat"><div class="num">3<small>개교 · 140명</small></div><div class="lab">경기·인천·강원 (아주대·인하대·강원대)</div></div>
+        <div class="stat"><div class="num">10<small>개교 · 860명</small></div><div class="lab">지방권 (부산·경북·전남대 등)</div></div>
+        <div class="stat"><div class="num">10 : 15</div><div class="lab">국공립 10개교(890명) : 사립 15개교(1,110명)</div></div>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <h3>정원 규모별 학교</h3>
+          <div class="bars" style="margin-top:12px">
+            <div class="bar-row hl"><span class="name">150명</span><div class="bar-track"><div class="bar-fill gold" style="--w:100%"></div></div><span class="val">서울대</span></div>
+            <div class="bar-row"><span class="name">120명</span><div class="bar-track"><div class="bar-fill" style="--w:80%"></div></div><span class="val">6개교</span></div>
+            <div class="bar-row"><span class="name">100명</span><div class="bar-track"><div class="bar-fill" style="--w:67%"></div></div><span class="val">3개교</span></div>
+            <div class="bar-row"><span class="name">80·70·60명</span><div class="bar-track"><div class="bar-fill teal" style="--w:47%"></div></div><span class="val">6개교</span></div>
+            <div class="bar-row"><span class="name">50·40명</span><div class="bar-track"><div class="bar-fill teal" style="--w:30%"></div></div><span class="val">9개교</span></div>
+          </div>
+          <p style="margin-top:12px">120명: 경북대·고려대·부산대·성균관대·연세대·전남대 / 100명: 이화여대·충남대·한양대</p>
+        </div>
+        <div class="card">
+          <h3>제도 기본값</h3>
+          <p style="margin-bottom:10px"><b style="color:var(--ink)">3년 석사과정</b>을 마쳐야 변호사시험 응시 자격이 생기고, 응시 기회는 졸업 후 5년 안에 5회까지입니다.</p>
+          <p style="margin-bottom:10px"><b style="color:var(--ink)">특별전형</b>으로 입학 정원의 7% 이상을 신체적·경제적·사회적 취약계층에서 의무 선발합니다(2019학년도부터).</p>
+          <p><b style="color:var(--ink)">2027학년도 경쟁률</b> 전국 평균 4.74:1(전년 5.29:1), 사립 5.53:1, 국공립 3.74:1 — 법률저널 분석 기준입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 등록금 -->
+  <section class="slide">
+    <div class="kicker">등록금과 실질 부담</div>
+    <h2 data-editable>표면 등록금보다 <em>장학금 뺀 실질 등록금</em>을 보세요</h2>
+    <p class="lead" data-editable>2022년 기준 분석(대학알리미 자료)에서는 연평균 표면 등록금 약 1,425만원, 장학금을 차감한 실질 등록금 연평균 약 910만원이었습니다. 최신 표면 등록금은 2025학년도 연평균 1,495만2,946원으로 올랐고, 학교 간 격차는 표면보다 실질에서 더 벌어집니다.</p>
+    <div class="body">
+      <div class="grid g2">
+        <div class="card">
+          <h3>연간 표면 등록금 (보도 정리값)</h3>
+          <div class="bars" style="margin-top:14px">
+            <div class="bar-row"><span class="name">고려대</span><div class="bar-track"><div class="bar-fill red" style="--w:100%"></div></div><span class="val">약 1,950만</span></div>
+            <div class="bar-row"><span class="name">연세대</span><div class="bar-track"><div class="bar-fill red" style="--w:99.7%"></div></div><span class="val">약 1,945만</span></div>
+            <div class="bar-row"><span class="name">서울대</span><div class="bar-track"><div class="bar-fill" style="--w:68.2%"></div></div><span class="val">1,330만</span></div>
+            <div class="bar-row"><span class="name">서울시립대</span><div class="bar-track"><div class="bar-fill teal" style="--w:51.5%"></div></div><span class="val">1,004만</span></div>
+            <div class="bar-row"><span class="name">부산대</span><div class="bar-track"><div class="bar-fill teal" style="--w:50.8%"></div></div><span class="val">990만</span></div>
+            <div class="bar-row"><span class="name">충남대</span><div class="bar-track"><div class="bar-fill teal" style="--w:49.4%"></div></div><span class="val">964만</span></div>
+          </div>
+          <p style="margin-top:12px">사립은 대체로 연 1,600만~1,900만원대, 국공립은 900만~1,000만원대입니다.</p>
+        </div>
+        <div class="card">
+          <h3>장학금 차감 후 실질 등록금 (연간)</h3>
+          <div class="bars" style="margin-top:14px">
+            <div class="bar-row hl"><span class="name">서울시립대</span><div class="bar-track"><div class="bar-fill gold" style="--w:44.1%"></div></div><span class="val">435만</span></div>
+            <div class="bar-row hl"><span class="name">충북대</span><div class="bar-track"><div class="bar-fill gold" style="--w:45.7%"></div></div><span class="val">451만</span></div>
+            <div class="bar-row"><span class="name">충남대</span><div class="bar-track"><div class="bar-fill teal" style="--w:58.2%"></div></div><span class="val">574만</span></div>
+            <div class="bar-row"><span class="name">서울대</span><div class="bar-track"><div class="bar-fill" style="--w:89.8%"></div></div><span class="val">885만</span></div>
+            <div class="bar-row"><span class="name">건국대</span><div class="bar-track"><div class="bar-fill" style="--w:99.2%"></div></div><span class="val">978만</span></div>
+            <div class="bar-row"><span class="name">중앙대</span><div class="bar-track"><div class="bar-fill" style="--w:100%"></div></div><span class="val">986만</span></div>
+          </div>
+          <p style="margin-top:12px">실질 등록금 × 3년 단순 계산으로 국공립 약 1,300만~2,700만원, 사립 약 2,900만~4,500만원 수준입니다. 생활비·수험 비용은 별도입니다.</p>
+        </div>
+      </div>
+    </div>
+    <p class="foot-note">실질 등록금은 재학생 전체 평균 장학금을 차감한 값이라 개인이 실제로 내는 체감액이 아닙니다. 소득 구간·성적에 따라 개인 부담은 크게 달라지며, 학교별 금액의 기준 연도·산정 방식도 다를 수 있습니다. 지원 연도의 대학알리미 공시와 모집요강으로 다시 확인하세요.</p>
+  </section>
+
+  <!-- 5 장학금 -->
+  <section class="slide">
+    <div class="kicker">장학금 구조</div>
+    <h2 data-editable>재학생 절반이 장학금, <em>5명 중 1명은 전액 면제</em></h2>
+    <p class="lead" data-editable>로스쿨은 등록금 수입의 30% 이상을 장학금으로 편성하도록 돼 있어, 소득 구간에 따라 실제 부담이 크게 달라집니다.</p>
+    <div class="body">
+      <div class="grid g4 keep" style="margin-bottom:16px">
+        <div class="stat"><div class="num"><span data-count="30">0</span><small>% 이상</small></div><div class="lab">등록금 총액 대비 장학금 편성 기준</div></div>
+        <div class="stat"><div class="num"><span data-count="70">0</span><small>% 이상</small></div><div class="lab">장학금 중 가계(소득연계) 장학 배정 비율</div></div>
+        <div class="stat"><div class="num"><span data-count="310">0</span><small>억원+</small></div><div class="lab">25개교 연간 장학금 총액(협의회)</div></div>
+        <div class="stat"><div class="num"><span data-count="19.11" data-dec="2">0</span><small>%</small></div><div class="lab">등록금 전액 면제 재학생 비율(보도)</div></div>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <h3>소득 구간별 지원 기준 (교육부 기준)</h3>
+          <table class="cmp" style="margin-top:10px">
+            <tr><td>기초생활·소득 1~3구간</td><td>등록금 100% 이상</td></tr>
+            <tr><td>소득 4구간</td><td>등록금 90% 이상</td></tr>
+            <tr><td>소득 5구간</td><td>등록금 80% 이상</td></tr>
+            <tr><td>소득 6구간</td><td>등록금 70% 이상</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3>실속 체크 포인트</h3>
+          <p style="margin-bottom:10px">재학생 약 <b style="color:var(--ink)">50%가 장학금을 수혜</b>하므로, 표면 등록금만 보고 포기할 필요는 없습니다. 본인 소득 구간에서 받을 수 있는 비율을 먼저 계산하세요.</p>
+          <p style="margin-bottom:10px">다만 고소득층(소득 9·10구간) 비율이 <b style="color:var(--ink)">44~45.5%</b>로 보고돼(한국장학재단 국회 제출 자료), 장학금이 닿지 않는 구간에서는 사립 등록금이 그대로 부담이 됩니다.</p>
+          <p>생활비 장학·기숙사·근로장학은 학교마다 다르니 모집요강의 장학 항목을 학교별로 대조하세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 합격률 단년 -->
+  <section class="slide">
+    <div class="kicker">변호사시험 합격률 · 단년</div>
+    <h2 data-editable>제14회 합격률, <em>서울대 86.7%</em>부터 25.7%까지</h2>
+    <p class="lead" data-editable>2025년 제14회 전체 합격률은 52.28%(응시 3,336명 중 1,744명). 졸업예정자(초시) 합격률은 약 75.65%로, 재응시자가 섞인 전체 수치와는 다릅니다.</p>
+    <div class="body">
+      <div class="grid g2">
+        <div class="card">
+          <h3>상위권 (응시자 대비, 제14회)</h3>
+          <div class="bars" style="margin-top:14px">
+            <div class="bar-row hl"><span class="name">서울대</span><div class="bar-track"><div class="bar-fill gold" style="--w:86.7%"></div></div><span class="val">86.7%</span></div>
+            <div class="bar-row"><span class="name">고려대</span><div class="bar-track"><div class="bar-fill" style="--w:75.5%"></div></div><span class="val">75.5%</span></div>
+            <div class="bar-row"><span class="name">중앙대</span><div class="bar-track"><div class="bar-fill" style="--w:73.2%"></div></div><span class="val">73.2%</span></div>
+            <div class="bar-row"><span class="name">연세대</span><div class="bar-track"><div class="bar-fill" style="--w:70.3%"></div></div><span class="val">70.3%</span></div>
+            <div class="bar-row"><span class="name">성균관대</span><div class="bar-track"><div class="bar-fill" style="--w:69.8%"></div></div><span class="val">69.8%</span></div>
+            <div class="bar-row"><span class="name">경희대</span><div class="bar-track"><div class="bar-fill teal" style="--w:66.7%"></div></div><span class="val">66.7%</span></div>
+            <div class="bar-row"><span class="name">이화여대</span><div class="bar-track"><div class="bar-fill teal" style="--w:64.4%"></div></div><span class="val">64.4%</span></div>
+            <div class="bar-row"><span class="name">서강대</span><div class="bar-track"><div class="bar-fill teal" style="--w:60.3%"></div></div><span class="val">60.3%</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:16px">
+            <h3>중·하위권 예시</h3>
+            <div class="bars" style="margin-top:14px">
+              <div class="bar-row"><span class="name">서울시립대</span><div class="bar-track"><div class="bar-fill teal" style="--w:59.5%"></div></div><span class="val">59.5%</span></div>
+              <div class="bar-row"><span class="name">인하대</span><div class="bar-track"><div class="bar-fill teal" style="--w:58.6%"></div></div><span class="val">58.6%</span></div>
+              <div class="bar-row"><span class="name">한양대</span><div class="bar-track"><div class="bar-fill teal" style="--w:57.3%"></div></div><span class="val">57.3%</span></div>
+              <div class="bar-row dim"><span class="name">강원대</span><div class="bar-track"><div class="bar-fill" style="--w:49.3%"></div></div><span class="val">49.3%</span></div>
+              <div class="bar-row dim"><span class="name">부산대</span><div class="bar-track"><div class="bar-fill" style="--w:49.1%"></div></div><span class="val">49.1%</span></div>
+              <div class="bar-row dim"><span class="name">건국대</span><div class="bar-track"><div class="bar-fill red" style="--w:37.2%"></div></div><span class="val">37.2%</span></div>
+              <div class="bar-row dim"><span class="name">원광대</span><div class="bar-track"><div class="bar-fill red" style="--w:30.6%"></div></div><span class="val">30.6%</span></div>
+              <div class="bar-row dim"><span class="name">동아대</span><div class="bar-track"><div class="bar-fill red" style="--w:25.7%"></div></div><span class="val">25.7%</span></div>
+            </div>
+          </div>
+          <div class="callout teal">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 15c4-3 8 2 12-1V5c-4 3-8-2-12 1"/></svg>
+            <p data-editable><b>2026년 제15회 업데이트:</b> 전체 합격률 50.95%(3,364명 중 1,714명), 서울대 85.9%·고려대 72.6%·서강대 71.2%·연세대 69.6% 순이었습니다(법무부 통계, 법률신문 분석).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 누적 합격률 -->
+  <section class="slide">
+    <div class="kicker">변호사시험 합격률 · 누적</div>
+    <h2 data-editable>단년 수치보다 <em>누적 합격률</em>이 실속에 가깝습니다</h2>
+    <p class="lead" data-editable>응시자 대비 합격률은 재응시자(N수생)가 쌓인 학교일수록 낮아 보입니다. 입학한 사람 중 몇 명이 결국 합격했는지를 보는 누적 합격률과 함께 읽어야 합니다.</p>
+    <div class="body">
+      <div class="grid g2">
+        <div class="card">
+          <h3>누적 합격률 (입학인원 대비, 제14회까지)</h3>
+          <div class="bars" style="margin-top:14px">
+            <div class="bar-row hl"><span class="name">서울대</span><div class="bar-track"><div class="bar-fill gold" style="--w:92.67%"></div></div><span class="val">92.67%</span></div>
+            <div class="bar-row"><span class="name">고려대</span><div class="bar-track"><div class="bar-fill" style="--w:89.74%"></div></div><span class="val">89.74%</span></div>
+            <div class="bar-row"><span class="name">연세대</span><div class="bar-track"><div class="bar-fill" style="--w:86.91%"></div></div><span class="val">86.91%</span></div>
+            <div class="bar-row"><span class="name">이화여대</span><div class="bar-track"><div class="bar-fill teal" style="--w:84.03%"></div></div><span class="val">84.03%</span></div>
+            <div class="bar-row"><span class="name">경희대</span><div class="bar-track"><div class="bar-fill teal" style="--w:83.16%"></div></div><span class="val">83.16%</span></div>
+            <div class="bar-row"><span class="name">서강대</span><div class="bar-track"><div class="bar-fill teal" style="--w:82.49%"></div></div><span class="val">82.49%</span></div>
+            <div class="bar-row"><span class="name">영남대</span><div class="bar-track"><div class="bar-fill teal" style="--w:82.30%"></div></div><span class="val">82.30%</span></div>
+            <div class="bar-row dim"><span class="name">부산대</span><div class="bar-track"><div class="bar-fill" style="--w:74.51%"></div></div><span class="val">74.51%</span></div>
+            <div class="bar-row dim"><span class="name">경북대</span><div class="bar-track"><div class="bar-fill" style="--w:73.93%"></div></div><span class="val">73.93%</span></div>
+            <div class="bar-row dim"><span class="name">제주대</span><div class="bar-track"><div class="bar-fill red" style="--w:59.49%"></div></div><span class="val">59.49%</span></div>
+          </div>
+        </div>
+        <div class="grid" style="align-content:start">
+          <article class="card tilt"><span class="tag">읽는 법 1</span><h3>영남대의 반전</h3>
+            <p>단년 합격률은 47.5%로 중위권이지만 누적 합격률은 82.30%로 상위권입니다. 재응시 누적이 단년 수치를 눌러 온 사례입니다.</p></article>
+          <article class="card tilt"><span class="tag teal">읽는 법 2</span><h3>입학 당시 실력이 반영됩니다</h3>
+            <p>합격률 격차에는 교육의 질뿐 아니라 LEET·학부 성적 등 입학 당시 학력 차이가 함께 들어 있습니다. 학교 효과만으로 해석하면 안 됩니다.</p></article>
+          <article class="card tilt"><span class="tag red">읽는 법 3</span><h3>5회 제한의 무게</h3>
+            <p>졸업 후 5년·5회 안에 합격하지 못하면 자격 취득 경로가 닫힙니다. 누적 합격률이 낮은 학교일수록 이 리스크를 비용 절감과 저울질해야 합니다.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 수도권 vs 지방 -->
+  <section class="slide">
+    <div class="kicker">격차 해석</div>
+    <h2 data-editable>수도권 vs 지방, 격차는 <em>실재하지만 이유가 있습니다</em></h2>
+    <p class="lead" data-editable>2026년 제15회 기준 서울 소재 로스쿨 평균 합격률 65.7%, 비서울권 40.5%로 25.2%p 차이가 났습니다(법률신문 분석). 이 숫자를 그대로 학교 서열로 읽으면 놓치는 것이 많습니다.</p>
+    <div class="body">
+      <table class="cmp">
+        <tr><th style="width:20%">구분</th><th>수도권 로스쿨</th><th>지방 로스쿨</th></tr>
+        <tr><td>합격률</td><td>상위권 집중. 제14회 상위 11개교가 모두 수도권</td><td>비수도권 최고 강원대 49.3%(제14회), 누적 기준 영남대 82.30%처럼 반전 사례 존재</td></tr>
+        <tr><td>비용</td><td>사립 비중이 높아 등록금·주거비 부담 큼. 단, 서울시립대 실질 등록금 연 435만원은 예외적 실속</td><td>국공립 거점대가 많아 실질 등록금 낮고 생활비도 상대적으로 저렴</td></tr>
+        <tr><td>진로 접근성</td><td>대형 로펌·기업 법무·공공기관 인턴과 채용 정보에 가깝습니다</td><td>지역 법원·검찰·지자체·지역 로펌 네트워크가 강점. 지역 정착이면 오히려 유리</td></tr>
+        <tr><td>입학 문턱</td><td>서울권 경쟁률 3.43:1로 낮아 보여도 지원자 수준이 높아 실질 문턱은 높음</td><td>경쟁률은 높아도(사립 평균 5.53:1) 지표 조합에 따라 전략적 지원 여지</td></tr>
+      </table>
+      <div class="callout" style="margin-top:16px">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0zM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0z"/></svg>
+        <p data-editable><b>실속 판단:</b> 서울 대형 로펌이 목표면 수도권 상위권의 프리미엄이 값을 합니다. 지역 변호사·공공기관이 목표라면 지방 거점대의 낮은 비용과 지역 네트워크가 더 큰 실속일 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 특성화 -->
+  <section class="slide">
+    <div class="kicker">특성화 분야</div>
+    <h2 data-editable>학교마다 내세우는 <em>특성화 분야</em>가 다릅니다</h2>
+    <p class="lead" data-editable>법학전문대학원협의회 가이드 기준 대표 특성화입니다. 진로 분야가 정해져 있다면 합격률·비용과 함께 이 축을 보세요.</p>
+    <div class="body">
+      <div class="grid g3">
+        <article class="card tilt"><span class="tag">기업 · 금융</span><h3>기업법무 중심</h3>
+          <p>성균관대 기업법무, 경희대 글로벌기업법학, 서강대 기업·금융법, 연세대 글로벌 비즈니스, 아주대 중소기업법무, 부산대 금융·해운통상법</p></article>
+        <article class="card tilt"><span class="tag">국제</span><h3>국제법무 중심</h3>
+          <p>고려대 국제법무(GLP), 한국외대 국제지역법조인, 동아대 국제상거래법, 제주대 국제법무, 전북대 동북아법</p></article>
+        <article class="card tilt"><span class="tag teal">공익 · 인권</span><h3>공익법 중심</h3>
+          <p>한양대 공익인권·거버넌스, 영남대 공익·인권, 전남대 공익법, 이화여대 생명의료·젠더법</p></article>
+        <article class="card tilt"><span class="tag teal">과학기술 · IP</span><h3>기술법 중심</h3>
+          <p>경북대 IT법, 인하대 지적재산권, 충남대 지적재산권법, 충북대 과학기술법, 원광대 의생명</p></article>
+        <article class="card tilt"><span class="tag">지역 · 산업</span><h3>특수 분야 중심</h3>
+          <p>강원대 환경법, 건국대 부동산, 서울시립대 조세법, 중앙대 문화법</p></article>
+        <article class="card tilt"><span class="tag red">주의</span><h3>특성화의 실제 무게</h3>
+          <p>변호사시험 과목이 공통이라 특성화는 교육과정·클리닉·인턴 연계에서 차이가 납니다. 명칭보다 개설 과목과 실습처를 확인하세요.</p></article>
+      </div>
+    </div>
+    <p class="foot-note">특성화 명칭은 협의회 가이드 기준 대표 표기입니다. 학교별 최신 교육과정·특성화 운영은 각 로스쿨 홈페이지에서 확인하세요.</p>
+  </section>
+
+  <!-- 10 목적별 추천 -->
+  <section class="slide">
+    <div class="kicker">목적별 추천</div>
+    <h2 data-editable>목적을 고르면 <em>후보가 좁혀집니다</em></h2>
+    <p class="lead" data-editable>아래 버튼을 눌러 목적별 실속 후보를 확인하세요. 추천은 데이터에 근거한 조건부 제안이며, 입학 가능성은 본인 지표(LEET·학점·영어)에 따라 달라집니다.</p>
+    <div class="body">
+      <div class="tabs" role="tablist">
+        <button class="tab on" type="button" data-tab="cost">비용 최소</button>
+        <button class="tab" type="button" data-tab="pass">합격 확률</button>
+        <button class="tab" type="button" data-tab="small">소형 · 밀착</button>
+        <button class="tab" type="button" data-tab="region">지역 정착</button>
+        <button class="tab" type="button" data-tab="field">특수 분야</button>
+      </div>
+      <div class="tab-panel on" data-panel="cost">
+        <div class="pill-row" style="margin-bottom:14px">
+          <span class="pill gold"><b>서울시립대</b> 실질 연 435만원 · 합격률 59.5%</span>
+          <span class="pill gold"><b>충북대</b> 실질 연 451만원</span>
+          <span class="pill"><b>충남대</b> 실질 연 574만원 · 정원 100명</span>
+          <span class="pill"><b>서울대</b> 실질 연 885만원 · 합격률 86.7%</span>
+        </div>
+        <p style="font-size:15.5px;line-height:1.65;color:var(--sub)">서울시립대는 서울 소재이면서 실질 등록금이 가장 낮고 합격률도 상위권이라 비용 대비 성과가 두드러집니다. 지방 국공립은 생활비까지 낮아 3년 총부담이 가장 적습니다. 소득 구간 장학을 받으면 순위가 달라지니 본인 구간으로 다시 계산하세요.</p>
+      </div>
+      <div class="tab-panel" data-panel="pass">
+        <div class="pill-row" style="margin-bottom:14px">
+          <span class="pill gold"><b>서울대</b> 86.7% · 누적 92.67%</span>
+          <span class="pill"><b>고려대</b> 75.5% · 누적 89.74%</span>
+          <span class="pill"><b>중앙대</b> 73.2% · 정원 50명</span>
+          <span class="pill"><b>연세대</b> 70.3% · 누적 86.91%</span>
+          <span class="pill"><b>성균관대</b> 69.8%</span>
+        </div>
+        <p style="font-size:15.5px;line-height:1.65;color:var(--sub)">합격 확률만 보면 수도권 상위권이 압도적입니다. 다만 입학 문턱이 가장 높고 사립 등록금 부담도 큽니다. 2026년 제15회에서는 서강대(71.2%)가 3위로 올라서는 등 단년 순위는 해마다 움직입니다.</p>
+      </div>
+      <div class="tab-panel" data-panel="small">
+        <div class="pill-row" style="margin-bottom:14px">
+          <span class="pill gold"><b>서강대</b> 정원 40명 · 60.3%→71.2%</span>
+          <span class="pill"><b>중앙대</b> 정원 50명 · 73.2%</span>
+          <span class="pill"><b>경희대</b> 정원 60명 · 66.7%</span>
+          <span class="pill"><b>서울시립대</b> 정원 50명 · 59.5%</span>
+        </div>
+        <p style="font-size:15.5px;line-height:1.65;color:var(--sub)">정원이 작은 학교는 교수·학생 비율과 밀착 지도가 강점인 경우가 많고, 실제로 서강대·중앙대는 소규모 정원에도 상위권 합격률을 기록했습니다. 반면 동문 네트워크의 폭은 대형 학교가 유리합니다.</p>
+      </div>
+      <div class="tab-panel" data-panel="region">
+        <div class="pill-row" style="margin-bottom:14px">
+          <span class="pill gold"><b>영남대</b> 누적 82.30% · 대구</span>
+          <span class="pill"><b>부산대</b> 누적 74.51% · 정원 120명</span>
+          <span class="pill"><b>경북대</b> 누적 73.93% · 정원 120명</span>
+          <span class="pill"><b>강원대</b> 비수도권 단년 1위 49.3%</span>
+          <span class="pill"><b>전남대</b> 정원 120명 · 공익법</span>
+        </div>
+        <p style="font-size:15.5px;line-height:1.65;color:var(--sub)">졸업 후 그 지역에서 개업하거나 공공기관에 들어갈 계획이면, 지역 거점대의 동문·실습 네트워크와 낮은 생활비가 수도권 프리미엄보다 실속일 수 있습니다. 단년 합격률보다 누적 합격률을 기준으로 보세요.</p>
+      </div>
+      <div class="tab-panel" data-panel="field">
+        <div class="pill-row" style="margin-bottom:14px">
+          <span class="pill"><b>조세</b> 서울시립대</span>
+          <span class="pill"><b>IP·기술</b> 인하대 · 충남대 · 충북대 · 경북대</span>
+          <span class="pill"><b>국제</b> 고려대 · 한국외대</span>
+          <span class="pill"><b>공익·인권</b> 한양대 · 영남대 · 전남대</span>
+          <span class="pill"><b>문화·부동산·환경</b> 중앙대 · 건국대 · 강원대</span>
+        </div>
+        <p style="font-size:15.5px;line-height:1.65;color:var(--sub)">분야가 분명하면 특성화 교육과정과 리걸클리닉, 관련 기관 인턴 연계를 확인하세요. 다만 변호사시험 합격이 전제이므로, 특성화만으로 합격률 격차를 상쇄하기는 어렵습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 체크리스트 -->
+  <section class="slide">
+    <div class="kicker">선택 체크리스트</div>
+    <h2 data-editable>지원 전에 이 <em>여섯 가지</em>를 대조하세요</h2>
+    <div class="body">
+      <ul class="check">
+        <li><b>내 지표로 가능한 학교인가</b>LEET·학부 성적·영어 성적과 정성평가 비중은 학교마다 다릅니다. 경쟁률 숫자보다 전년도 입학생 지표 분포를 보세요.</li>
+        <li><b>실질 등록금을 계산했는가</b>표면 등록금에서 본인 소득 구간 장학 비율을 빼고, 생활비·주거비까지 더한 3년 총액을 비교하세요.</li>
+        <li><b>누적 합격률을 봤는가</b>단년 응시자 대비 합격률만으로 판단하지 말고 입학인원 대비 누적 합격률과 초시 합격률을 함께 확인하세요.</li>
+        <li><b>특성화가 진로와 맞는가</b>명칭이 아니라 개설 과목, 리걸클리닉, 인턴·실습 연계 기관을 확인하세요.</li>
+        <li><b>지역 정착 의사가 있는가</b>졸업 후 일할 지역이 정해져 있다면 그 지역 로스쿨의 네트워크 가치가 커집니다.</li>
+        <li><b>모집요강 원문을 확인했는가</b>특별전형 자격, 장학 조건, 졸업 요건은 해마다 바뀝니다. 최종 판단은 지원 연도 모집요강 기준입니다.</li>
+      </ul>
+      <div class="callout teal" style="margin-top:16px">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
+        <p data-editable>비법학사·타 대학 출신을 각각 3분의 1 이상 선발하는 규정이 있어, 학부 전공이 법학이 아니어도 지원할 수 있습니다. 특별전형(정원의 7% 이상)은 취약계층에게 별도 통로가 됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 결론·출처 -->
+  <section class="slide">
+    <div class="kicker">결론</div>
+    <h2 data-editable>가장 비싼 학교가 아니라, <em>내 조건에서 합격 확률이 가장 높은 학교</em></h2>
+    <div class="body">
+      <div class="grid g3" style="margin-bottom:16px">
+        <article class="card tilt"><span class="tag">비용</span><h3>국공립 + 소득연계 장학</h3>
+          <p>서울시립대·충북대처럼 실질 등록금 연 400만원대 학교가 있고, 전액 면제도 재학생의 약 19%에 이릅니다.</p></article>
+        <article class="card tilt"><span class="tag teal">합격</span><h3>수도권 상위권의 확률</h3>
+          <p>서울대 누적 92.67%부터 상위권은 입학하면 대부분 변호사가 됩니다. 그만큼 입학 문턱이 높습니다.</p></article>
+        <article class="card tilt"><span class="tag">지역</span><h3>정착할 곳의 거점대</h3>
+          <p>영남대 누적 82.30%처럼 지방 거점대도 누적 기준으로는 충분히 강합니다. 지역 네트워크까지 더하면 실속이 됩니다.</p></article>
+      </div>
+      <div class="card">
+        <h3>출처와 기준</h3>
+        <p style="line-height:1.75">
+          법무부 변호사시험 통계(제14회 2025년 · 제15회 2026년) · 법학전문대학원협의회 로스쿨 입학 가이드(정원·장학 제도·특성화) ·
+          법률저널 2027학년도 입시 경쟁률 분석 · 법률신문 제15회 합격률 분석 · 등록금 연평균(표면 약 1,425만원·실질 약 910만원)은 2022년 기준 분석, 2025학년도 표면 등록금 연평균은 1,495만2,946원이며, 실질 등록금은 재학생 전체 평균 장학금 차감값이라 개인 체감액이 아닙니다.
+          자세한 링크는 상단 <b style="color:var(--ink)">출처</b> 버튼에서 확인할 수 있습니다. 수치는 기준 연도에 따라 달라지므로 지원 전 모집요강과 대학알리미 공시를 확인하세요.
+        </p>
+      </div>
+    </div>
+    <p class="doc-meta">공시·통계 기준: 법무부 변호사시험 제14회(2025년)·제15회(2026년) · 대학알리미 자료 기반 등록금 분석 2022년 기준, 2025학년도 표면 등록금 병기 · 문서 수정일 2026-12-21</p>
+    <p class="brand-line">자료: 하루 한컷 · 공공데이터 기반 대학 실속 비교 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com</p>
+  </section>
+
+  <!-- chrome -->
+  <div id="chrome" data-edit-ui>
+    <button class="nav-btn" id="btn-prev" type="button" aria-label="이전 장">‹</button>
+    <div id="dots"></div>
+    <span id="pageno">1 / 12</span>
+    <button class="nav-btn" id="btn-next" type="button" aria-label="다음 장">›</button>
+  </div>
+
+  <div id="scrim" data-edit-ui></div>
+  <aside id="sidebar" data-edit-ui aria-label="세부 내용" inert>
+    <button class="x-btn" id="btn-side-close" type="button" aria-label="닫기">✕</button>
+    <div class="kicker" style="margin-bottom:0">세부 내용</div>
+    <h3 id="side-title"></h3>
+    <p id="side-summary"></p>
+    <ul id="side-bullets"></ul>
+    <p class="src" id="side-source"></p>
+  </aside>
+
+  <div id="modal" data-edit-ui role="dialog" aria-label="출처" inert>
+    <div class="box">
+      <button class="x-btn" id="btn-modal-close" type="button" aria-label="닫기">✕</button>
+      <h3>출처</h3>
+      <ul style="margin:0;padding-left:18px">
+        <li>법무부 변호사시험 통계 — 제14회(2025년) 응시 3,336명·합격 1,744명·52.28%, 학교별·누적 합격률의 원자료. 제15회(2026년) 전체 50.95%는 법률신문 분석 기사로 확인: <a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=221838" target="_blank" rel="noopener">lawtimes.co.kr</a></li>
+        <li>법학전문대학원협의회 「2025학년도 로스쿨 입학 가이드」 — 정원 구성, 장학금 제도(등록금 대비 30% 이상, 소득 구간별 기준), 특성화 분야: <a href="https://akls.kr/uploaded/board/reference01/4742fd8f2d42aa5614142dedaf76d83b87ce1.pdf" target="_blank" rel="noopener">akls.kr (PDF)</a></li>
+        <li>법률저널 2027학년도 로스쿨 입시 경쟁률 분석 — 전국 4.74:1, 서울권 3.43:1, 사립 5.53:1, 국공립 3.74:1: <a href="https://www.lec.co.kr/news/articleViewAmp.html?idxno=752876" target="_blank" rel="noopener">lec.co.kr</a></li>
+        <li>등록금·실질 등록금 — 연평균 표면 약 1,425만원·실질 약 910만원은 2022년 기준(대학알리미 자료 기반 분석)이며, 최신 표면 등록금은 2025학년도 연평균 1,495만2,946원입니다. 실질 등록금은 재학생 전체 평균 장학금을 차감한 값이라 개인 체감액이 아닙니다. 학교별 최신 금액은 대학알리미와 각 로스쿨 모집요강에서 확인하세요.</li>
+        <li>고소득층 비율 44~45.5% — 한국장학재단 국회 제출 자료를 인용한 보도 기준.</li>
+      </ul>
+      <p style="font-size:13px;color:var(--sub);line-height:1.6;margin-top:12px">이 문서는 정보 제공용 비교 자료이며, 특정 학교 합격을 보장하지 않습니다. 입시·장학 조건은 해마다 바뀌므로 지원 연도 모집요강이 최종 기준입니다.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var slides=[].slice.call(document.querySelectorAll(".slide"));
+  var dotsBox=document.getElementById("dots")||document.createElement("div");
+  var pageno=document.getElementById("pageno");
+  var progress=document.getElementById("progress");
+  var cur=0, editing=false;
+
+  slides.forEach(function(_,i){
+    var d=document.createElement("button");
+    d.className="dot"; d.type="button";
+    d.setAttribute("aria-label",(i+1)+"번째 장으로 이동");
+    d.addEventListener("click",function(){go(i);});
+    dotsBox.appendChild(d);
+  });
+  var dots=[].slice.call(dotsBox.children);
+
+  function countUp(slide){
+    slide.querySelectorAll("[data-count]").forEach(function(el){
+      if(el.dataset.done) return; el.dataset.done="1";
+      var target=parseFloat(el.dataset.count), dec=parseInt(el.dataset.dec||"0",10);
+      var t0=null;
+      function step(t){
+        if(!t0)t0=t;
+        var p=Math.min((t-t0)/1100,1), e=1-Math.pow(1-p,3), v=target*e;
+        el.textContent=dec?v.toFixed(dec):Math.round(v).toLocaleString("ko-KR");
+        if(p<1)requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  function go(i){
+    if(editing) return;
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,j){
+      s.classList.toggle("active",j===cur);
+      s.classList.toggle("prev",j<cur); s.inert=(j!==cur); s.setAttribute("aria-hidden",j!==cur?"true":"false");
+      if(j===cur)s.scrollTop=0;
+    });
+    dots.forEach(function(d,j){d.classList.toggle("on",j===cur);});
+    if(pageno)pageno.textContent=(cur+1)+" / "+slides.length;
+    if(progress)progress.style.width=((cur+1)/slides.length*100)+"%";
+    countUp(slides[cur]);
+    renderSide();
+  }
+  var _bp=document.getElementById("btn-prev"); if(_bp)_bp.addEventListener("click",function(){go(cur-1);});
+  var _bn=document.getElementById("btn-next"); if(_bn)_bn.addEventListener("click",function(){go(cur+1);});
+  document.addEventListener("keydown",function(e){
+    if(editing||e.target.isContentEditable) return;
+    if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault();go(cur+1);}
+    if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(cur-1);}
+    if(e.key==="Home")go(0);
+    if(e.key==="End")go(slides.length-1);
+    if(e.key==="Escape"){closeSide();closeModal();}
+  });
+  var wheelLock=false;
+  document.getElementById("stage").addEventListener("wheel",function(e){
+    if(editing||wheelLock||Math.abs(e.deltaY)<24) return;
+    /* 슬라이드 내부 스크롤이 맨 위/맨 아래에 닿았을 때만 장 넘김 */
+    var sc=(e.target&&e.target.closest)?e.target.closest("#sidebar,#modal .box,.slide"):null;
+    if(sc&&!sc.classList.contains("slide")) return;
+    if(sc&&sc.scrollHeight>sc.clientHeight+2){
+      var atTop=sc.scrollTop<=2;
+      var atBottom=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-2;
+      if((e.deltaY>0&&!atBottom)||(e.deltaY<0&&!atTop)) return;
+    }
+    wheelLock=true; setTimeout(function(){wheelLock=false;},750);
+    go(cur+(e.deltaY>0?1:-1));
+  },{passive:true});
+  var tx=null,ty=null;
+  document.addEventListener("touchstart",function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+  document.addEventListener("touchend",function(e){
+    if(tx===null||editing) return;
+    var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+    if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.4) go(cur+(dx<0?1:-1));
+    tx=ty=null;
+  },{passive:true});
+
+  /* theme */
+  var themeBtn=document.getElementById("btn-theme");
+  function setTheme(dark){
+    document.documentElement.dataset.theme=dark?"dark":"light";
+    if(themeBtn)themeBtn.textContent=dark?"☀️ 낮":"🌙 밤";
+  }
+  setTheme(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  if(themeBtn)themeBtn.addEventListener("click",function(){
+    setTheme(document.documentElement.dataset.theme!=="dark");
+  });
+
+  /* parallax + tilt */
+  var orbs=document.querySelectorAll(".orb");
+  document.getElementById("stage").addEventListener("mousemove",function(e){
+    if(editing) return;
+    var x=(e.clientX/window.innerWidth-.5), y=(e.clientY/window.innerHeight-.5);
+    orbs[0].style.transform="translate("+(x*-26)+"px,"+(y*-20)+"px)";
+    orbs[1].style.transform="translate("+(x*20)+"px,"+(y*16)+"px)";
+  });
+  document.querySelectorAll(".tilt").forEach(function(card){
+    card.addEventListener("mousemove",function(e){
+      if(editing) return;
+      var r=card.getBoundingClientRect();
+      var rx=((e.clientY-r.top)/r.height-.5)*-5, ry=((e.clientX-r.left)/r.width-.5)*5;
+      card.style.transform="perspective(800px) rotateX("+rx+"deg) rotateY("+ry+"deg) translateY(-2px)";
+    });
+    card.addEventListener("mouseleave",function(){card.style.transform="";});
+  });
+
+  /* tabs */
+  document.querySelectorAll(".tab").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on",t===tab);});
+      document.querySelectorAll(".tab-panel").forEach(function(p){
+        p.classList.toggle("on",p.dataset.panel===tab.dataset.tab);
+      });
+    });
+  });
+
+  /* sidebar */
+  var DETAILS=[
+    {t:"표지 — 무엇을 비교하나",s:"전국 25개 법학전문대학원을 비용·장학금·합격률·특성화 네 축으로 비교하는 문서입니다.",b:["총 입학정원 2,000명, 수도권 15개교·지방권 10개교","연평균 실질 등록금 약 910만원(2022년 기준, 재학생 전체 평균 장학금 차감값이라 개인 체감액 아님)","제14회 변호사시험 전체 합격률 52.28%(2025년)"],src:"출처: 법무부 통계, 법학전문대학원협의회, 법률저널 분석."},
+    {t:"핵심 요약",s:"비용은 국공립, 합격 확률은 수도권 상위권이 앞섭니다. 경쟁률이 낮아 보이는 상위권일수록 자기선발이 강합니다.",b:["실질 등록금 격차 연 400만~500만원, 3년 1,200만원 이상","제14회 합격률 상위 11개교 모두 수도권","2027학년도 경쟁률 전국 4.74:1, 서울권 3.43:1"],src:"출처: 법무부 제14회 통계, 법률저널 2027학년도 분석."},
+    {t:"전국 분포와 정원",s:"서울 소재 12개교 정원이 1,000명으로 전체의 절반입니다. 국공립 10개교(890명), 사립 15개교(1,110명).",b:["최대 서울대 150명, 최소 40명(강원·건국·서강·제주대)","3년 석사과정, 변호사시험 응시 5년·5회 제한","특별전형 정원 7% 이상 취약계층 의무 선발"],src:"출처: 법학전문대학원협의회 입학 가이드."},
+    {t:"등록금과 실질 부담",s:"표면 등록금은 사립 1,600만~1,900만원대, 국공립 900만~1,000만원대. 장학금 차감 후 실질 등록금은 서울시립대 435만원부터 중앙대 986만원까지 벌어집니다.",b:["연평균 표면 약 1,425만원·실질 약 910만원은 2022년 기준(대학알리미 자료 기반 분석)","2025학년도 표면 등록금 연평균 1,495만2,946원","실질 등록금은 재학생 전체 평균 장학금 차감값이라 개인 체감액이 아님","3년 실질 부담 추정 국공립 1,300만~2,700만원, 사립 2,900만~4,500만원","생활비·수험 비용은 별도"],src:"출처: 대학알리미 공시 인용 보도 정리값. 지원 전 공시 재확인 필요."},
+    {t:"장학금 구조",s:"등록금 수입의 30% 이상을 장학금으로 편성하고, 그 70% 이상을 소득연계 가계장학으로 배정하는 구조입니다.",b:["재학생 약 50% 장학금 수혜, 전액 면제 약 19.11%","연간 장학금 총액 310억원 이상(협의회)","고소득층 비율 44~45.5%라는 한계도 함께 봐야 합니다"],src:"출처: 법학전문대학원협의회, 한국장학재단 국회 제출 자료 보도."},
+    {t:"합격률 — 단년(제14회)",s:"2025년 제14회 전체 합격률 52.28%. 초시(졸업예정자) 합격률은 약 75.65%로 전체 수치보다 높습니다.",b:["서울대 86.7%(173명 중 150명), 고려대 75.5%, 중앙대 73.2%","비수도권 최고 강원대 49.3%, 최하위 동아대 25.7%","2026년 제15회 전체 50.95%, 서울대 85.9%·서강대 71.2%"],src:"출처: 법무부 변호사시험 통계, 법률신문 제15회 분석."},
+    {t:"합격률 — 누적",s:"입학인원 대비 누적 합격률은 재응시 누적의 왜곡이 적어 학교 선택에 더 직접적인 지표입니다.",b:["서울대 92.67%, 고려대 89.74%, 연세대 86.91%","영남대 82.30% — 단년 수치와 다른 그림","입학 당시 학력 차이가 반영된 결과임을 감안해야 합니다"],src:"출처: 법무부 통계(제14회까지 누적)."},
+    {t:"수도권 vs 지방 격차",s:"2026년 제15회 서울 소재 평균 65.7%, 비서울권 40.5%로 25.2%p 차이. 비용·생활비·지역 네트워크를 함께 저울질해야 합니다.",b:["대형 로펌 목표면 수도권 프리미엄이 유효","지역 정착 목표면 거점대의 네트워크와 낮은 비용이 실속","경쟁률 역전은 자기선발 구조 때문"],src:"출처: 법률신문 제15회 분석, 법률저널 경쟁률 분석."},
+    {t:"특성화 분야",s:"기업·금융, 국제, 공익·인권, 과학기술·IP, 지역·산업 등 학교별 대표 특성화입니다.",b:["조세법 서울시립대, 문화법 중앙대, 환경법 강원대 등","명칭보다 개설 과목·클리닉·인턴 연계를 확인","변호사시험 과목은 공통이라 합격이 전제"],src:"출처: 법학전문대학원협의회 가이드 기준 대표 표기."},
+    {t:"목적별 추천",s:"비용 최소, 합격 확률, 소형·밀착, 지역 정착, 특수 분야 다섯 목적별 후보입니다.",b:["비용: 서울시립대·충북대·충남대","합격: 서울대·고려대·중앙대·연세대·성균관대","지역: 영남대·부산대·경북대·강원대·전남대"],src:"근거: 실질 등록금 보도값, 제14회 단년·누적 합격률."},
+    {t:"선택 체크리스트",s:"지표 가능성, 실질 등록금, 누적 합격률, 특성화, 지역 정착, 모집요강 확인의 여섯 가지입니다.",b:["비법학사·타 대학 출신 각 3분의 1 이상 선발 규정","특별전형 정원 7% 이상","최종 기준은 지원 연도 모집요강"],src:"출처: 법학전문대학원 설치·운영 관련 규정 및 협의회 가이드."},
+    {t:"결론과 출처",s:"가장 비싼 학교가 아니라 내 조건에서 합격 확률이 가장 높은 학교가 실속입니다.",b:["비용·합격·지역 세 축의 균형","수치는 기준 연도 표기, 지원 전 재확인","자세한 출처는 상단 출처 버튼"],src:"출처: 법무부, 법학전문대학원협의회, 법률저널, 법률신문."}
+  ];
+  var sidebar=document.getElementById("sidebar"), scrim=document.getElementById("scrim");
+  function renderSide(){
+    var d=DETAILS[cur]; if(!d||!document.getElementById("side-title")) return;
+    document.getElementById("side-title").textContent=d.t;
+    document.getElementById("side-summary").textContent=d.s;
+    document.getElementById("side-bullets").innerHTML=d.b.map(function(x){return "<li>"+x+"</li>";}).join("");
+    document.getElementById("side-source").textContent=d.src;
+  }
+  function openSide(){renderSide();if(sidebar){sidebar.classList.add("open");sidebar.inert=false;}if(scrim)scrim.classList.add("on");}
+  function closeSide(){if(sidebar){sidebar.classList.remove("open");sidebar.inert=true;}if(scrim&&(!modal||!modal.classList.contains("on")))scrim.classList.remove("on");}
+  var _bd=document.getElementById("btn-detail"); if(_bd)_bd.addEventListener("click",openSide);
+  var _bsc=document.getElementById("btn-side-close"); if(_bsc)_bsc.addEventListener("click",closeSide);
+
+  /* modal */
+  var modal=document.getElementById("modal");
+  function closeModal(){if(modal){modal.classList.remove("on");modal.inert=true;}if(scrim&&(!sidebar||!sidebar.classList.contains("open")))scrim.classList.remove("on");}
+  var _bs=document.getElementById("btn-source"); if(_bs)_bs.addEventListener("click",function(){
+    if(modal){modal.classList.add("on");modal.inert=false;}if(scrim)scrim.classList.add("on");
+  });
+  var _bmc=document.getElementById("btn-modal-close"); if(_bmc)_bmc.addEventListener("click",closeModal);
+  if(scrim)scrim.addEventListener("click",function(){closeSide();closeModal();});
+
+  /* edit mode + save */
+  var editBar=document.getElementById("edit-bar");
+  function setEditing(on){
+    editing=on;
+    if(editBar)editBar.classList.toggle("on",on);
+    var _be=document.getElementById("btn-edit"); if(_be)_be.classList.toggle("on",on);
+    document.querySelectorAll("[data-editable]").forEach(function(el){
+      if(on)el.setAttribute("contenteditable","true");
+      else el.removeAttribute("contenteditable");
+    });
+  }
+  var _be2=document.getElementById("btn-edit"); if(_be2)_be2.addEventListener("click",function(){setEditing(!editing);});
+  var _beo=document.getElementById("btn-edit-off"); if(_beo)_beo.addEventListener("click",function(){setEditing(false);});
+  var _bsv=document.getElementById("btn-save"); if(_bsv)_bsv.addEventListener("click",function(){
+    var clone=document.documentElement.cloneNode(true);
+    clone.setAttribute("data-saved","true");
+    clone.querySelectorAll("[data-edit-ui]").forEach(function(el){el.remove();});
+    clone.querySelectorAll("[contenteditable]").forEach(function(el){el.removeAttribute("contenteditable");});
+    clone.querySelectorAll(".slide").forEach(function(s,i){
+      s.classList.toggle("active",i===0); s.classList.remove("prev");
+    });
+    var html="<!doctype html>\n"+clone.outerHTML;
+    var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="법학전문대학원-실속-비교.html";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  });
+
+  /* 인쇄 전 카운트업 수치를 최종값으로 확정 */
+  window.addEventListener("beforeprint",function(){
+    document.querySelectorAll("[data-count]").forEach(function(el){
+      var target=parseFloat(el.dataset.count), dec=parseInt(el.dataset.dec||"0",10);
+      el.dataset.done="1";
+      el.textContent=dec?target.toFixed(dec):Math.round(target).toLocaleString("ko-KR");
+    });
+  });
+
+  go(0);
+})();
+</script>
+</body>
+</html>
