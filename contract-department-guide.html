@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>기업·군·공공기관 협업학과 비교</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#eef1f8;--panel:#ffffff;--panel2:#e6ebf7;--ink:#10182e;--muted:#5a657f;--line:#d5dcee;
+ --blue:#2456e6;--violet:#7c3aed;--green:#1d7a4f;--orange:#e06a12;--cyan:#0e7c9c;--red:#c93a3a;
+ --shadow:0 18px 45px rgba(16,24,46,.14);--chip:#eef2ff;
+}
+body.night{--bg:#070b18;--panel:#10182e;--panel2:#18233f;--ink:#eef2ff;--muted:#a7b2cf;--line:#263356;--shadow:0 18px 45px rgba(0,0,0,.5);--chip:#1a2750}
+html,body{height:100%}
+body{display:flex;flex-direction:column;height:100dvh;margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);word-break:keep-all;overflow:hidden;transition:background .4s,color .4s;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer;min-height:36px}
+#progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--violet),var(--orange));width:8.33%;z-index:60;transition:width .45s cubic-bezier(.6,0,.2,1)}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.45;pointer-events:none;z-index:0}
+.orb.a{width:420px;height:420px;background:#7aa2ff;top:-140px;right:-80px}
+.orb.b{width:360px;height:360px;background:#ffb37a;bottom:-160px;left:-80px}
+body.night .orb{opacity:.25}
+#stageWrap{position:relative;z-index:1;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:14px}
+#stage{position:relative;width:min(1280px,100%);aspect-ratio:16/9;max-height:100%;background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden;transition:background .4s}
+.slide{position:absolute;inset:0;visibility:hidden;padding:clamp(22px,4vw,52px);opacity:0;transform:translateX(46px) scale(.985);pointer-events:none;transition:opacity .5s,transform .5s cubic-bezier(.6,0,.2,1);overflow-y:auto;scrollbar-width:thin}
+.slide.active{visibility:visible;opacity:1;transform:none;pointer-events:auto}
+.slide.prev{transform:translateX(-46px) scale(.985)}
+.kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--blue);background:var(--chip);padding:6px 12px;border-radius:999px;margin-bottom:14px}
+h1{font-size:clamp(34px,5.4vw,68px);line-height:1.08;margin:0 0 16px;letter-spacing:-.03em}
+h2{font-size:clamp(26px,3.6vw,44px);line-height:1.15;margin:0 0 12px;letter-spacing:-.025em}
+.lead{font-size:clamp(15px,1.7vw,20px);color:var(--muted);line-height:1.65;margin:0 0 22px;max-width:900px}
+.grad{background:linear-gradient(92deg,var(--blue),var(--violet) 55%,var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:18px;transition:transform .25s,box-shadow .25s;transform-style:preserve-3d;will-change:transform}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p,.card li{color:var(--muted);line-height:1.6;font-size:14.5px}
+.card ul{margin:6px 0 0;padding-left:18px}
+.big{font-size:clamp(30px,4vw,48px);font-weight:900;letter-spacing:-.03em;line-height:1}
+.unit{font-size:15px;font-weight:700;color:var(--muted)}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;color:#fff;margin-bottom:10px}
+.t-blue{background:var(--blue)}.t-green{background:var(--green)}.t-orange{background:var(--orange)}.t-cyan{background:var(--cyan)}.t-violet{background:var(--violet)}.t-red{background:var(--red)}
+.note{margin-top:16px;font-size:13px;color:var(--muted);line-height:1.6;background:var(--chip);border-radius:12px;padding:12px 16px}
+.barRow{display:grid;grid-template-columns:170px 1fr 64px;align-items:center;gap:12px;margin:9px 0;font-size:14.5px}
+.bar{height:22px;background:var(--panel2);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--violet));transition:width 1s cubic-bezier(.6,0,.2,1)}
+.slide.active .bar i{width:var(--w)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);line-height:1.5;vertical-align:top}
+th{background:var(--panel2);font-size:13px}
+td{color:var(--muted)}td:first-child{color:var(--ink);font-weight:800;white-space:nowrap}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.vsBadge{align-self:center;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--panel);display:flex;align-items:center;justify-content:center;font-weight:900}
+.flow{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.step{flex:1;min-width:150px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.step b{display:block;font-size:16px;margin-bottom:6px}
+.step span{color:var(--muted);font-size:13.5px;line-height:1.55;display:block}
+.arrow{align-self:center;font-size:22px;color:var(--muted);font-weight:900}
+.check{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:15px 16px;color:var(--ink)}
+.check .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--muted);display:flex;align-items:center;justify-content:center;font-weight:900;color:transparent;margin-top:1px}
+.check[aria-pressed="true"] .box{background:var(--green);border-color:var(--green);color:#fff}
+.check small{display:block;color:var(--muted);line-height:1.55;margin-top:3px;font-size:13.5px}
+#controls{position:relative;z-index:5;height:64px;display:flex;align-items:center;gap:8px;padding:8px 14px;max-width:1280px;margin:0 auto}
+.ctl{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-weight:700;font-size:13.5px;white-space:nowrap}
+.ctl:hover{border-color:var(--blue)}
+.ctl.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+#dots{display:flex;gap:6px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.dot{width:36px;height:36px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;padding:0}
+.dot i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:.3s}
+.dot.active i{background:var(--blue);transform:scale(1.45)}
+#pageNum{font-weight:800;color:var(--muted);font-size:13.5px;white-space:nowrap}
+#sidebar{visibility:hidden;position:fixed;top:0;right:0;height:100dvh;width:min(400px,92vw);background:var(--panel);border-left:1px solid var(--line);box-shadow:var(--shadow);z-index:80;transform:translateX(105%);transition:transform .45s cubic-bezier(.6,0,.2,1);padding:26px;overflow-y:auto;padding-bottom:max(26px,env(safe-area-inset-bottom,0px))}
+#sidebar.open{visibility:visible;transform:none}
+#sidebar h3{margin:0 40px 6px 0;font-size:22px}
+#sidebar .sub{color:var(--muted);font-size:13.5px;line-height:1.6}
+#sidebar li{line-height:1.7;color:var(--muted);margin-bottom:10px;font-size:14.5px}
+#sidebar ul{padding-left:18px}
+.closeX{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:900}
+#modal{position:fixed;inset:0;background:rgba(5,8,20,.55);z-index:90;display:none;align-items:center;justify-content:center;padding:18px}
+#modal.open{display:flex}
+.modalBox{background:var(--panel);border-radius:20px;max-width:640px;width:100%;max-height:86dvh;overflow-y:auto;padding:28px;position:relative}
+.modalBox h3{margin:0 40px 12px 0;font-size:22px}
+.modalBox li{line-height:1.65;color:var(--muted);margin-bottom:10px;font-size:14.5px}
+.modalBox a{color:var(--blue);font-weight:700}
+body.editing [contenteditable="true"]{outline:2px dashed var(--orange);outline-offset:3px;border-radius:6px}
+.coverMeta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.coverMeta span{background:var(--chip);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px}
+.brandLine{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--muted);text-align:center}
+.brandLine b{color:var(--ink)}
+.sourceBadge{margin:16px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.sourceBadge span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--panel)}
+.docMeta{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
+@media (max-width:760px){
+ #stageWrap{padding:8px}
+ #stage{aspect-ratio:auto;height:100%;border-radius:18px}
+ .g2,.g3,.g4{grid-template-columns:1fr}
+ .vs{grid-template-columns:1fr}.vsBadge{margin:0 auto}
+ .barRow{grid-template-columns:104px 1fr 52px;font-size:13px}
+ #controls{flex-wrap:wrap;height:auto;justify-content:center;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+ #dots{order:3;width:100%}
+ table{font-size:11.5px}th,td{padding:6px 5px}td:first-child{white-space:normal}
+ .tblWrap{overflow-x:auto}
+ .arrow{transform:rotate(90deg);margin:0 auto}
+ .flow{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+ @page{size:A4 landscape;margin:12mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html,body{height:auto}
+ body{display:block;overflow:visible;padding:0;background:#fff}
+ #progress,.orb,#controls,#sidebar,#modal{display:none!important}
+ #stageWrap{display:block;padding:0}
+ #stage{width:auto;max-height:none;aspect-ratio:auto;border:none;border-radius:0;box-shadow:none;overflow:visible;background:#fff}
+ .slide{position:relative;inset:auto;visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto;overflow:visible;min-height:178mm;padding:10mm 8mm;page-break-after:always;break-after:page}
+ .slide:last-child{page-break-after:auto;break-after:auto}
+ .card,.step,.check{break-inside:avoid}
+}
+#editBtn{display:none !important}
+</style>
+<script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div id="progress"></div>
+<div class="orb a" data-depth="18"></div><div class="orb b" data-depth="-14"></div>
+
+<div id="stageWrap"><main id="stage" aria-label="기업 군 공공기관 협업학과 비교 슬라이드">
+
+<!-- 1 표지 -->
+<section class="slide" data-title="표지" data-detail="계약학과는 산업교육진흥 및 산학연협력촉진에 관한 법률에 근거해 대학이 국가·지방자치단체·산업체와 계약을 맺고 정원 외로 운영하는 특별 교육과정입니다.|입학과 동시에 진로가 상당 부분 정해지는 대신 학비 지원과 채용·임관 보장이 따라옵니다.|이 자료는 2027학년도 모집 규모와 2026학년도 경쟁률 등 최신 보도·모집요강 기준으로 정리했습니다.">
+ <span class="kicker">2027학년도 기준 비교 자료</span>
+ <h1 class="editable">입학하면 취업이 정해지는 학과,<br><span class="grad">기업·군·공공기관 협업학과</span> 비교</h1>
+ <p class="lead editable">계약학과는 대학이 기업·군·공공기관과 계약을 맺고 <b>정원 외</b>로 운영하는 특별 교육과정입니다. 학비 지원과 채용 보장의 대가로 의무근무와 학사 제한이 따르므로, 혜택과 조건을 함께 봐야 합니다.</p>
+ <div class="grid g4">
+  <div class="card tilt"><span class="tag t-blue">기업 채용조건형</span><div class="big"><span data-count="760">0</span><span class="unit"> 명</span></div><p>2027학년도 14개교 19개 학과</p></div>
+  <div class="card tilt"><span class="tag t-green">군의무복무형</span><div class="big"><span data-count="205">0</span><span class="unit"> 명</span></div><p>2027학년도 군 기술 계약학과 선발 보도 기준</p></div>
+  <div class="card tilt"><span class="tag t-orange">조기취업형</span><div class="big"><span data-count="3">0</span><span class="unit"> 년 학사</span></div><p>입학 즉시 채용 확정, 2학년부터 일·학습 병행</p></div>
+  <div class="card tilt"><span class="tag t-cyan">공공·특성화</span><div class="big">구분<span class="unit"> 필수</span></div><p>협약·MOU는 채용 보장과 다릅니다</p></div>
+ </div>
+ <div class="coverMeta"><span>모집 인원·조건은 학년도 기준 표기</span><span>지원 전 매년 모집요강 확인 필수</span><span>입시 수치는 추정 포함</span></div>
+ <p class="sourceBadge"><span>출처: 베리타스알파 2027학년도 보도 · 종로학원 2026학년도 분석 · 각 대학 모집요강</span></p>
+</section>
+
+<!-- 2 핵심 요약 -->
+<section class="slide" data-title="핵심 요약" data-detail="기업 계약학과는 삼성전자·SK하이닉스 반도체 학과가 중심이며, 2026학년도 정시에서는 모집 131명에 1,610명이 지원했습니다.|혜택의 핵심 차이는 '입학 때부터 전원 지원'인지 '재학 중 선발을 통과해야 하는지'입니다.|군 계약학과는 등록금 전액과 장교 임관이 보장되지만 대부분 7년 의무복무가 따릅니다.">
+ <span class="kicker">핵심 요약</span>
+ <h2 class="editable">세 가지만 먼저 기억하세요</h2>
+ <div class="grid g3">
+  <div class="card tilt"><span class="tag t-blue">1 · 규모</span><h3>기업 계약학과 760명</h3><p>2027학년도 14개교 19개 학과. 성균관대 150명, 연세대 130명, 고려대 120명으로 상위 3개교가 절반 이상을 차지합니다.</p></div>
+  <div class="card tilt"><span class="tag t-violet">2 · 경쟁</span><h3>정시 131명에 1,610명 지원</h3><p>2026학년도 정시 기준(종로학원 분석). DGIST 반도체공학과는 89:1, UNIST 59.2:1까지 치솟았습니다.</p></div>
+  <div class="card tilt"><span class="tag t-red">3 · 대가</span><h3>의무근무와 반환 조건</h3><p>대체로 장학 수혜 기간의 2배 근무가 요구되고, 중도 이탈 시 지원금을 반환해야 합니다. 복수전공·휴학 제한도 흔합니다.</p></div>
+ </div>
+ <div class="note editable"><b>합격선 추정(2026학년도 정시, 국어·수학·탐구 백분위 평균 70% 컷, 종로학원 추정):</b> 한양대 반도체 98 · 고려대 반도체 97 · 성균관대 반도체시스템 96 · 연세대 시스템반도체 95 · 서강대 시스템반도체 95. 공식 확정 통계가 아닌 입시기관 추정치입니다.</div>
+</section>
+
+<!-- 3 유형 지도 -->
+<section class="slide" data-title="계약학과 유형 지도" data-detail="기업체 취업형은 특정 기업과 약정을 맺고 졸업 후 입사하는 구조입니다.|군의무복무형은 졸업과 동시에 장교로 임관해 의무복무를 수행합니다.|조기취업형은 교육부 주관 사업으로, 중소·중견기업과 연계해 재학 중부터 근무합니다.|공공기관·특성화 연계는 면허·실습 중심인 경우가 많아 채용 보장과 구분해야 합니다.">
+ <span class="kicker">유형 지도</span>
+ <h2 class="editable">협업학과는 네 갈래로 나뉩니다</h2>
+ <p class="lead">같은 '계약학과'라도 협약 주체와 보장 범위가 전혀 다릅니다.</p>
+ <div class="grid g2">
+  <div class="card tilt"><span class="tag t-blue">① 기업 채용조건형</span><h3>졸업 후 협약 기업 입사</h3><p>삼성전자·SK하이닉스·현대자동차·LG 등 대기업과 약정. 등록금·장학금 지원, 졸업 후 입사 연계. 의무근무 기간 존재.</p></div>
+  <div class="card tilt"><span class="tag t-green">② 군의무복무형</span><h3>졸업과 동시에 장교 임관</h3><p>국방부·육군·해군·공군·해병대와 협약. 4년 등록금 전액 군 지원, 졸업 후 대부분 7년 의무복무.</p></div>
+  <div class="card tilt"><span class="tag t-orange">③ 조기취업형</span><h3>입학 즉시 채용, 3년 학사</h3><p>교육부 주관. 1학년은 대학 수업, 2학년부터 협약 기업 근무와 수업을 병행해 6학기 만에 졸업.</p></div>
+  <div class="card tilt"><span class="tag t-cyan">④ 공공기관·특성화 연계</span><h3>자격·실습 연계가 중심</h3><p>철도·항공·해양 특성화 대학 등. 면허 취득과 실습 연계이지 공기업·항공사 채용 보장은 아닙니다.</p></div>
+ </div>
+</section>
+
+<!-- 4 기업 현황 -->
+<section class="slide" data-title="기업 계약학과 전체 현황" data-detail="성균관대: 반도체시스템공학과(삼성전자) 70명, 지능형소프트웨어학과(삼성전자) 50명, 배터리공학과(삼성SDI) 30명.|연세대: 시스템반도체공학과(삼성전자) 100명, 디스플레이융합공학과(LG디스플레이) 30명.|고려대: 스마트모빌리티학부(현대자동차·기아) 50명, 반도체공학과(SK하이닉스) 40명, 차세대통신학과(삼성전자) 30명 — 삼성·SK·현대차 3사 계약학과를 모두 보유한 유일한 대학입니다.|KAIST 반도체시스템공학과는 2027학년도에 100명에서 40명으로 축소됐습니다.|부산대 스마트가전공학과(LG전자) 30명은 2027학년도 신설로, LG전자의 첫 학부 계약학과입니다.">
+ <span class="kicker">기업 채용조건형 · 2027학년도</span>
+ <h2 class="editable">14개교 19개 학과, 총 760명</h2>
+ <div id="bars"></div>
+ <div class="note editable">그 외: 서강대 시스템반도체(SK하이닉스) 30명 · DGIST·GIST 반도체(삼성전자) 각 30명 · 경북대 모바일공학(삼성전자) 30명 · 가천대 클라우드공학(카카오엔터프라이즈) 30명 · 부산대 스마트가전(LG전자) 30명 신설 · 숭실대 정보보호(LG유플러스) 20명. 모집 인원은 학년도마다 바뀌므로 모집요강 확인이 필요합니다.</div>
+</section>
+
+<!-- 5 삼성 vs SK -->
+<section class="slide" data-title="삼성전자 vs SK하이닉스" data-detail="삼성전자 반도체 계약학과 7곳: 성균관대·연세대·KAIST·POSTECH·GIST·DGIST·UNIST.|SK하이닉스 계약학과 3곳: 고려대·서강대·한양대(서울).|SK하이닉스는 입학 전 장학생 약정서를 체결해 전원에게 4년 등록금과 학업장려금을 지원합니다.|삼성전자 계약학과는 대부분 2학년 2학기 대여장학생 선발을 통과해야 3~4학년 지원과 입사가 이어집니다.|서강대는 직전 학기 16학점 이상·평점 2.3/4.3 이상, 한양대는 16학점·평점 2.5/4.5 유지 조건이 있습니다.">
+ <span class="kicker">핵심 비교</span>
+ <h2 class="editable">삼성전자 vs SK하이닉스, 구조가 다릅니다</h2>
+ <div class="vs">
+  <div class="card tilt"><span class="tag t-blue">삼성전자 · 반도체 7곳</span><h3>재학 중 선발 통과 필요</h3><ul><li>성균관·연세·KAIST·POSTECH·GIST·DGIST·UNIST</li><li>1~2학년은 학과가 등록금·기숙사비 등 지원</li><li>2학년 2학기부터 삼성 대여장학생 선발에 합격해야 3~4학년 지원과 입사 연계</li><li>탈락 시 일반 학과생으로 남거나 진로 재설계 필요</li></ul></div>
+  <div class="vsBadge">VS</div>
+  <div class="card tilt"><span class="tag t-violet">SK하이닉스 · 3곳</span><h3>입학 때부터 전원 지원</h3><ul><li>고려대·서강대·한양대(서울)</li><li>입학 전 장학생 약정서 체결, 4년 등록금+학업장려금</li><li>학점·평점 유지 조건 충족 시 졸업 후 입사</li><li>서강대 16학점·평점 2.3/4.3, 한양대 16학점·평점 2.5/4.5 기준</li></ul></div>
+ </div>
+ <div class="note editable">즉, SK하이닉스는 '입학=약정 확정', 삼성전자는 '입학 후 선발을 한 번 더 통과'하는 구조인 경우가 많습니다. 대학별 세부 조건은 모집요강과 학과 공지를 확인하세요.</div>
+</section>
+
+<!-- 6 혜택·의무 -->
+<section class="slide" data-title="혜택과 의무 조건" data-detail="생활비 공개 사례: KAIST 등록금 외 약 4,000만원 상당 장려금·생활비, POSTECH 월 90~125만원+기숙사비 학기당 100만원 한도+해외연수 최대 600만원, GIST 월 60만원, DGIST 1~3학년 월 60만원, UNIST 연 600만원, 부산대 LG전자 3학년부터 월 150만원.|의무근무는 대체로 장학 수혜 기간의 2배로, 4년 수혜 시 8년입니다(한양대 2026학년도 신입생부터 명시).|중도 이탈·전과·자퇴 시 지원금 반환 규정이 있으며 한양대는 100% 변제 규정을 두고 있습니다.|복수전공·부전공 불가(고려대 반도체, 한양대 등), 휴학 제한(최대 1년, 첫해 불가 등), 편입 불가 조건이 흔합니다.">
+ <span class="kicker">혜택 · 의무</span>
+ <h2 class="editable">받는 만큼, 묶이는 기간도 깁니다</h2>
+ <div class="grid g2">
+  <div class="card tilt"><span class="tag t-blue">생활비 공개 사례</span><ul>
+   <li><b>KAIST</b> 등록금 외 약 4,000만원 상당 장려금·생활비</li>
+   <li><b>POSTECH</b> 월 90~125만원 + 기숙사비 학기당 100만원 한도 + 해외연수 최대 600만원</li>
+   <li><b>GIST</b> 월 60만원 · <b>DGIST</b> 1~3학년 월 60만원 · <b>UNIST</b> 연 600만원</li>
+   <li><b>부산대 LG전자</b> 3학년부터 월 150만원</li></ul></div>
+  <div class="card tilt"><span class="tag t-red">의무와 제한</span><ul>
+   <li>의무근무: 대체로 수혜 기간의 <b>2배</b> (4년 수혜 시 8년)</li>
+   <li>중도 이탈·전과·자퇴 시 지원금 <b>반환</b> (한양대 100% 변제 규정)</li>
+   <li>복수전공·부전공 불가 사례 (고려대 반도체, 한양대)</li>
+   <li>휴학 제한(최대 1년·첫해 불가 등), 편입 불가</li></ul></div>
+ </div>
+ <div class="note editable">금액과 조건은 학년도·대학별로 다릅니다. 위 수치는 공개된 사례 기준이며, 약정서의 반환·의무 조항을 지원 전에 반드시 읽어야 합니다.</div>
+</section>
+
+<!-- 7 군 -->
+<section class="slide" data-title="군 계약학과" data-detail="고려대 사이버국방학과는 국방부와 유일하게 협약한 학과로, 2027학년도 수시 10명, 졸업 후 7년 의무복무, 사이버작전사령부와 연계됩니다.|세종대는 사이버국방(육군) 16명, 국방AI융합시스템공학(해군, 구 국방시스템공학) 32명, 항공시스템공학(공군) 23명, 국방AI로봇융합공학(해병대)까지 군 계약학과를 가장 많이 운영합니다.|아주대 국방디지털융합(공군) 23명, 한양대 ERICA 국방전략기술공학(해군), 충남대 해양안보학전공(해군) 40명·국토안보학전공이 있습니다.|군사학과 계약형은 육군 협약 7개대(건양·경남·대전·영남·원광·조선·청주)와 단국대 해병대군사학과로, 입학과 동시에 장학금과 장교 임관이 보장됩니다.|세종대 항공시스템은 조종 장교 선발 시 비행교육 포함 최대 13년 복무할 수 있습니다.">
+ <span class="kicker">군의무복무형</span>
+ <h2 class="editable">등록금 전액 + 장교 임관, 대신 7년</h2>
+ <div class="grid g3">
+  <div class="card tilt"><span class="tag t-green">기술 계약학과</span><h3>고려대 사이버국방</h3><p>국방부 유일 협약. 2027학년도 수시 10명, 졸업 후 7년 의무복무, 사이버작전사령부 연계.</p></div>
+  <div class="card tilt"><span class="tag t-green">최다 운영</span><h3>세종대 4개 학과</h3><p>사이버국방(육군) 16명 · 국방AI융합시스템(해군) 32명 · 항공시스템(공군) 23명 · 국방AI로봇융합(해병대).</p></div>
+  <div class="card tilt"><span class="tag t-green">군사학과 계약형</span><h3>육군 7개대 + 단국대</h3><p>건양·경남·대전·영남·원광·조선·청주대 군사학과와 단국대 해병대군사학과. 입학 동시 장학금+임관 보장.</p></div>
+ </div>
+ <div class="note editable"><b>공통 조건:</b> 4년 등록금 전액 군 지원, 졸업과 동시에 장교 임관, 의무복무 대부분 7년. 신체·체력·신원조사·면접 등 군 선발 절차가 병행되고 색약·색맹 제한 학과가 있습니다. 아주대 국방디지털융합(공군) 23명, 한양대 ERICA 국방전략기술공학(해군), 충남대 해양안보(해군) 40명도 운영 중입니다. 전역 후 방산업체·국방연구소 취업에 유리하고 장기복무 시 연금이 있습니다.</div>
+</section>
+
+<!-- 8 조기취업형 -->
+<section class="slide" data-title="조기취업형 계약학과" data-detail="참여 일반대: 가천대, 한국공학대, 한양대 ERICA, 순천향대, 경일대, 동의대, 전남대, 국립목포대 등. 전문대: 경기과학기술대, 명지전문대, 구미대 등.|대표 학과: 가천대 반도체설계학과(50명)·바이오의료기기·게임영상·미래자동차, 한양대 ERICA 로봇융합·소재부품융합·스마트ICT융합공학, 순천향대 스마트팩토리공학, 전남대 스마트전기제어공학.|1학년 등록금은 희망사다리 장학금으로 전액, 2학년부터 기업과 학생이 50%씩 부담하는 구조가 일반적입니다.|주로 중소·중견기업 연계이므로 기업 규모·직무·지역을 직접 확인해야 하며, 산업기능요원 연계로 병역 혜택이 가능한 사례도 있습니다.">
+ <span class="kicker">조기취업형 · 교육부 주관</span>
+ <h2 class="editable">입학 즉시 채용, 3년 만에 학사</h2>
+ <div class="flow">
+  <div class="step"><b>1학년</b><span>대학에서 전공 기초 수업. 등록금은 희망사다리 장학금으로 전액 지원이 일반적</span></div><div class="arrow">→</div>
+  <div class="step"><b>2~3학년</b><span>협약 기업에서 근무하며 야간·주말 수업 병행. 학비는 기업·학생 50%씩 부담 구조</span></div><div class="arrow">→</div>
+  <div class="step"><b>졸업</b><span>6학기(3년) 학사 졸업. 전문학사는 1년 6개월 과정. 의무 재직 기간 존재</span></div>
+ </div>
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card tilt"><h3>참여 대학</h3><p>일반대: 가천대·한국공학대·한양대 ERICA·순천향대·경일대·동의대·전남대·국립목포대 등<br>전문대: 경기과학기술대·명지전문대·구미대 등</p></div>
+  <div class="card tilt"><h3>대표 학과와 주의점</h3><p>가천대 반도체설계(50명), 한양대 ERICA 로봇융합, 순천향대 스마트팩토리 등. 주로 중소·중견기업 연계라 <b>기업 규모·직무·지역</b>을 직접 확인해야 합니다.</p></div>
+ </div>
+</section>
+
+<!-- 9 공공 -->
+<section class="slide" data-title="공공기관·특성화 연계" data-detail="철도 특성화: 한국교통대 철도대학, 우송대 철도대학, 동양대 철도대학(철도차량 운전면허 교육기관, 코레일·서울교통공사 MOU), 송원대 철도대학.|항공: 한국항공대, 한서대 항공운항학과 등 조종사 양성 과정은 항공사 채용과 별도 선발입니다.|해양: 한국해양대·목포해양대 해기사 양성과 승선 실습 연계.|채용 보장은 계약학과 약정서에 명시된 경우에만 성립합니다.">
+ <span class="kicker">공공기관 · 특성화</span>
+ <h2 class="editable">'협약'과 '채용 보장'은 다릅니다</h2>
+ <div class="grid g3">
+  <div class="card tilt"><span class="tag t-cyan">철도</span><h3>면허 + 실습 연계</h3><p>한국교통대·우송대·동양대·송원대 철도대학. 철도차량 운전면허 교육기관 지정, 코레일·서울교통공사 MOU. 공기업 채용 보장은 아닙니다.</p></div>
+  <div class="card tilt"><span class="tag t-cyan">항공</span><h3>조종사 양성 과정</h3><p>한국항공대, 한서대 항공운항학과 등. 비행 훈련과 자격 취득이 중심이며 항공사 채용은 별도 선발을 거칩니다.</p></div>
+  <div class="card tilt"><span class="tag t-cyan">해양</span><h3>해기사 양성</h3><p>한국해양대·목포해양대. 해기사 면허와 승선 실습 연계로, 선사 취업은 별도 채용 절차가 있습니다.</p></div>
+ </div>
+ <div class="note editable"><b>핵심:</b> 채용 보장은 계약학과 <b>약정서에 명시된 경우만</b> 성립합니다. '협약 체결', 'MOU', '특성화'라는 표현만으로 취업이 보장된다고 보면 안 됩니다.</div>
+</section>
+
+<!-- 10 비교표 -->
+<section class="slide" data-title="유형별 비교표" data-detail="기업형은 대기업 입사와 학비 지원이 강점이나 의무근무와 학사 제한이 큽니다.|군형은 임관과 등록금 전액이 보장되지만 복무 기간과 신체 조건이 관건입니다.|조기취업형은 빠른 취업과 3년 학사가 강점이나 기업 확인이 필수입니다.|공공·특성화는 자격 취득이 목표이며 채용은 별도입니다.">
+ <span class="kicker">한눈에 비교</span>
+ <h2 class="editable">유형별 비교표</h2>
+ <div class="tblWrap"><table>
+  <tr><th>구분</th><th>기업 채용조건형</th><th>군의무복무형</th><th>조기취업형</th><th>공공·특성화</th></tr>
+  <tr><td>협약 주체</td><td>대기업</td><td>국방부·각 군</td><td>중소·중견기업 (교육부 주관)</td><td>공기업·기관 MOU</td></tr>
+  <tr><td>채용 보장</td><td>약정·선발 조건 충족 시 입사</td><td>장교 임관 보장</td><td>입학 동시 채용 확정</td><td>없음 (별도 선발)</td></tr>
+  <tr><td>학비 지원</td><td>등록금+장려금 (구조 상이)</td><td>4년 전액 군 지원</td><td>1학년 전액, 이후 분담</td><td>일반 장학 수준</td></tr>
+  <tr><td>의무 기간</td><td>수혜 기간의 약 2배</td><td>대부분 7년 복무</td><td>의무 재직 기간</td><td>없음</td></tr>
+  <tr><td>적합한 학생</td><td>진로가 확정된 이공계</td><td>장교·국방 분야 희망</td><td>빠른 취업·실무 선호</td><td>면허·자격 목표</td></tr>
+ </table></div>
+ <div class="note">조건은 대학·학년도별로 다릅니다. 표는 일반적인 구조이며, 최종 판단은 해당 학년도 모집요강과 약정서 기준입니다.</div>
+</section>
+
+<!-- 11 체크리스트 -->
+<section class="slide" data-title="선택 체크리스트" data-detail="체크 항목을 눌러 스스로 점검해 보세요. 이 표시는 이 화면에서만 유지됩니다.|특히 중도 이탈 시 반환 금액과 의무근무 연수는 약정서 원문으로 확인해야 합니다.">
+ <span class="kicker">선택 체크리스트</span>
+ <h2 class="editable">지원 전에 눌러서 점검하세요</h2>
+ <div class="grid g2" id="checks"></div>
+ <div class="note" id="checkMsg">0 / 6 점검 완료 — 진로 확정도가 낮다면 일반 학과와 비교해 보세요.</div>
+</section>
+
+<!-- 12 결론 -->
+<section class="slide" data-title="결론과 출처" data-detail="출처는 상단 '출처' 버튼에서 확인할 수 있습니다.|모집 인원과 조건은 매년 바뀌므로 지원 학년도의 모집요강이 최종 기준입니다.">
+ <span class="kicker">결론</span>
+ <h2 class="editable">확정된 진로에는 강력한 지름길,<br>아니라면 긴 구속이 될 수 있습니다</h2>
+ <div class="grid g3">
+  <div class="card tilt"><span class="tag t-blue">장점</span><p>취업·임관 확정, 등록금과 생활비 지원, 기업·군 맞춤형 교육과정과 실습</p></div>
+  <div class="card tilt"><span class="tag t-red">단점</span><p>진로 고정, 의무근무, 중도 이탈 시 반환, 복수전공·휴학 제한, 높은 경쟁률</p></div>
+  <div class="card tilt"><span class="tag t-green">판단 기준</span><p>① 진로 확정도 ② 의무 기간 감수 여부 ③ 약정서 반환 조항 ④ 최신 모집요강</p></div>
+ </div>
+ <div class="note editable">모집 인원과 조건은 학년도 기준이며 매년 바뀝니다. 지원 전 각 대학 모집요강과 약정서를 반드시 확인하세요. 입시 합격선·경쟁률은 입시기관 분석·추정치를 포함합니다.</div>
+ <p class="brandLine">자료: <b>하루 한컷</b> · 공공데이터 기반 대학 실속 비교 &nbsp;|&nbsp; 1:1 비교 리포트·상담 문의: <a href="mailto:ryu7919@gmail.com" style="color:inherit">ryu7919@gmail.com</a><span class="docMeta">기준: 2027학년도 모집 인원 · 2026학년도 경쟁률/합격선 &nbsp;|&nbsp; 문서 수정일 2026-12-21</span></p>
+</section>
+
+</main></div>
+
+<nav id="controls" aria-label="슬라이드 조작">
+ <button class="ctl" id="prevBtn">← 이전</button>
+ <div id="dots"></div>
+ <span id="pageNum">1 / 12</span>
+ <button class="ctl" id="nextBtn">다음 →</button>
+ <button class="ctl" id="themeBtn">🌙 밤</button>
+ <button class="ctl" id="detailBtn">세부 내용</button>
+ <button class="ctl" id="sourceBtn">출처</button>
+ <button class="ctl" id="editBtn">수정모드</button>
+ <button class="ctl" id="saveBtn">HTML 저장</button>
+</nav>
+
+<aside id="sidebar" aria-label="세부 내용" inert aria-hidden="true">
+ <button class="closeX" id="sideClose" aria-label="닫기">✕</button>
+ <h3 id="sideTitle"></h3><p class="sub">이 장의 세부 내용입니다. 수치는 학년도 기준이며 모집요강 확인이 필요합니다.</p>
+ <ul id="sideList"></ul>
+</aside>
+
+<div id="modal" role="dialog" aria-modal="true" aria-label="출처">
+ <div class="modalBox">
+  <button class="closeX" id="modalClose" aria-label="닫기">✕</button>
+  <h3>출처</h3>
+  <ul>
+   <li>베리타스알파 2027학년도 대기업·군 계약학과 보도 및 각 대학 모집요강 기준 조건</li>
+   <li>서울경제 군 계약학과 보도, 종로학원 2026학년도 계약학과 경쟁률·합격선 분석(추정치)</li>
+   <li><a href="https://www.newsis.com/view/NISX20260814_0003750029" target="_blank" rel="noopener">뉴시스 — 대기업 계약학과 반도체 넘어 車·가전까지</a></li>
+   <li><a href="http://www.veritas-a.com/news/articleView.html?idxno=531529" target="_blank" rel="noopener">베리타스알파 — 2026 군 계약학과 13개교 16개 학과 체제</a></li>
+   <li><a href="https://m.edaily.co.kr/News/Read?newsId=01134886645319032&mediaCodeNo=257" target="_blank" rel="noopener">이데일리 — 2026학년도 대기업 계약학과 정시 경쟁률</a></li>
+   <li><a href="https://www.sedaily.com/article/14135480" target="_blank" rel="noopener">서울경제 — 조기취업형 계약학과 참여 대학</a></li>
+   <li><a href="https://www.hani.co.kr/arti/society/schooling/1154348.html" target="_blank" rel="noopener">한겨레 — 계약학과 유형과 모집 현황</a></li>
+   <li><a href="https://www.fnnews.com/news/202606110927126505" target="_blank" rel="noopener">파이낸셜뉴스 — 대기업 계약학과 수도권 쏠림</a></li>
+  </ul>
+  <p style="color:var(--muted);line-height:1.65;font-size:14px">모집 인원·혜택·의무 조건은 학년도와 대학별로 달라집니다. 이 자료의 수치는 표기된 학년도 기준이며, 지원 전 해당 학년도 모집요강과 약정서 원문을 확인하세요.</p>
+ </div>
+</div>
+
+<script>
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var cur=0,dotsEl=document.getElementById('dots');
+slides.forEach(function(s,i){var d=document.createElement('button');d.className='dot';d.setAttribute('aria-label',(i+1)+'장: '+s.dataset.title);d.innerHTML='<i></i>';d.onclick=function(){go(i)};dotsEl.appendChild(d)});
+var dots=[].slice.call(dotsEl.children);
+function countUp(slide){slide.querySelectorAll('[data-count]').forEach(function(el){var target=+el.dataset.count,t0=null;function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/900,1);el.textContent=Math.round(target*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})}
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach(function(s,j){s.classList.toggle('active',j===cur);s.classList.toggle('prev',j<cur);s.inert=(j!==cur);s.setAttribute('aria-hidden',j!==cur?'true':'false');if(j===cur)s.scrollTop=0});dots.forEach(function(d,j){d.classList.toggle('active',j===cur)});document.getElementById('pageNum').textContent=(cur+1)+' / '+slides.length;document.getElementById('progress').style.width=((cur+1)/slides.length*100)+'%';countUp(slides[cur]);fillSide()}
+function fillSide(){var s=slides[cur];document.getElementById('sideTitle').textContent=s.dataset.title;document.getElementById('sideList').innerHTML=(s.dataset.detail||'').split('|').map(function(x){return '<li>'+x+'</li>'}).join('')}
+document.getElementById('prevBtn').onclick=function(){go(cur-1)};
+document.getElementById('nextBtn').onclick=function(){go(cur+1)};
+document.addEventListener('keydown',function(e){if(document.body.classList.contains('editing'))return;if(e.key==='ArrowRight'||e.key===' ')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);if(e.key==='Escape'){closeAll()}});
+var wheelLock=false;
+document.addEventListener('wheel',function(e){if(wheelLock||document.getElementById('sidebar').classList.contains('open')||document.getElementById('modal').classList.contains('open'))return;if(Math.abs(e.deltaY)<30)return;var s=slides[cur];if(s){var atTop=s.scrollTop<=1,atBottom=s.scrollTop+s.clientHeight>=s.scrollHeight-1;if(e.deltaY>0&&!atBottom)return;if(e.deltaY<0&&!atTop)return}wheelLock=true;setTimeout(function(){wheelLock=false},700);go(cur+(e.deltaY>0?1:-1))},{passive:true});
+var tx=null,ty=null;
+document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4)go(cur+(dx<0?1:-1));tx=null},{passive:true});
+document.addEventListener('mousemove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;document.querySelectorAll('.orb').forEach(function(o){var d=+o.dataset.depth;o.style.transform='translate('+(x*d)+'px,'+(y*d)+'px)'})});
+document.querySelectorAll('.tilt').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(700px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) translateY(-2px)'});c.addEventListener('mouseleave',function(){c.style.transform=''})});
+var bars=[['성균관대 (삼성·삼성SDI)',150],['연세대 (삼성·LG디스플레이)',130],['고려대 (현대차·SK·삼성)',120],['KAIST (삼성전자)',40],['POSTECH (삼성전자)',40],['UNIST (삼성전자)',40],['한양대 서울 (SK하이닉스)',40]];
+document.getElementById('bars').innerHTML=bars.map(function(b){return '<div class="barRow"><span><b>'+b[0]+'</b></span><div class="bar"><i style="--w:'+(b[1]/150*100)+'%"></i></div><span>'+b[1]+'명</span></div>'}).join('');
+var checks=[['진로가 확정됐나요?','졸업 후 8년 안팎까지 같은 기업·병과에 머무는 구조입니다.'],['의무근무를 감수할 수 있나요?','기업형은 수혜 기간의 약 2배, 군형은 대부분 7년입니다.'],['반환 조건을 확인했나요?','중도 이탈·전과·자퇴 시 지원금 반환 규정이 약정서에 있습니다.'],['학사 제한을 아나요?','복수전공 불가, 휴학 제한, 편입 불가 사례가 흔합니다.'],['기업·병과가 맞나요?','직무·근무지·병과 특성을 실제 사례로 확인하세요.'],['최신 모집요강을 봤나요?','인원과 조건은 매년 바뀝니다. 지원 학년도 요강이 최종 기준입니다.']];
+var checksEl=document.getElementById('checks');
+checks.forEach(function(c){var b=document.createElement('button');b.className='check';b.setAttribute('aria-pressed','false');b.innerHTML='<span class="box">✓</span><span><b>'+c[0]+'</b><small>'+c[1]+'</small></span>';b.onclick=function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');var n=checksEl.querySelectorAll('[aria-pressed="true"]').length;document.getElementById('checkMsg').textContent=n+' / 6 점검 완료'+(n===6?' — 약정서 원문까지 확인했다면 지원 판단을 내릴 수 있습니다.':' — 진로 확정도가 낮다면 일반 학과와 비교해 보세요.')};checksEl.appendChild(b)});
+var themeBtn=document.getElementById('themeBtn');
+function setTheme(night){document.body.classList.toggle('night',night);themeBtn.textContent=night?'☀️ 낮':'🌙 밤'}
+themeBtn.onclick=function(){setTheme(!document.body.classList.contains('night'))};
+if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)setTheme(true);
+var sidebar=document.getElementById('sidebar'),modal=document.getElementById('modal');
+function closeAll(){sidebar.classList.remove('open');sidebar.inert=true;sidebar.setAttribute('aria-hidden','true');modal.classList.remove('open')}
+document.getElementById('detailBtn').onclick=function(){fillSide();var open=sidebar.classList.toggle('open');sidebar.inert=!open;sidebar.setAttribute('aria-hidden',open?'false':'true')};
+document.getElementById('sideClose').onclick=closeAll;
+document.getElementById('sourceBtn').onclick=function(){modal.classList.add('open')};
+document.getElementById('modalClose').onclick=closeAll;
+modal.addEventListener('click',function(e){if(e.target===modal)closeAll()});
+var editBtn=document.getElementById('editBtn');
+editBtn.onclick=function(){var on=document.body.classList.toggle('editing');editBtn.classList.toggle('on',on);editBtn.textContent=on?'수정 완료':'수정모드';document.querySelectorAll('.editable').forEach(function(el){el.contentEditable=on})};
+document.getElementById('saveBtn').onclick=function(){var clone=document.documentElement.cloneNode(true);clone.querySelectorAll('[contenteditable]').forEach(function(el){el.removeAttribute('contenteditable')});var blob=new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='기업-군-공공기관-협업학과-비교.html';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)};
+go(0);
+</script>
+</body>
+</html>
