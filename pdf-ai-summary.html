@@ -755,6 +755,43 @@ html[data-edit-mode="true"] .dots{opacity:.5}
 
 /* 오픈용(haru-docs) — 수정 모드 버튼·구분선 숨김. DOM은 유지해 JS 오류 없음 */
 #btnEdit,.tsep[data-edit-ui]{display:none !important}
+/* 휴대폰 세로 화면(html.m): 축소하지 않고 한 줄로 쌓는다 */
+@media screen{
+html.m,html.m body{overscroll-behavior:none}
+html.m #stage{left:0;top:0;width:100%;height:100%;height:100dvh;transform:none}
+html.m .orb,html.m .slide::after{display:none}
+html.m .slide{display:block;width:100%;height:100%;padding:66px 18px 92px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html.m .slide:has(> .deck-footer){padding-bottom:92px}html.m .deck-footer{position:static;margin-top:18px;text-align:left}
+html.m .s-head{margin-bottom:14px}html.m .kicker{font-size:13.5px;margin-bottom:8px}html.m .h2{font-size:28px;line-height:1.28;margin-bottom:8px}html.m .sub{font-size:16.5px}
+html.m .body{display:block !important;height:auto}html.m .col{display:block}html.m .col>*{margin-top:12px}html.m .body>.col:first-child>*:first-child{margin-top:0}html.m .body>*+*{margin-top:12px}
+html.m .kpi-num{font-size:64px;line-height:1.05}html.m .kpi.sm .kpi-num{font-size:52px}html.m .kpi-label,html.m .kpi.sm .kpi-label{font-size:15px;margin-top:4px;max-width:none}
+html.m .card{padding:16px 15px 14px !important;height:auto !important}html.m .c-title{font-size:17px}html.m .c-text{font-size:15.2px}html.m .tilt{transform:none !important}
+html.m .stat-row{grid-template-columns:minmax(0,1fr) !important;gap:9px}html.m .stat{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:center;padding:11px 14px}html.m .stat b{font-size:21px;white-space:nowrap}html.m .stat span{margin-top:0;font-size:14px}
+html.m .chip-row{gap:9px}html.m .chip{padding:12px}html.m .chip b{font-size:20px}html.m .chip span{font-size:13.5px}
+html.m .strip{font-size:14.5px;align-items:flex-start}html.m .strip .dotmark{margin-top:7px}
+html.m .chart-head{flex-wrap:wrap;gap:2px 10px}html.m .chart-head h3{font-size:16.5px}html.m .chart-head span{white-space:normal}
+html.m .chart-box{flex:none !important;height:290px !important}html.m .chart-box.dn{height:350px !important}html.m .chart-box.gb{height:var(--gh) !important}
+html.m .img-strip{height:138px !important}
+html.m .svg-wrap{display:block !important;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:8px !important}html.m .svg-wrap>svg{display:block;height:auto !important;max-width:none}html.m .svg-wrap>svg.wide{width:var(--dw) !important}
+.dhint{display:none}html.m .dhint{display:block;margin:4px 0 6px;font-size:13px;font-weight:700;color:var(--accent)}
+html.m .layer-card{grid-template-columns:54px minmax(0,1fr);gap:12px}html.m .layer-no{width:54px;height:54px}
+html.m .screen-row,html.m .screen-row.plain{grid-template-columns:82px minmax(0,1fr)}html.m .screen-txt{font-size:14.8px}
+html.m .road-grid,html.m .prompt-grid{display:block;height:auto}html.m .road-grid>.anim,html.m .prompt-grid>.anim{height:auto}html.m .road-grid>*+*,html.m .prompt-grid>*+*{margin-top:12px}
+html.m .road-text{font-size:15.2px}html.m .road-foot span{font-size:12.5px}html.m .road-foot b{font-size:15px}html.m .road-step:last-child{margin-bottom:12px}html.m .road-day{font-size:13px}
+html.m .prompt-box{font-size:15.5px}html.m .prompt-out{font-size:14px}html.m .prompt-out b{font-size:12.5px}
+html.m .ex-line,html.m .ex-list li{font-size:14.5px}html.m .ex-table{font-size:14.2px}html.m .ex-table td{padding:9px 5px}html.m .ex-table th{padding:6px 5px}html.m .ex-table td:first-child{width:72px}html.m .ex-table td:last-child{width:62px}html.m .ex-cap,html.m .ex-doc-h em,html.m .ex-line .pg,html.m .ex-table td .pg,html.m .ex-list li .pg,html.m .prompt-out .pg{font-size:12px}
+html.m .cmp-card{overflow:visible}html.m .cmp-head{flex-wrap:wrap;gap:2px 10px}html.m .cmp-head span{font-size:12.5px;white-space:normal}
+html.m .tscroll{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}html.m .cmp-table{min-width:580px;font-size:14px}html.m .cmp-table th{font-size:12px}html.m .cmp-table th:first-child{width:27%}html.m .cmp-table td:first-child,html.m .cmp-table th:first-child{position:sticky;left:0;z-index:1;background:var(--surface-solid)}html.m .cmp-table .rk,html.m .cmp-table .yes,html.m .cmp-table .no{font-size:11.5px}html.m .slide[id] .cmp-table td{padding:10px 5px}
+html.m .rec-table{font-size:14px}html.m .rec-table th{font-size:12px}html.m .rec-table td:nth-child(3){font-size:13.5px}
+html.m .slide.cover{padding:0}html.m .cover-media,html.m .cover-shade{position:fixed;height:100%}html.m .cover-shade{background:linear-gradient(180deg,rgba(10,14,24,.66),rgba(10,14,24,.84) 45%,rgba(10,14,24,.9))}html.m .cover-img{transform:none}
+html.m .cover-inner{width:auto;padding:80px 18px 0}html.m .cover-eyebrow{font-size:13px;letter-spacing:.1em;margin-bottom:14px}html.m .cover-title{font-size:42px;line-height:1.14;letter-spacing:-.035em}html.m .cover-sub{font-size:21px;margin-top:14px}html.m .cover-desc{font-size:16px;margin-top:12px;max-width:none}html.m .cover-meta{margin-top:18px;gap:8px}html.m .meta-pill{font-size:13px;padding:7px 12px}
+html.m .cover-stats{position:relative;left:auto;right:auto;bottom:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:22px 18px 88px}html.m .cover-stat{padding:12px 13px}html.m .cover-stat b{font-size:25px}html.m .cover-stat span:not(.num-v):not(.cs-unit){font-size:13px;white-space:normal;line-height:1.4}html.m .cover-stat .num-v{display:inline;font-size:inherit;font-weight:inherit;color:inherit;margin-top:0}html.m .cover-stat .cs-unit{margin-top:0}html.m .cover-stat>span{overflow-wrap:anywhere}
+html.m .stat span,html.m .chip span,html.m .img-cap,html.m .cover-stat>span,html.m .screen-txt,html.m .deck-footer,html.m .quote-by{word-break:keep-all}html.m .ex-table th:first-child{width:72px}html.m .ex-table th:last-child{width:62px}
+html.m .toolbar{left:0;right:0;top:0;max-width:none;flex-wrap:nowrap;justify-content:flex-end;border-radius:0;border-width:0 0 1px;padding:8px 10px;background:var(--sb-bg);box-shadow:none;backdrop-filter:none}html.m .tbtn{height:34px;padding:0 9px;font-size:13px}html.m .toolbar .tsep,html.m #btnFs,html.m #btnFull,html.m #btnFullscreen{display:none}
+html.m .bottom-nav{left:0;right:0;bottom:0;transform:none;justify-content:space-between;border-radius:0;border-width:1px 0 0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--sb-bg);box-shadow:none;backdrop-filter:none}html.m .nav-btn{width:44px;height:44px}html.m .page-label{font-size:13px}
+html.m #detail-sidebar{width:100%}html.m .sb-body{padding:18px 18px 40px}html.m .sb-head{padding:14px 18px}html.m .sb-title{font-size:23px}html.m .dlg-body{padding:16px 18px 24px}html.m .sb-kpi b{font-size:20px;white-space:normal}
+}
+.tscroll{display:contents}
 </style>
 <script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -935,8 +972,8 @@ html[data-edit-mode="true"] .dots{opacity:.5}
       <div class="anim" style="display:flex;flex-direction:column;flex:1;min-height:0">
         <div class="card tilt" style="padding:16px 18px 12px;flex:1;display:flex;flex-direction:column;min-height:0">
           <div class="chart-head"><h3 data-editable>복붙 vs 파일 업로드 — AI에 전달되는 것</h3><span data-editable>2026.12 도움말 기준</span></div>
-          <div class="svg-wrap" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px 10px 8px">
-            <svg viewBox="0 0 640 332" role="img" aria-label="텍스트만 복붙할 때와 PDF 파일을 업로드할 때 AI에 전달되는 정보 비교" style="max-height:100%;width:100%">
+          <div class="dhint">그림을 옆으로 밀어 보세요</div><div class="svg-wrap" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px 10px 8px">
+            <svg class="wide" viewBox="0 0 640 332" role="img" aria-label="텍스트만 복붙할 때와 PDF 파일을 업로드할 때 AI에 전달되는 정보 비교" style="--dw:624px;max-height:100%;width:100%">
               <g class="svg-t">
                 <rect x="6" y="6" width="300" height="320" rx="14" fill="var(--surface-2)" stroke="var(--line-strong)"/>
                 <text x="24" y="34" font-size="15.5" font-weight="850" fill="var(--rose)">텍스트만 복붙</text>
@@ -1347,8 +1384,57 @@ function _t(t){return t+.5|0}const yt=(t,e,i)=>Math.max(Math.min(t,i),e);functio
   var dialog = $('#sourcesDialog');
   var sbBody = $('#sbBody');
 
+
+  /* 휴대폰 세로 화면: 축소하지 않고 한 줄로 쌓는다 (html.m) */
+  var mobQ = window.matchMedia('(max-width:820px) and (orientation:portrait)');
+  function isM() { return document.documentElement.classList.contains('m'); }
+  function setM() { document.documentElement.classList.toggle('m', mobQ.matches); }
+  setM();
+
+  function tw(s, fs) { var n = 0; for (var i = 0; i < s.length; i++) n += s.charCodeAt(i) > 255 ? 0.9 : 0.56; return n * fs; }
+  /* 휴대폰 차트: 나란한 막대는 가로로 눕히고, 긴 이름은 줄을 나누고, 도넛 범례는 아래로 내린다 */
+  function newChart(ctx, cfg) {
+    if (!isM()) return new Chart(ctx, cfg);
+    var o = cfg.options, L = cfg.data.labels || [], box = ctx.canvas.parentNode, D = cfg.data.datasets;
+    if (cfg.type === 'doughnut') { box.classList.add('dn'); var g = o.plugins && o.plugins.legend; if (g && g.display) { g.position = 'bottom'; if (g.labels) g.labels.padding = 9; } return new Chart(ctx, cfg); }
+    if (cfg.type === 'bar') {
+      D.forEach(function (d) { delete d.barThickness; if (!d.barPercentage) { d.barPercentage = 0.8; d.categoryPercentage = 0.8; } });
+      var fsz = 13, slot = 280 / Math.max(1, L.length);
+      if (o.indexAxis !== 'y' && !(o.scales.y && o.scales.y.stacked) && (D.length > 1 || L.length > 6 || L.some(function (l) { return String(l).split(' ').some(function (w) { return tw(w, fsz) > slot; }); }))) {
+        var sx = o.scales.x, sy = Object.assign({}, o.scales.y); o.indexAxis = 'y'; o.scales = { x: sy, y: sx }; o.layout = { padding: { top: 4, right: 62 } };
+      }
+      if (o.indexAxis === 'y') { box.classList.add('gb'); box.style.setProperty('--gh', Math.max(250, L.length * (D.length > 1 ? 52 : 34) + 84) + 'px'); if (o.scales.x) o.scales.x.ticks = Object.assign({}, o.scales.x.ticks, { maxRotation: 0, autoSkipPadding: 16 }); }
+    }
+    if (o.indexAxis === 'y' && cfg.type === 'bar' && o.scales.x) { /* 음수 막대 왼쪽에 값이 들어갈 자리 */
+      var all = [].concat.apply([], D.map(function (d) { return d.data; })).filter(function (v) { return typeof v === 'number'; }), lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+      if (lo < 0) { var need = lo - (hi - lo) * 0.3; if (!(o.scales.x.min <= need)) o.scales.x.min = Math.floor(need); }
+    }
+    var h = o.indexAxis === 'y', a = o.scales && o.scales[h ? 'y' : 'x'];
+    if (a && cfg.type !== 'scatter' && cfg.type !== 'bubble') {
+      var w = h ? 104 : 274 / Math.max(1, L.length) - 5, k = a.ticks = Object.assign({}, a.ticks);
+      k.font = Object.assign({}, k.font, { size: 13 }); k.maxRotation = 0; k.autoSkip = false;
+      k.callback = function (v) {
+        var l = L[v]; if (typeof l !== 'string' || tw(l, 13) <= w) return l;
+        var out = [], c = '';
+        l.split(/(?<= )|(?<=·)/).forEach(function (s) {
+          if (tw(s.trim(), 13) > w && s.trim().length > 3) { if (c) out.push(c.trim()); c = ''; s = s.trim(); var n = Math.ceil(tw(s, 13) / w), q = Math.ceil(s.length / n); for (var i = 0; i < s.length; i += q) out.push(s.slice(i, i + q)); return; }
+          if (c && tw((c + s).trim(), 13) > w) { out.push(c.trim()); c = ''; }
+          c += s;
+        });
+        if (c) out.push(c.trim());
+        return out;
+      };
+    }
+    return new Chart(ctx, cfg);
+  }
   /* ---------- scale stage ---------- */
   function fit() {
+    var was = isM(); setM();
+    if (was !== isM()) { /* 화면을 돌리면 차트를 그 방향에 맞게 다시 그린다 */
+      Object.keys(charts).forEach(function (k) { if (charts[k]) { var bx = charts[k].canvas.parentNode; charts[k].destroy(); bx.classList.remove('gb', 'dn'); } delete charts[k]; });
+      if (cur >= 0) setTimeout(function () { initChartFor(cur); }, 60);
+    }
+    if (isM()) { stage.style.setProperty('--scale', '1'); return; }
     var s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
     stage.style.setProperty('--scale', String(Math.max(0.2, Math.min(s, 2.4))));
   }
@@ -1469,6 +1555,13 @@ function _t(t){return t+.5|0}const yt=(t,e,i)=>Math.max(Math.min(t,i),e);functio
               ctx.fillText(txt, el.x + 7, el.y + 0.5);
             }
           } else {
+            if (isM() && chart.config.type === 'line') { /* 선에 걸치지 않게 값을 비켜 쓴다 */
+              var n = meta.data.length, last = i === n - 1, q = last ? meta.data[i - 1] : meta.data[i + 1], up = q && (last ? el.y < q.y : q.y < el.y);
+              var low = (i === 0 && up) || (last && !up);
+              ctx.textAlign = last ? 'right' : i === 0 ? 'left' : up ? 'right' : 'left'; ctx.textBaseline = low ? 'top' : 'bottom';
+              ctx.fillText(txt, last ? el.x + 5 : i === 0 ? el.x + 3 : el.x + (up ? 5 : -5), low ? el.y + 8 : el.y - 8);
+              return;
+            }
             ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
             ctx.fillText(txt, el.x + (chart.$ldx || 0), el.y - (chart.$ldy || 6));
           }
@@ -1538,7 +1631,7 @@ function _t(t){return t+.5|0}const yt=(t,e,i)=>Math.max(Math.min(t,i),e);functio
   function buildC2() {
     return ensureChart(1, 'c2', function (ctx, p) {
       var cols = [p.teal, p.teal, p.blue, p.accent, p.accent, p.rose];
-      var chart = new Chart(ctx, {
+      var chart = newChart(ctx, {
         type: 'bar',
         data: {
           labels: ['GPT-5.4 Nano', 'Gemini 2.5 Flash-Lite', 'Gemini 2.5 Flash', 'GPT-4o', 'Claude Haiku 4.5', 'Claude Sonnet 4.6'],
@@ -1575,7 +1668,7 @@ function _t(t){return t+.5|0}const yt=(t,e,i)=>Math.max(Math.min(t,i),e);functio
   function buildC3() {
     return ensureChart(2, 'c3', function (ctx, p) {
       var cols = [p.slate, p.teal, p.accent, p.blue];
-      var chart = new Chart(ctx, {
+      var chart = newChart(ctx, {
         type: 'bar',
         data: {
           labels: ['Gemini (무료)', 'NotebookLM · Gemini Notebook', 'Claude', 'ChatGPT'],
@@ -1611,7 +1704,7 @@ function _t(t){return t+.5|0}const yt=(t,e,i)=>Math.max(Math.min(t,i),e);functio
   /* c5 — GPT-4 정확도 vs 입력 길이 (RULER, COLM 2024, %) */
   function buildC5() {
     return ensureChart(4, 'c5', function (ctx, p) {
-      var chart = new Chart(ctx, {
+      var chart = newChart(ctx, {
         type: 'line',
         data: {
           labels: ['4K', '8K', '16K', '32K', '64K', '128K'],
@@ -1659,7 +1752,7 @@ function _t(t){return t+.5|0}const yt=(t,e,i)=>Math.max(Math.min(t,i),e);functio
   function buildC7() {
     return ensureChart(6, 'c7', function (ctx, p) {
       var cols = [p.teal, p.teal, p.accent, p.rose];
-      var chart = new Chart(ctx, {
+      var chart = newChart(ctx, {
         type: 'bar',
         data: {
           labels: ['Ask Practical Law AI', 'Lexis+ AI', 'Westlaw AI-AR', 'GPT-4'],
@@ -1696,7 +1789,7 @@ function _t(t){return t+.5|0}const yt=(t,e,i)=>Math.max(Math.min(t,i),e);functio
   function buildC8() {
     return ensureChart(7, 'c8', function (ctx, p) {
       var cols = [p.slate, p.slate, p.accent, p.rose];
-      var chart = new Chart(ctx, {
+      var chart = newChart(ctx, {
         type: 'bar',
         data: {
           labels: ['고객 이름·정보', '직원 이름·정보', '비공개 회사 정보', '내부 프로세스 정보'],
@@ -2021,6 +2114,7 @@ function _t(t){return t+.5|0}const yt=(t,e,i)=>Math.max(Math.min(t,i),e);functio
     if (cur >= 0) slides[cur].classList.remove('active');
     cur = idx;
     var s = slides[cur];
+    if (isM()) s.scrollTop = 0;
     var anims = $$('.anim', s);
     anims.forEach(function (el, i) { el.style.setProperty('--i', String(Math.min(i, 10))); });
     s.classList.add('active');
@@ -2165,7 +2259,7 @@ function _t(t){return t+.5|0}const yt=(t,e,i)=>Math.max(Math.min(t,i),e);functio
 
     /* wheel navigation */
     window.addEventListener('wheel', function (e) {
-      if (editMode || sbOpen) return;
+      if (isM() || editMode || sbOpen) return;
       if (e.target && e.target.closest && e.target.closest('#detail-sidebar, #sourcesDialog')) return;
       var now = Date.now();
       var d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
@@ -2175,6 +2269,28 @@ function _t(t){return t+.5|0}const yt=(t,e,i)=>Math.max(Math.min(t,i),e);functio
       wheelLock = now;
       go(cur + (d > 0 ? 1 : -1));
     }, { passive: false });
+
+
+  /* 손가락으로 넘기기. 표·그림·차트·버튼과 열린 창에서 시작한 터치는 뺀다 */
+  (function () {
+    var x = null, y = 0, dir = 0;
+    document.addEventListener('touchstart', function (e) {
+      x = null; dir = 0;
+      if (!isM() || e.touches.length > 1 || editMode || sbOpen || (dialog && dialog.open) || e.target.closest('.svg-wrap,.tscroll,.chart-box,.toolbar,.bottom-nav,#controls,table,input,button')) return;
+      x = e.touches[0].clientX; y = e.touches[0].clientY;
+    }, { passive: true });
+    document.addEventListener('touchmove', function (e) {
+      if (x === null) return;
+      var dx = e.touches[0].clientX - x, dy = e.touches[0].clientY - y;
+      if (!dir && Math.max(Math.abs(dx), Math.abs(dy)) > 8) dir = Math.abs(dx) > Math.abs(dy) * 1.2 ? 1 : 2;
+      if (dir === 1 && e.cancelable) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener('touchend', function (e) {
+      if (x === null) return;
+      var dx = e.changedTouches[0].clientX - x; x = null;
+      if (dir === 1 && Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  })();
 
     /* keyboard */
     window.addEventListener('keydown', function (e) {
