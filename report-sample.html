@@ -251,7 +251,7 @@ body.editing #editbar{display:flex}
 .toc .n{font-size:12px;font-weight:800;color:var(--accent2);letter-spacing:.12em}
 .toc h3{font-size:17px;font-weight:900;margin:6px 0 5px}
 .toc p{font-size:13.5px;line-height:1.55;color:var(--muted);font-weight:500}
-@media (max-width:900px){.cond-grid,.toc{grid-template-columns:1fr 1fr}.rank{grid-template-columns:44px 1fr}.rank p{grid-column:2}#dots{display:none}table{font-size:11px}th,td{padding:7px 4px;white-space:normal}.table-card{overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch;flex-shrink:0;padding:8px 10px}}
+@media (max-width:900px){.cond-grid,.toc{grid-template-columns:1fr 1fr}.rank{grid-template-columns:44px 1fr}.rank p{grid-column:2}#dots{display:none}table{font-size:13px;min-width:540px}th,td{padding:8px 6px;white-space:nowrap}.table-card{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px 10px}}
 
 .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
 .vs{padding:26px}
@@ -301,7 +301,7 @@ body.editing #editbar{display:flex}
       <div class="pills rise">
         <span class="pill">가상 조건: 부천 거주</span><span class="pill">희망: 컴퓨터·AI 계열</span><span class="pill">후보 5곳</span><span class="pill">대학알리미 공시 기반</span><span class="pill">한국장학재단 5구간 실부담</span><span class="pill">입시 컨설팅 아님</span>
       </div>
-      <p class="tier-note rise">이 샘플은 <b>라이트 실속 비교형(29,900원)</b>입니다. <b>맞춤 전략형(99,000원)</b>은 성적·학생부 기반 가·나·다군 분석 + 원서접수 전날 피드백 포함 — <a href="custom-strategy-sample.html">맞춤형 샘플 1장 보기</a></p>
+      <p class="tier-note rise">이 샘플은 <b>라이트 실속 비교형(29,900원)</b>입니다. <b>맞춤 전략형(99,000원)</b>은 성적·학생부 기반 가·나·다군 분석 + 원서 전날 피드백 포함 — <a href="custom-strategy-sample.html">맞춤형 샘플 1장 보기</a></p>
       <div class="cover-stats rise">
         <div class="cstat"><div class="v num"><span class="count" data-target="5">0</span>곳</div><div class="l">조건 맞춤 후보 대학</div></div>
         <div class="cstat"><div class="v num"><span class="count" data-target="22">0</span>장</div><div class="l">비교·실부담·전략 구성</div></div>
@@ -690,7 +690,7 @@ body.editing #editbar{display:flex}
       </div>
       <p class="src rise">출처: 대학알리미 통합검색 및 각 대학 개별공시, 한국장학재단 공지·안내 · 지표 기준연도와 한계는 상단 ‘출처’와 ‘세부 내용’에서 확인하세요.</p>
       <p class="docmeta rise">기준: 등록금 전년도 공시(2026학년도) · 장학금 평균 2025년 · 취업률 2025년 공시 · 기숙사 2026.4.1 · 중도탈락률 2026년 공시 · 국가장학금 한국장학재단 2027년 안내(정부예산안 기준) &nbsp;|&nbsp; 문서 수정일 2026-12-23</p>
-      <p class="tier-note rise">이 샘플은 <b>라이트 실속 비교형(29,900원)</b>입니다. <b>맞춤 전략형(99,000원)</b>은 성적·학생부 기반 가·나·다군 분석 + 원서접수 전날 피드백 포함 — <a href="custom-strategy-sample.html">맞춤형 샘플 1장 보기</a></p>
+      <p class="tier-note rise">이 샘플은 <b>라이트 실속 비교형(29,900원)</b>입니다. <b>맞춤 전략형(99,000원)</b>은 성적·학생부 기반 가·나·다군 분석 + 원서 전날 피드백 포함 — <a href="custom-strategy-sample.html">맞춤형 샘플 1장 보기</a></p>
       <p class="brandline rise"><span data-editable>자료: <b>하루 한컷</b> · 공공데이터 기반 대학 실속 비교 (입시 컨설팅이 아닌 비교 자료입니다) | 1:1 비교 리포트 문의:</span><a class="mail-btn" href="mailto:ryu7919@gmail.com" aria-label="ryu7919@gmail.com으로 메일 보내기">✉ ryu7919@gmail.com</a></p>
     </div>
   </section>
@@ -882,27 +882,12 @@ body.editing #editbar{display:flex}
     var now=Date.now();if(now-wheelLock<950||Math.abs(e.deltaY)<24)return;
     wheelLock=now;go(current+(e.deltaY>0?1:-1));
   },{passive:true});
-  var touchX=null,touchY=null,touchSkip=false;
-  document.addEventListener("touchstart",function(e){
-    touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;touchSkip=false;
-    if(document.getElementById("sidebar").classList.contains("open")||document.getElementById("sourceDialog").open){touchSkip=true;return;}
-    /* 표 등 가로 스크롤 영역 안에서 시작한 터치는 장 넘기기 대신 그 영역의 스크롤에 맡긴다. */
-    var node=e.target;
-    while(node&&node!==document.body){
-      if(node.nodeType===1){
-        if(node.classList&&node.classList.contains("table-card")){touchSkip=true;break;}
-        if(node.scrollWidth>node.clientWidth+2){
-          var ox=window.getComputedStyle(node).overflowX;
-          if(ox==="auto"||ox==="scroll"){touchSkip=true;break;}
-        }
-      }
-      node=node.parentNode;
-    }
-  },{passive:true});
+  var touchX=null;
+  document.addEventListener("touchstart",function(e){touchX=e.touches[0].clientX;},{passive:true});
   document.addEventListener("touchend",function(e){
-    if(touchX===null||editing||touchSkip){touchX=null;return;}
-    var dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;
-    if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy))go(current+(dx<0?1:-1));
+    if(touchX===null||editing)return;
+    var dx=e.changedTouches[0].clientX-touchX;
+    if(Math.abs(dx)>56)go(current+(dx<0?1:-1));
     touchX=null;
   },{passive:true});
   /* parallax + tilt */
