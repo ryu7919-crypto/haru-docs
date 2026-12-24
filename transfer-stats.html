@@ -14,7 +14,6 @@
  --shadow:0 24px 60px rgba(31,41,90,.16);--radius:22px;
 }
 body.night{--bg:#0b1020;--bg2:#131b36;--card:rgba(255,255,255,.07);--card-solid:#171f3d;--ink:#f2f5ff;--muted:#a9b4d0;--line:rgba(255,255,255,.14);--accent:#8b85ff;--accent2:#2dd4bf;--amber:#fbbf24;--pink:#fb8fb0;--shadow:0 24px 60px rgba(0,0,0,.5)}
-html[data-saved="true"] [data-edit-ui]{display:none!important}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;display:flex;flex-direction:column;min-height:100dvh;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:radial-gradient(1100px 700px at 85% -10%,var(--bg2),transparent),var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:break-word;transition:background .4s,color .4s}
@@ -104,7 +103,6 @@ nav.controls{position:relative;z-index:5;max-width:1320px;margin:0 auto;width:10
 #modal.open{display:flex}
 #modal .box{background:var(--card-solid);border-radius:24px;max-width:720px;width:100%;max-height:86dvh;overflow:auto;padding:28px;box-shadow:var(--shadow)}
 #modal li{line-height:1.7;color:var(--muted)}
-.editing [data-editable]{outline:2px dashed var(--amber);outline-offset:3px;border-radius:6px}
 .hero-num{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
 .hero-num .card{min-width:180px;flex:1}
 .cover-art{position:absolute;right:-60px;bottom:-150px;width:min(46%,500px);opacity:.45;pointer-events:none;z-index:0}
@@ -127,10 +125,18 @@ nav.controls{position:relative;z-index:5;max-width:1320px;margin:0 auto;width:10
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .deck-footer{position:absolute;left:84px;right:84px;bottom:70px;z-index:21;text-align:center;font-size:12.5px;line-height:1.55;color:var(--muted);letter-spacing:-.01em;pointer-events:auto}.deck-footer span{display:block}.slide > .deck-footer{position:static;margin-top:auto;padding-top:14px;flex:none}.slide:has(> .deck-footer){overflow-y:auto}.slide:has(> .deck-footer) > *{flex-shrink:0;min-height:auto}  /* 이 덱은 슬라이드가 화면 크기에 따라 바뀌어, 바닥글을 마지막 장 본문 끝에 이어 붙임 */
-/* 공개 자료실: 수정 모드 버튼 숨김 */#editBtn{display:none !important}
 </style>
 
 <script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>/* 표·가로 스크롤 영역에서 시작했거나 세로로 더 크게 움직인 터치는 장을 넘기지 않는다 */
+(function(){var x=0,y=0,touchSkip=false;
+function inWide(t){for(var n=t&&t.nodeType===1?t:t&&t.parentElement;n&&n!==document.body;n=n.parentElement){
+if(n.matches('table,.tbl,.table-card'))return true;
+if(n.scrollWidth>n.clientWidth+4&&/auto|scroll/.test(getComputedStyle(n).overflowX)&&!n.matches('.slide,.wrap'))return true;}return false;}
+window.addEventListener('touchstart',function(e){touchSkip=e.touches.length>1||inWide(e.target);x=e.touches[0].clientX;y=e.touches[0].clientY;},{capture:true,passive:true});
+window.addEventListener('touchend',function(e){var p=e.changedTouches[0],dx=p.clientX-x,dy=p.clientY-y;
+if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(dy))))e.stopImmediatePropagation();},{capture:true,passive:true});
+})();</script>
 </head>
 <body>
 <div id="progress"></div>
@@ -141,35 +147,33 @@ nav.controls{position:relative;z-index:5;max-width:1320px;margin:0 auto;width:10
   <button id="themeBtn" type="button" aria-label="낮 밤 전환">🌙 밤 모드</button>
   <button id="detailBtn" type="button">세부 내용</button>
   <button id="sourceBtn" type="button">출처</button>
-  <button id="editBtn" type="button" data-edit-ui>수정모드</button>
-  <button id="saveBtn" type="button" data-edit-ui>저장(발표용 HTML)</button>
  </div>
 </header>
 <main><div id="stage" aria-live="polite">
 
 <!-- 1 표지 -->
 <section class="slide" data-title="표지">
- <div class="kicker" data-editable>대학알리미 공시 · 모집요강 · 실태조사 기반</div>
- <h1 data-editable>편입생 실태·<br>통계 분석</h1>
- <p class="lead" data-editable>경쟁률 격차부터 학점은행제 경로, 비용, 12개월 준비 로드맵, 입학 후 적응까지 — 숫자로 보는 편입의 실제 모습입니다.</p>
+ <div class="kicker">대학알리미 공시 · 모집요강 · 실태조사 기반</div>
+ <h1>편입생 실태·<br>통계 분석</h1>
+ <p class="lead">경쟁률 격차부터 학점은행제 경로, 비용, 12개월 준비 로드맵, 입학 후 적응까지 — 숫자로 보는 편입의 실제 모습입니다.</p>
  <div class="hero-num">
   <div class="card tilt"><div class="big accent"><span data-count="35.5" data-dec="1">0</span><small>:1</small></div><p>경희대(서울) 일반편입 경쟁률<br>2026년 공시 · 모집 261명 / 지원 9,275명</p></div>
   <div class="card tilt"><div class="big teal"><span data-count="7872">0</span><small>명</small></div><p>수도권 29개 대학 2026학년도<br>편입 선발 인원 (전년 대비 +10.4%, 보도 수치)</p></div>
   <div class="card tilt"><div class="big amber"><span data-count="17">0</span><small>장</small></div><p>제도·통계·비용·준비·적응을<br>한 흐름으로 정리한 발표자료</p></div>
  </div>
  <svg class="cover-art" viewBox="0 0 520 340" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#0e9f8a"/></linearGradient></defs><g fill="url(#cg)" opacity=".85"><rect x="30" y="230" width="56" height="90" rx="10"/><rect x="116" y="185" width="56" height="135" rx="10"/><rect x="202" y="140" width="56" height="180" rx="10"/><rect x="288" y="95" width="56" height="225" rx="10"/><rect x="374" y="45" width="56" height="275" rx="10"/></g><path d="M40 215 L150 168 L235 122 L320 78 L430 30" fill="none" stroke="#e8890c" stroke-width="7" stroke-linecap="round"/><circle cx="430" cy="30" r="11" fill="#e8890c"/></svg>
- <div class="foot" data-editable>기준: 대학알리미 편입학 선발 결과 공시(2026년), 각 대학 2026학년도 편입학 모집요강, 한국방송통신대 2025 신·편입생 실태조사. 비용은 범위 표기이며 교육원·학원마다 다릅니다.</div>
+ <div class="foot">기준: 대학알리미 편입학 선발 결과 공시(2026년), 각 대학 2026학년도 편입학 모집요강, 한국방송통신대 2025 신·편입생 실태조사. 비용은 범위 표기이며 교육원·학원마다 다릅니다.</div>
 </section>
 
 <!-- 2 핵심 요약 -->
 <section class="slide" data-title="핵심 요약">
  <div class="kicker">Executive Summary</div>
- <h2 data-editable>결론 먼저: 편입은 ‘대학 간 격차’가 핵심입니다</h2>
+ <h2>결론 먼저: 편입은 ‘대학 간 격차’가 핵심입니다</h2>
  <div class="grid g2">
-  <div class="card tilt"><span class="tag">경쟁률</span><h3 data-editable>수도권 사립대와 지방 국립대, 10배 이상 차이</h3><p data-editable>2026년 공시 기준 경희대(서울) 일반편입 35.5:1인 반면 공주대는 2.6:1입니다. 같은 ‘편입’이라도 목표 대학에 따라 난이도가 전혀 다릅니다.</p></div>
-  <div class="card tilt"><span class="tag t">전형</span><h3 data-editable>수도권 주요 대학은 편입영어가 승부처</h3><p data-editable>필기고사만으로 뽑는 대학부터 전적대학 성적·서류를 섞는 대학까지. 자연계는 편입수학 병행이 기본입니다.</p></div>
-  <div class="card tilt"><span class="tag a">경로</span><h3 data-editable>학점은행제는 자격을 만드는 또 하나의 길</h3><p data-editable>전문학사 80학점·학사 140학점으로 일반·학사편입 자격을 만들 수 있고, 자격증·독학사·전적대 학점으로 기간과 비용을 줄일 수 있습니다.</p></div>
-  <div class="card tilt"><span class="tag">적응</span><h3 data-editable>합격 후 어려움은 ‘시간·계획·절차’</h3><p data-editable>실태조사(원격대학 사례)에서 진학 방해요인 1위는 ‘공부할 시간 내기 어려움’ 35.5%였습니다. 강의보다 학습계획 수립이 가장 어려웠습니다.</p></div>
+  <div class="card tilt"><span class="tag">경쟁률</span><h3>수도권 사립대와 지방 국립대, 10배 이상 차이</h3><p>2026년 공시 기준 경희대(서울) 일반편입 35.5:1인 반면 공주대는 2.6:1입니다. 같은 ‘편입’이라도 목표 대학에 따라 난이도가 전혀 다릅니다.</p></div>
+  <div class="card tilt"><span class="tag t">전형</span><h3>수도권 주요 대학은 편입영어가 승부처</h3><p>필기고사만으로 뽑는 대학부터 전적대학 성적·서류를 섞는 대학까지. 자연계는 편입수학 병행이 기본입니다.</p></div>
+  <div class="card tilt"><span class="tag a">경로</span><h3>학점은행제는 자격을 만드는 또 하나의 길</h3><p>전문학사 80학점·학사 140학점으로 일반·학사편입 자격을 만들 수 있고, 자격증·독학사·전적대 학점으로 기간과 비용을 줄일 수 있습니다.</p></div>
+  <div class="card tilt"><span class="tag">적응</span><h3>합격 후 어려움은 ‘시간·계획·절차’</h3><p>실태조사(원격대학 사례)에서 진학 방해요인 1위는 ‘공부할 시간 내기 어려움’ 35.5%였습니다. 강의보다 학습계획 수립이 가장 어려웠습니다.</p></div>
  </div>
  <div class="foot">이 자료의 모든 수치는 출처와 기준연도를 각 장 하단에 표시했습니다. 없는 수치는 만들지 않았습니다.</div>
 </section>
@@ -177,33 +181,33 @@ nav.controls{position:relative;z-index:5;max-width:1320px;margin:0 auto;width:10
 <!-- 3 경쟁률 격차 -->
 <section class="slide" data-title="경쟁률 격차">
  <div class="kicker">Statistics 01 · 2026년 공시</div>
- <h2 data-editable>대학 유형별 편입 경쟁률, 최대 13.7배 격차</h2>
+ <h2>대학 유형별 편입 경쟁률, 최대 13.7배 격차</h2>
  <div class="chart" id="compChart"></div>
  <div class="legend"><span><span class="dotkey" style="background:var(--accent)"></span>일반편입</span><span><span class="dotkey" style="background:var(--accent2)"></span>학사편입</span><span>막대 길이는 경쟁률에 비례합니다.</span></div>
- <p style="margin:12px 0 0" data-editable><b>해석:</b> 수도권 사립대와 지방 국립대 사이 경쟁률 격차가 10배 이상 벌어집니다. 학사편입은 일반편입보다 경쟁률이 낮은 경향이 뚜렷합니다.</p>
+ <p style="margin:12px 0 0"><b>해석:</b> 수도권 사립대와 지방 국립대 사이 경쟁률 격차가 10배 이상 벌어집니다. 학사편입은 일반편입보다 경쟁률이 낮은 경향이 뚜렷합니다.</p>
  <div class="foot">출처: 대학알리미(한국대학교육협의회) 대학정보공시 4-라-2 편입학 선발 결과 학교 단위 합산, 2026년 공시. 경희대 일반 모집 261·지원 9,275 / 충북대 298·2,451 / 경북대 427·2,295 / 전북대 474·1,923 / 공주대 256·666.</div>
 </section>
 
 <!-- 4 3개년 추세 -->
 <section class="slide" data-title="3개년 추세">
  <div class="kicker">Statistics 02 · 2024→2026 공시</div>
- <h2 data-editable>추세는 대학마다 갈립니다 — 일괄 전망은 위험합니다</h2>
+ <h2>추세는 대학마다 갈립니다 — 일괄 전망은 위험합니다</h2>
  <div class="grid g3">
   <div class="card tilt"><span class="tag">고경쟁 유지</span><h3>경희대(서울) 일반편입</h3><div class="big accent">35.2 → 37.7 → 35.5</div><p>학사편입은 20.0 → 17.7 → 16.7로 완화되는 흐름입니다.</p></div>
   <div class="card tilt"><span class="tag t">상승</span><h3>충북대 · 경북대 일반편입</h3><div class="big teal">5.3 → 8.2</div><p>충북대 5.3 → 7.3 → 8.2, 경북대 4.0 → 4.4 → 5.4로 지방 국립대 경쟁이 강해지고 있습니다.</p></div>
   <div class="card tilt"><span class="tag a">하락</span><h3>공주대 일반편입</h3><div class="big amber">3.5 → 2.6</div><p>3.5 → 3.3 → 2.6으로 하락. 같은 지방 국립대라도 방향이 다릅니다.</p></div>
  </div>
- <div class="card" style="margin-top:14px"><h3 data-editable>그래서 필요한 것</h3><p data-editable>‘편입이 쉬워진다/어려워진다’는 한 줄 전망보다, <b style="color:var(--ink)">목표 대학·학과별 모집인원과 최근 3개년 경쟁률을 직접 확인</b>하는 것이 정확합니다. 모집인원은 결원 규모에 따라 해마다 달라집니다.</p></div>
+ <div class="card" style="margin-top:14px"><h3>그래서 필요한 것</h3><p>‘편입이 쉬워진다/어려워진다’는 한 줄 전망보다, <b style="color:var(--ink)">목표 대학·학과별 모집인원과 최근 3개년 경쟁률을 직접 확인</b>하는 것이 정확합니다. 모집인원은 결원 규모에 따라 해마다 달라집니다.</p></div>
  <div class="foot">출처: 대학알리미 편입학 선발 결과 공시 2024·2025·2026년. 경쟁률 = 지원자 수 ÷ 모집인원.</div>
 </section>
 
 <!-- 5 제도 -->
 <section class="slide" data-title="일반 vs 학사편입">
  <div class="kicker">System</div>
- <h2 data-editable>일반편입 vs 학사편입, 구조부터 다릅니다</h2>
+ <h2>일반편입 vs 학사편입, 구조부터 다릅니다</h2>
  <div class="grid g2">
-  <div class="card tilt"><span class="tag">일반편입 · 정원 내</span><h3 data-editable>결원이 생긴 만큼만 뽑습니다</h3><ul class="tight"><li><b>선발 범위:</b> 정원 내 결원(1·2학년 제적 등) 범위</li><li><b>자격:</b> 전문학사 취득(예정) 또는 대학별 학사과정 <b>70~80학점 이상</b> (예: 중앙대·충북대 70학점, 전남대·경상국립대 80학점)</li><li><b>성적 기준:</b> 전적대학 성적 백분율 기준을 두는 대학도 있음 (충북대 75점, 전남대 80점 사례)</li><li><b>모집 학년:</b> 대체로 3학년</li></ul></div>
-  <div class="card tilt"><span class="tag t">학사편입 · 정원 외</span><h3 data-editable>정원 밖에서, 상한 안에서 뽑습니다</h3><ul class="tight"><li><b>선발 범위:</b> 정원 외, 총입학정원의 <b>2% 이내</b>·모집단위별 <b>4% 이내</b> (국립대 기본계획 사례)</li><li><b>자격:</b> 학사학위 취득(예정)만 가능 — 학점만으로는 불가</li><li><b>경쟁률 사례(2026):</b> 고려대 9.16:1, 연세대 11.16:1, 이화여대 12.79:1</li><li>일반편입보다 낮은 경우가 많지만 모집인원이 적어 학과별 편차가 큽니다</li></ul></div>
+  <div class="card tilt"><span class="tag">일반편입 · 정원 내</span><h3>결원이 생긴 만큼만 뽑습니다</h3><ul class="tight"><li><b>선발 범위:</b> 정원 내 결원(1·2학년 제적 등) 범위</li><li><b>자격:</b> 전문학사 취득(예정) 또는 대학별 학사과정 <b>70~80학점 이상</b> (예: 중앙대·충북대 70학점, 전남대·경상국립대 80학점)</li><li><b>성적 기준:</b> 전적대학 성적 백분율 기준을 두는 대학도 있음 (충북대 75점, 전남대 80점 사례)</li><li><b>모집 학년:</b> 대체로 3학년</li></ul></div>
+  <div class="card tilt"><span class="tag t">학사편입 · 정원 외</span><h3>정원 밖에서, 상한 안에서 뽑습니다</h3><ul class="tight"><li><b>선발 범위:</b> 정원 외, 총입학정원의 <b>2% 이내</b>·모집단위별 <b>4% 이내</b> (국립대 기본계획 사례)</li><li><b>자격:</b> 학사학위 취득(예정)만 가능 — 학점만으로는 불가</li><li><b>경쟁률 사례(2026):</b> 고려대 9.16:1, 연세대 11.16:1, 이화여대 12.79:1</li><li>일반편입보다 낮은 경우가 많지만 모집인원이 적어 학과별 편차가 큽니다</li></ul></div>
  </div>
  <div class="foot">확인 경로: 대학알리미 ‘학생 충원 현황(편입학 포함)’과 ‘편입학 선발 결과’ 공시로 매년 확인 가능(8월 공시). 자격 세부 기준은 대학별 모집요강이 우선합니다.</div>
 </section>
@@ -211,7 +215,7 @@ nav.controls{position:relative;z-index:5;max-width:1320px;margin:0 auto;width:10
 <!-- 6 전형 방식 -->
 <section class="slide" data-title="전형 방식 비교">
  <div class="kicker">Admissions · 2026학년도 모집요강 사례</div>
- <h2 data-editable>전형 방식 비교: 필기가 핵심, 반영 비율은 제각각</h2>
+ <h2>전형 방식 비교: 필기가 핵심, 반영 비율은 제각각</h2>
  <table>
   <tr><th>대학</th><th class="n">모집(일반·학사)</th><th>선발 방식</th></tr>
   <tr><td><b>한국외대(서울)</b></td><td class="n">139명 · 38명</td><td>필기고사만으로 선발. 인문 영어 50문항 60분, 자연 영어 25 + 수학 20문항 90분</td></tr>
@@ -219,14 +223,14 @@ nav.controls{position:relative;z-index:5;max-width:1320px;margin:0 auto;width:10
   <tr><td><b>국민대</b></td><td class="n">223명 · 57명</td><td>1단계 영어(자연계 일부 영어50+수학50), 2단계 1단계 70% + 전적대학 30%</td></tr>
   <tr><td><b>숙명여대</b></td><td class="n">—</td><td>1단계 필답 10배수 선발, 2단계 필답 80 + 서류 20</td></tr>
  </table>
- <p style="margin-top:14px" data-editable><b>해석:</b> 수도권 주요 대학은 편입영어(자연계는 수학 병행)가 핵심이고, 전적대학 성적·서류 비중은 대학마다 다릅니다. 목표 대학 요강부터 확인하고 공부 비중을 정해야 합니다.</p>
+ <p style="margin-top:14px"><b>해석:</b> 수도권 주요 대학은 편입영어(자연계는 수학 병행)가 핵심이고, 전적대학 성적·서류 비중은 대학마다 다릅니다. 목표 대학 요강부터 확인하고 공부 비중을 정해야 합니다.</p>
  <div class="foot">출처: 각 대학 2026학년도 편입학 모집요강. 모집인원·전형은 해마다 바뀌므로 지원 연도 요강으로 재확인하세요.</div>
 </section>
 
 <!-- 7 학점은행제 경로 -->
 <section class="slide" data-title="학점은행제 경로">
  <div class="kicker">Credit Bank System</div>
- <h2 data-editable>학점은행제 경로: 학위를 만들어 편입 자격을 갖추는 길</h2>
+ <h2>학점은행제 경로: 학위를 만들어 편입 자격을 갖추는 길</h2>
  <div class="grid g3">
   <div class="card tilt"><span class="tag">제도</span><h3>교육부장관 명의 학위</h3><p>교육부·국가평생교육진흥원 운영, 학점인정 등에 관한 법률 근거. 대학 졸업과 동등한 학력으로 인정됩니다.</p></div>
   <div class="card tilt"><span class="tag t">학위 요건</span><h3>전문학사 80 · 학사 140학점</h3><p>전문학사: 전공 45·교양 15 이상. 학사: 전공 60·교양 30 이상(전공필수 포함). 의무 18학점은 평가인정 학습과정 또는 시간제등록으로 이수 필수.</p></div>
@@ -242,7 +246,7 @@ nav.controls{position:relative;z-index:5;max-width:1320px;margin:0 auto;width:10
 <!-- 8 비용 시뮬레이션 -->
 <section class="slide" data-title="학점은행제 비용">
  <div class="kicker">Cost Simulation · 범위 표기</div>
- <h2 data-editable>학점은행제 비용 시뮬레이션: 출발점에 따라 크게 다릅니다</h2>
+ <h2>학점은행제 비용 시뮬레이션: 출발점에 따라 크게 다릅니다</h2>
  <div class="chart" id="costChart"></div>
  <div class="legend"><span>막대는 0~450만원 축에서 비용 범위를 나타냅니다. 교육원·할인 조건마다 달라지는 <b>범위</b>입니다.</span></div>
  <div class="grid g3">
@@ -256,7 +260,7 @@ nav.controls{position:relative;z-index:5;max-width:1320px;margin:0 auto;width:10
 <!-- 9 로드맵 -->
 <section class="slide" data-title="12개월 로드맵">
  <div class="kicker">Roadmap</div>
- <h2 data-editable>실제 준비 과정: 대부분 1년 이상 걸리는 연간 일정</h2>
+ <h2>실제 준비 과정: 대부분 1년 이상 걸리는 연간 일정</h2>
  <div class="timeline">
   <div class="tl tilt"><div class="when">3~6월</div><p><b>정보 수집·기초</b><br>목표 대학 요강 확인, 어휘 기초(1~2개월, 편입 전용 어휘 1,700단어 이상 사례)와 문법 체계(1~2개월)</p></div>
   <div class="tl tilt"><div class="when">7~8월</div><p><b>편입영어 집중</b><br>논리·독해 집중(2~3개월). 어휘·문법·논리·독해 중 독해 비중이 큽니다</p></div>
@@ -265,28 +269,28 @@ nav.controls{position:relative;z-index:5;max-width:1320px;margin:0 auto;width:10
   <div class="tl hot tilt"><div class="when">12월~1월</div><p><b>원서·필기시험</b><br>12월 초~중순 원서접수, 12월 중순~1월 필기시험. 마지막 1개월은 목표 대학 기출 실전</p></div>
   <div class="tl tilt"><div class="when">2월</div><p><b>합격 발표</b><br>등록과 학점·졸업 요건 최종 확인</p></div>
  </div>
- <p style="margin-top:16px" data-editable>편입영어는 수능·토익과 다른 전용 시험입니다. 철학·사회·과학 지문에 시간 압박이 걸리는 구조라, 전용 어휘와 독해 속도 훈련이 필요합니다.</p>
+ <p style="margin-top:16px">편입영어는 수능·토익과 다른 전용 시험입니다. 철학·사회·과학 지문에 시간 압박이 걸리는 구조라, 전용 어휘와 독해 속도 훈련이 필요합니다.</p>
  <div class="foot">일정은 일반적인 편입 전형 흐름이며, 대학마다 원서·시험일이 다릅니다. 학점은행제 병행 시 학위신청(2월 수여 기준 12월 15일~1월 15일 사례)과 원서 시기가 겹치는 점에 주의하세요.</div>
 </section>
 
 <!-- 10 준비 방식별 비용 -->
 <section class="slide" data-title="준비 방식별 비용">
  <div class="kicker">Preparation Cost · 범위 표기</div>
- <h2 data-editable>준비 방식별 비용 비교: 단위가 달라 그대로 비교하면 안 됩니다</h2>
+ <h2>준비 방식별 비용 비교: 단위가 달라 그대로 비교하면 안 됩니다</h2>
  <div class="grid g4">
   <div class="card tilt"><span class="tag">인강 패스</span><div class="big accent" style="font-size:clamp(24px,3vw,40px)">60만~120만원대</div><p>인문 60만~100만원대, 자연 70만~120만원대 (1~2년 수강 기준 사례)</p></div>
   <div class="card tilt"><span class="tag t">단과</span><div class="big teal" style="font-size:clamp(24px,3vw,40px)">10만~20만원대</div><p>과목·영역별 단과 수강 사례</p></div>
   <div class="card tilt"><span class="tag a">오프라인 종합반</span><div class="big amber" style="font-size:clamp(24px,3vw,40px)">월 40만~100만원</div><p>월 단위 수강료 수준. 1년이면 총액이 크게 달라집니다</p></div>
   <div class="card tilt"><span class="tag">1:1 관리형</span><div class="big pink" style="font-size:clamp(24px,3vw,40px)">월 100만원 이상</div><p>개별 관리형 프로그램 사례</p></div>
  </div>
- <div class="card" style="margin-top:14px"><h3 data-editable>총비용은 이렇게 계산하세요</h3><p data-editable>학점은행제 과목 수 × 단가 + 편입 준비 비용(월 수강료 × 개월 수) + 교재·응시료. 학점 이수와 편입영어 공부를 동시에 진행하면 시간 배분이 관건이고, 학위취득 예정자 지원 가능 여부는 대학별로 확인해야 합니다.</p></div>
+ <div class="card" style="margin-top:14px"><h3>총비용은 이렇게 계산하세요</h3><p>학점은행제 과목 수 × 단가 + 편입 준비 비용(월 수강료 × 개월 수) + 교재·응시료. 학점 이수와 편입영어 공부를 동시에 진행하면 시간 배분이 관건이고, 학위취득 예정자 지원 가능 여부는 대학별로 확인해야 합니다.</p></div>
  <div class="foot">비용은 자료마다 편차가 있어 범위로 표기했습니다. 인강 패스는 기간 전체, 종합반·관리형은 월 단위라 단위가 다릅니다.</div>
 </section>
 
 <!-- 11 김영편입 케이스 -->
 <section class="slide" data-title="김영편입 케이스">
  <div class="kicker">Case Study · 학원 발표 기준</div>
- <h2 data-editable>학원 케이스 ① 김영편입: 상품·비용·커리큘럼</h2>
+ <h2>학원 케이스 ① 김영편입: 상품·비용·커리큘럼</h2>
  <div class="grid g3">
   <div class="card tilt"><span class="tag">규모</span><h3>메가스터디교육의 편입 브랜드</h3><p>전국 캠퍼스 운영(2023년 보도 기준 28개 캠퍼스). 학원 발표 기준 누적 합격생 25만7천 명 홍보(2026년 사이트), 2025학년도 최종 합격 10,594명 발표(상위권 2,866명, 연세대 228명 등 — <b style="color:var(--ink)">학원 자체 발표 수치</b>).</p></div>
   <div class="card tilt"><span class="tag t">상품 구조</span><h3>종합반 · 인강 · 전문관</h3><p>오프라인 종합반(수준별 반, 1:1 담임 상담, 데일리 테스트, 모의고사), 인강 김영패스, 단과, 연고대·의약대 전문관, 김영평생교육원(학점은행제 연계, 수강료 최대 70% 지원 홍보).</p></div>
@@ -299,20 +303,20 @@ nav.controls{position:relative;z-index:5;max-width:1320px;margin:0 auto;width:10
 <!-- 12 합격 수기 -->
 <section class="slide" data-title="합격 수기 사례">
  <div class="kicker">Case Study · 합격 수기</div>
- <h2 data-editable>학원 케이스 ② 합격 수기에서 보이는 실제 경로</h2>
+ <h2>학원 케이스 ② 합격 수기에서 보이는 실제 경로</h2>
  <div class="grid g3">
   <div class="card tilt"><span class="tag">사례 1 · 인강</span><h3>운동선수 출신, 6개월 풀커리</h3><p>학점은행제 체육학과 학사편입 준비, 노베이스에서 인강 풀커리 6개월(7월~1월). 중앙대 경영 최초합, 외대·경희대 합격 (김영편입 합격수기).</p></div>
   <div class="card tilt"><span class="tag t">사례 2 · 병행</span><h3>고졸·계약직, 학점+독학사</h3><p>학점은행제 시간제+자격증으로 1년간 80여 학점, 독학사 병행해 학사학위 예정. 노원캠퍼스에서 영어·수학 병행, 경희대 지리학과 학사편입 합격 (2014 수기 — 오래된 사례).</p></div>
   <div class="card tilt"><span class="tag a">사례 3 · 종일반</span><h3>공익근무 중 학위 취득</h3><p>학점은행제 학사 취득 후 종로 종일반 11개월. 매일 어휘 150개, 문법 문제 3,000개 풀이 등 고강도 루틴 (학원 수기).</p></div>
  </div>
- <p style="margin-top:16px" data-editable><b>공통점:</b> 학점은행제로 자격을 만들면서 편입영어(자연계는 수학)를 병행했다는 점입니다. 다만 수기는 합격자 사례만 모은 것이라, 같은 경로의 전체 성공률을 보여주지는 않습니다.</p>
+ <p style="margin-top:16px"><b>공통점:</b> 학점은행제로 자격을 만들면서 편입영어(자연계는 수학)를 병행했다는 점입니다. 다만 수기는 합격자 사례만 모은 것이라, 같은 경로의 전체 성공률을 보여주지는 않습니다.</p>
  <div class="foot">출처: 김영편입 합격수기. 개인 사례로, 기간·결과는 배경과 목표 대학에 따라 달라집니다.</div>
 </section>
 
 <!-- 13 학원 비교 -->
 <section class="slide" data-title="학원 비교와 홍보 수치">
  <div class="kicker">Case Study · 중립 비교</div>
- <h2 data-editable>학원 케이스 ③ 비교와 홍보 수치 읽는 법</h2>
+ <h2>학원 케이스 ③ 비교와 홍보 수치 읽는 법</h2>
  <table>
   <tr><th>학원</th><th>특징·비용 사례</th></tr>
   <tr><td><b>김영편입</b></td><td>대형 캠퍼스망, 종합반 월 56만~89만원 사례(대구), 인강 패스 109만~124만원 사례</td></tr>
@@ -330,7 +334,7 @@ nav.controls{position:relative;z-index:5;max-width:1320px;margin:0 auto;width:10
 <!-- 14 적응 실태 -->
 <section class="slide" data-title="적응 실태">
  <div class="kicker">Adaptation · 원격대학 사례</div>
- <h2 data-editable>입학 후 적응: 어려움은 강의보다 ‘계획과 시간’</h2>
+ <h2>입학 후 적응: 어려움은 강의보다 ‘계획과 시간’</h2>
  <div class="grid g2">
   <div class="card"><h3>진학 방해요인</h3><div class="chart" id="adaptChart"></div><p style="margin-top:10px">학과 선택 요인: 직장·사업 관련 40.7%, 전공 지식 심화 22.4%, 자격증 14.0%</p></div>
   <div class="card"><h3>학업 적응 (5점, 높을수록 쉬움)</h3><div class="chart" id="adaptChart2"></div><p style="margin-top:10px">매체강의 수강이 가장 쉽고(3.85), 학습계획 수립이 가장 어렵습니다(2.83).</p></div>
@@ -341,10 +345,10 @@ nav.controls{position:relative;z-index:5;max-width:1320px;margin:0 auto;width:10
 <!-- 15 시사점 -->
 <section class="slide" data-title="시사점">
  <div class="kicker">Implications</div>
- <h2 data-editable>시사점: 지원자와 대학, 양쪽 모두에게</h2>
+ <h2>시사점: 지원자와 대학, 양쪽 모두에게</h2>
  <div class="grid g2">
-  <div class="card tilt"><span class="tag">지원자</span><h3 data-editable>목표 대학부터 정하고 역산하세요</h3><ul class="tight"><li>경쟁률 격차가 10배 이상 — 목표 수준에 따라 준비 강도가 달라집니다</li><li>전형 방식(필기만 vs 성적·서류 병행)에 맞춰 공부 비중 조정</li><li>학점은행제 병행 시 학위신청·원서 시기 겹침 관리</li><li>학원 홍보 수치는 합격자 수와 합격률을 구분해 해석</li></ul></div>
-  <div class="card tilt"><span class="tag t">대학</span><h3 data-editable>편입생 지원은 ‘절차 안내’부터</h3><ul class="tight"><li>어려움은 강의보다 학습계획·학사일정·수강신청 절차에 집중</li><li>수도권 29개 대학 선발 7,872명, 전년 대비 +10.4% (일반편입 주도, 보도 수치) — 편입 규모 자체가 커지는 중</li><li>전적대학 학점 인정 기준의 명확한 안내가 적응을 돕습니다</li></ul></div>
+  <div class="card tilt"><span class="tag">지원자</span><h3>목표 대학부터 정하고 역산하세요</h3><ul class="tight"><li>경쟁률 격차가 10배 이상 — 목표 수준에 따라 준비 강도가 달라집니다</li><li>전형 방식(필기만 vs 성적·서류 병행)에 맞춰 공부 비중 조정</li><li>학점은행제 병행 시 학위신청·원서 시기 겹침 관리</li><li>학원 홍보 수치는 합격자 수와 합격률을 구분해 해석</li></ul></div>
+  <div class="card tilt"><span class="tag t">대학</span><h3>편입생 지원은 ‘절차 안내’부터</h3><ul class="tight"><li>어려움은 강의보다 학습계획·학사일정·수강신청 절차에 집중</li><li>수도권 29개 대학 선발 7,872명, 전년 대비 +10.4% (일반편입 주도, 보도 수치) — 편입 규모 자체가 커지는 중</li><li>전적대학 학점 인정 기준의 명확한 안내가 적응을 돕습니다</li></ul></div>
  </div>
  <div class="foot">수도권 선발 인원은 보도 수치이며, 대학별 확정 인원은 모집요강·대학알리미 공시로 확인하세요.</div>
 </section>
@@ -352,7 +356,7 @@ nav.controls{position:relative;z-index:5;max-width:1320px;margin:0 auto;width:10
 <!-- 16 주의점 -->
 <section class="slide" data-title="주의점·체크리스트">
  <div class="kicker">Checklist</div>
- <h2 data-editable>주의점·체크리스트: 시작 전에 확인할 것들</h2>
+ <h2>주의점·체크리스트: 시작 전에 확인할 것들</h2>
  <div class="grid g2">
   <div class="card"><h3>자격·일정</h3><ul class="tight"><li>목표 대학 요강부터 확인하고 일정 역산</li><li>학점 인정 예정 인정 여부는 대학별 상이 — 요강 문구 확인</li><li>학위신청 기간(2월·8월 수여)을 놓치면 수여 불가</li><li>학위취득 예정자 지원 가능 여부 대학별 확인</li><li>전적대학 성적 백분율 기준이 있는 대학인지 확인</li></ul></div>
   <div class="card"><h3>비용·광고</h3><ul class="tight"><li>총비용은 과목 수 × 단가로 직접 계산</li><li>플래너·교육원 과장 광고 경계, 할인 조건 확인</li><li>학원 환급 약관의 달성 조건 확인</li><li>합격자 수와 합격률 구분, 표본 범위 확인</li><li>한 교육원 학점 인정 상한 등 규정은 국가평생교육진흥원 확인</li></ul></div>
@@ -363,7 +367,7 @@ nav.controls{position:relative;z-index:5;max-width:1320px;margin:0 auto;width:10
 <!-- 17 결론·출처 -->
 <section class="slide" data-title="결론·출처">
  <div class="kicker">Conclusion</div>
- <h2 data-editable>결론: 편입은 ‘정보 격차’를 줄이는 사람이 유리합니다</h2>
+ <h2>결론: 편입은 ‘정보 격차’를 줄이는 사람이 유리합니다</h2>
  <div class="grid g3">
   <div class="card tilt"><div class="big accent">35.5<small>:1 vs </small>2.6<small>:1</small></div><p>같은 편입, 다른 난이도. 목표 대학·학과별 공시 확인이 출발점입니다.</p></div>
   <div class="card tilt"><div class="big teal">80<small>·</small>140<small>학점</small></div><p>학점은행제 전문학사·학사로 자격을 만드는 경로. 비용은 범위로, 기간은 병행 전략으로.</p></div>
@@ -377,7 +381,7 @@ nav.controls{position:relative;z-index:5;max-width:1320px;margin:0 auto;width:10
   <li>김영편입 등 학원 발표·안내 자료 (합격자 수·수강료는 학원 발표·사례 기준, 시점별 상이)</li>
  </ul></div>
  <div class="foot">수치 기준연도와 표본 한계는 각 장 하단에 표시했습니다. 지원 전 최신 모집요강과 공식 안내로 재확인하세요.</div>
-<div class="deck-footer" data-editable><span>자료: 하루 한컷 · 공공데이터 기반 편입생 실태·통계 분석 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com</span><span>수정일 : 2026-12-22</span></div></section>
+<div class="deck-footer"><span>자료: 하루 한컷 · 공공데이터 기반 편입생 실태·통계 분석 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com</span><span>수정일 : 2026-12-22</span></div></section>
 </div></main>
 <nav class="controls">
  <button id="prevBtn" type="button">← 이전</button>
@@ -406,7 +410,7 @@ nav.controls{position:relative;z-index:5;max-width:1320px;margin:0 auto;width:10
 (function(){
 "use strict";
 var slides=[].slice.call(document.querySelectorAll(".slide"));
-var idx=0, editing=false, wheelLock=0;
+var idx=0, wheelLock=0;
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* charts */
 function barRow(name,gen,bach){
@@ -462,17 +466,17 @@ function go(n){
  document.getElementById("sideBullets").innerHTML=details[idx].foot?"<li>"+details[idx].foot+"</li>":"";
  countUp(slides[idx]);
 }
-document.getElementById("prevBtn").addEventListener("click",function(){if(!editing)go(idx-1)});
-document.getElementById("nextBtn").addEventListener("click",function(){if(!editing)go(idx+1)});
+document.getElementById("prevBtn").addEventListener("click",function(){go(idx-1)});
+document.getElementById("nextBtn").addEventListener("click",function(){go(idx+1)});
 document.addEventListener("keydown",function(e){
- if(editing||document.getElementById("modal").classList.contains("open")){if(e.key==="Escape")closeModal();return;}
+ if(document.getElementById("modal").classList.contains("open")){if(e.key==="Escape")closeModal();return;}
  if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault();go(idx+1);}
  else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(idx-1);}
  else if(e.key==="Home")go(0);else if(e.key==="End")go(slides.length-1);
  else if(e.key==="Escape"){closeSide();}
 });
 window.addEventListener("wheel",function(e){
- if(editing||reduced)return;
+ if(reduced)return;
  if(document.getElementById("sidebar").classList.contains("open")||document.getElementById("modal").classList.contains("open"))return;
  var now=Date.now();if(now-wheelLock<650)return;
  if(Math.abs(e.deltaY)<24)return;
@@ -482,7 +486,7 @@ window.addEventListener("wheel",function(e){
 var tx=null;
 document.getElementById("stage").addEventListener("touchstart",function(e){tx=e.touches[0].clientX;},{passive:true});
 document.getElementById("stage").addEventListener("touchend",function(e){
- if(tx===null||editing)return;var dx=e.changedTouches[0].clientX-tx;tx=null;
+ if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;
  if(Math.abs(dx)>56)go(idx+(dx<0?1:-1));
 },{passive:true});
 /* theme */
@@ -503,7 +507,6 @@ modal.addEventListener("click",function(e){if(e.target===modal)closeModal();});
 /* parallax + tilt */
 if(!reduced&&window.matchMedia("(hover:hover)").matches){
  document.addEventListener("mousemove",function(e){
-  if(editing)return;
   var x=e.clientX/window.innerWidth-.5,y=e.clientY/window.innerHeight-.5;
   document.querySelectorAll("[data-parallax]").forEach(function(o){
    var f=parseFloat(o.getAttribute("data-parallax"));
@@ -511,33 +514,13 @@ if(!reduced&&window.matchMedia("(hover:hover)").matches){
  });
  document.querySelectorAll(".tilt").forEach(function(card){
   card.addEventListener("mousemove",function(e){
-   if(editing)return;var r=card.getBoundingClientRect();
+   var r=card.getBoundingClientRect();
    var rx=((e.clientY-r.top)/r.height-.5)*-5,ry=((e.clientX-r.left)/r.width-.5)*5;
    card.style.transform="perspective(800px) rotateX("+rx+"deg) rotateY("+ry+"deg) translateY(-2px)";});
   card.addEventListener("mouseleave",function(){card.style.transform="";});
  });
 }
-/* edit mode + save */
-var editBtn=document.getElementById("editBtn"),saveBtn=document.getElementById("saveBtn");
-if(editBtn)editBtn.addEventListener("click",function(){
- editing=!editing;document.body.classList.toggle("editing",editing);
- document.querySelectorAll("[data-editable]").forEach(function(el){el.contentEditable=editing?"true":"false";});
- editBtn.textContent=editing?"수정 종료":"수정모드";
-});
-if(saveBtn)saveBtn.addEventListener("click",function(){
- var clone=document.documentElement.cloneNode(true);
- clone.setAttribute("data-saved","true");
- clone.querySelectorAll("[data-edit-ui]").forEach(function(el){el.remove();});
- clone.querySelectorAll("[contenteditable]").forEach(function(el){el.removeAttribute("contenteditable");});
- clone.querySelectorAll(".slide").forEach(function(s,i){s.classList.toggle("active",i===0);s.classList.remove("prev");});
- var side=clone.querySelector("#sidebar");if(side)side.classList.remove("open");
- var md=clone.querySelector("#modal");if(md)md.classList.remove("open");
- var sc=clone.querySelector("#scrim");if(sc)sc.classList.remove("on");
- var blob=new Blob(["<!doctype html>\n"+clone.outerHTML],{type:"text/html;charset=utf-8"});
- var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="편입생-실태-통계-분석.html";
- document.body.appendChild(a);a.click();a.remove();
- setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-});
+
 go(0);
 })();
 </script>
