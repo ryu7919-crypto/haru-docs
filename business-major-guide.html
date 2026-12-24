@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>경영학과 실속 비교</title>
 <style>
-*{box-sizing:border-box}html[data-saved="true"] [data-edit-ui]{display:none!important}
+*{box-sizing:border-box}
 body{margin:0;font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;background:#071230;color:#fff;overflow:hidden}
 body.day{background:#eef2f8;color:#0a1a40}
 #progress{position:fixed;top:0;left:0;height:6px;background:#ffcd00;z-index:50;transition:width .4s}
@@ -36,17 +36,23 @@ button{border:0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:poi
 #sidebar.open,#modal.open{transform:none}
 #modal{left:50%;right:auto;top:50%;height:auto;max-height:86vh;width:min(720px,94vw);border-radius:24px;transform:translate(-50%,-50%) scale(.96);opacity:0;pointer-events:none}
 #modal.open{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
-[contenteditable="true"]{outline:2px dashed #ffcd00;outline-offset:4px}
 @media print{body{overflow:visible;background:#fff;color:#000}nav,#tools,#page,#progress,#sidebar,#modal{display:none!important}.slide{position:relative;display:block!important;page-break-after:always;overflow:visible;padding:40px}.card{border:1px solid #ccc;background:#fff}.big{color:#000}}
-#editBtn{display:none !important}
 </style><script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>/* 표·가로 스크롤 영역에서 시작했거나 세로로 더 크게 움직인 터치는 장을 넘기지 않는다 */
+(function(){var x=0,y=0,touchSkip=false;
+function inWide(t){for(var n=t&&t.nodeType===1?t:t&&t.parentElement;n&&n!==document.body;n=n.parentElement){
+if(n.matches('table,.tbl,.table-card'))return true;
+if(n.scrollWidth>n.clientWidth+4&&/auto|scroll/.test(getComputedStyle(n).overflowX)&&!n.matches('.slide,.wrap'))return true;}return false;}
+window.addEventListener('touchstart',function(e){touchSkip=e.touches.length>1||inWide(e.target);x=e.touches[0].clientX;y=e.touches[0].clientY;},{capture:true,passive:true});
+window.addEventListener('touchend',function(e){var p=e.changedTouches[0],dx=p.clientX-x,dy=p.clientY-y;
+if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(dy))))e.stopImmediatePropagation();},{capture:true,passive:true});
+})();</script>
 </head>
 <body>
 <div id="progress"></div>
-<div id="tools" data-edit-ui>
+<div id="tools">
 <button onclick="toggleTheme()">낮↔밤</button><button onclick="openSidebar()">세부 내용</button>
-<button onclick="openModal()">출처</button><button onclick="toggleEdit()" id="editBtn">수정모드</button>
-<button onclick="saveHtml()">저장(발표용 HTML)</button>
+<button onclick="openModal()">출처</button>
 </div>
 
 <section class="slide" data-detail="표지|경영학은 개설 규모가 가장 큰 소계열 중 하나입니다. 같은 이름이라도 모집 단위와 세부전공이 대학마다 다릅니다.|대학알리미 2026 공시">
@@ -155,8 +161,8 @@ button{border:0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:poi
 <p class="src">자료: 하루 한컷 · 공공데이터 기반 대학 실속 비교 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com</p>
 <p class="src">수정일 2026-12-21</p></section>
 
-<aside id="sidebar" data-edit-ui><button onclick="closeSidebar()">닫기</button><div id="sideBody"></div></aside>
-<div id="modal" data-edit-ui><button onclick="closeModal()">닫기</button><h3>출처와 기준</h3>
+<aside id="sidebar"><button onclick="closeSidebar()">닫기</button><div id="sideBody"></div></aside>
+<div id="modal"><button onclick="closeModal()">닫기</button><h3>출처와 기준</h3>
 <ul>
 <li>대학알리미 학과별 공시 2026: 개설 112곳, 학과·전공 193개, 정원내 모집 12,741명, 지원 151,826명, 경쟁률 11.9:1, 중앙값 7.8:1, 충원율 97.5%, 지역별 정원</li>
 <li>한국교육개발원 졸업 후 상황 2024-12-31 조사: 졸업자 36,644명, 취업자 19,914명, 취업대상자(분모) 28,364명, 취업률 70.2%, 학과 342개 합산 (전문대학 동일 명칭 학과가 섞였을 수 있음)</li>
@@ -166,10 +172,10 @@ button{border:0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:poi
 <li>대학별 경영학과 취업률 격차 서술은 재수록 자료 참고로, 개별 수치는 단정하지 않았습니다.</li>
 </ul><p>공개 통계와 공시 자료를 바탕으로 정리한 일반 정보입니다. 최신 모집요강과 공시를 꼭 확인하세요.</p></div>
 
-<nav data-edit-ui><button onclick="move(-1)">이전</button><span id="dots"></span><button onclick="move(1)">다음</button></nav>
+<nav><button onclick="move(-1)">이전</button><span id="dots"></span><button onclick="move(1)">다음</button></nav>
 <div id="page"></div>
 <script>
-let cur=0,editing=false;const slides=[...document.querySelectorAll('.slide')];
+let cur=0;const slides=[...document.querySelectorAll('.slide')];
 const dots=document.getElementById('dots');
 slides.forEach((_,i)=>{let b=document.createElement('button');b.className='dot';b.onclick=()=>go(i);dots.appendChild(b)});
 function countUp(el){let t=+el.dataset.count,s=performance.now();function f(n){let p=Math.min((n-s)/900,1);el.textContent=Math.round(t*p).toLocaleString();if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
@@ -178,29 +184,21 @@ function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=
 document.getElementById('progress').style.width=((cur+1)/slides.length*100)+'%';
 document.getElementById('page').textContent=(cur+1)+' / '+slides.length;
 slides[cur].querySelectorAll('[data-count]').forEach(countUp);slides[cur].scrollTop=0}
-function move(d){if(!editing)go(cur+d)}
-addEventListener('keydown',e=>{if(editing)return;if(['ArrowRight','PageDown',' '].includes(e.key))move(1);if(['ArrowLeft','PageUp'].includes(e.key))move(-1)});
+function move(d){go(cur+d)}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))move(1);if(['ArrowLeft','PageUp'].includes(e.key))move(-1)});
 let wheelLock=false;
-addEventListener('wheel',e=>{if(editing||wheelLock)return;let s=slides[cur];
+addEventListener('wheel',e=>{if(wheelLock)return;let s=slides[cur];
 let canDown=s.scrollTop+s.clientHeight<s.scrollHeight-4,canUp=s.scrollTop>4;
 if(e.deltaY>30&&!canDown){wheelLock=true;move(1);setTimeout(()=>wheelLock=false,700)}
 if(e.deltaY<-30&&!canUp){wheelLock=true;move(-1);setTimeout(()=>wheelLock=false,700)}},{passive:true});
 let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)move(dx<0?1:-1)},{passive:true});
-addEventListener('mousemove',e=>{if(editing)return;document.documentElement.style.setProperty('--px',(e.clientX/innerWidth-.5)*30+'px');document.documentElement.style.setProperty('--py',(e.clientY/innerHeight-.5)*30+'px')});
+addEventListener('mousemove',e=>{document.documentElement.style.setProperty('--px',(e.clientX/innerWidth-.5)*30+'px');document.documentElement.style.setProperty('--py',(e.clientY/innerHeight-.5)*30+'px')});
 document.querySelectorAll('.card').forEach(c=>{c.addEventListener('mousemove',e=>{let r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateX(${-(e.clientY-r.top)/r.height*6+3}deg) rotateY(${(e.clientX-r.left)/r.width*6-3}deg)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
 function toggleTheme(){document.body.classList.toggle('day')}
 function openSidebar(){let [t,b,s]=slides[cur].dataset.detail.split('|');document.getElementById('sideBody').innerHTML=`<h3>${t}</h3><p>${b}</p><p class="src">출처: ${s}</p>`;document.getElementById('sidebar').classList.add('open')}
 function closeSidebar(){document.getElementById('sidebar').classList.remove('open')}
 function openModal(){document.getElementById('modal').classList.add('open')}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
-function toggleEdit(){editing=!editing;document.getElementById('editBtn').textContent=editing?'수정 종료':'수정모드';
-document.querySelectorAll('h1,h2,h3,p,li,td,.big').forEach(el=>el.contentEditable=editing)}
-function saveHtml(){let clone=document.documentElement.cloneNode(true);clone.setAttribute('data-saved','true');
-clone.querySelectorAll('[data-edit-ui]').forEach(e=>e.remove());
-clone.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
-clone.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('active',i===0));
-let blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'});let a=document.createElement('a');
-a.href=URL.createObjectURL(blob);a.download='경영학과-실속비교-발표용.html';a.click()}
 go(0);
 </script></body></html>
