@@ -8,7 +8,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#071230;--bg2:#102a60;--card:rgba(255,255,255,.08);--card2:rgba(255,255,255,.13);--text:#fff;--muted:#aac3e6;--yellow:#ffcd00;--cyan:#00dceb;--line:rgba(255,255,255,.18);--dark:#0a1a40}
 html[data-theme="day"]{--bg:#eef3fb;--bg2:#dbe7fa;--card:rgba(255,255,255,.82);--card2:#fff;--text:#0a1a40;--muted:#43597e;--yellow:#e6a800;--cyan:#007f99;--line:rgba(10,26,64,.16)}
-html[data-saved="true"] [data-edit-ui]{display:none!important}
 body{font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:linear-gradient(150deg,var(--bg),var(--bg2));color:var(--text);overflow:hidden;word-break:keep-all;overflow-wrap:break-word}
 h1,h2{text-wrap:balance;line-height:1.18;letter-spacing:-.02em}
 #progress{position:fixed;top:0;left:0;height:6px;background:linear-gradient(90deg,var(--yellow),var(--cyan));width:8.33%;z-index:60;transition:width .4s}
@@ -56,7 +55,6 @@ ul.check li::before{content:"✓ ";color:var(--yellow);font-weight:900}
 #modal.open{display:flex}
 #modal .box{background:var(--bg2);color:var(--text);max-width:760px;max-height:84vh;overflow-y:auto;border-radius:24px;padding:34px;line-height:1.8}
 #modal a{color:var(--cyan)}
-body.editing .slide [contenteditable="true"]{outline:2px dashed var(--yellow);outline-offset:3px}
 @media(max-width:640px){.slide{padding:86px 22px 96px}th,td{padding:11px}}
 @media print{
  body{overflow:visible;background:#fff;color:#111}
@@ -66,23 +64,30 @@ body.editing .slide [contenteditable="true"]{outline:2px dashed var(--yellow);ou
  .lead,.small,.src,.brand,.note{color:#333}
 }
 </style>
-<style>#editBtn{display:none !important}</style>
+
 <script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>/* 표·가로 스크롤 영역에서 시작했거나 세로로 더 크게 움직인 터치는 장을 넘기지 않는다 */
+(function(){var x=0,y=0,touchSkip=false;
+function inWide(t){for(var n=t&&t.nodeType===1?t:t&&t.parentElement;n&&n!==document.body;n=n.parentElement){
+if(n.matches('table,.tbl,.table-card'))return true;
+if(n.scrollWidth>n.clientWidth+4&&/auto|scroll/.test(getComputedStyle(n).overflowX)&&!n.matches('.slide,.wrap'))return true;}return false;}
+window.addEventListener('touchstart',function(e){touchSkip=e.touches.length>1||inWide(e.target);x=e.touches[0].clientX;y=e.touches[0].clientY;},{capture:true,passive:true});
+window.addEventListener('touchend',function(e){var p=e.changedTouches[0],dx=p.clientX-x,dy=p.clientY-y;
+if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(dy))))e.stopImmediatePropagation();},{capture:true,passive:true});
+})();</script>
 </head>
 <body>
 <div id="progress"></div><div id="orb1"></div><div id="orb2"></div>
 
-<div id="toolbar" data-edit-ui>
+<div id="toolbar">
 <button id="themeBtn" title="낮 밤 전환">☀ 낮</button>
 <button id="sideBtn">세부 내용</button>
 <button id="srcBtn">출처</button>
-<button id="editBtn">수정모드</button>
-<button id="saveBtn" style="display:none">저장(발표용 HTML 다운로드)</button>
 </div>
 
-<aside id="sidebar" data-edit-ui><h3 id="sideTitle"></h3><div id="sideBody"></div></aside>
+<aside id="sidebar"><h3 id="sideTitle"></h3><div id="sideBody"></div></aside>
 
-<div id="modal" data-edit-ui><div class="box">
+<div id="modal"><div class="box">
 <h3 style="margin-bottom:16px">출처와 기준</h3>
 <p>· 대학알리미(한국대학교육협의회) 2026 학과별 공시 — 표준분류 인문사회계열 › 사회과학 › 심리학: 개설 61곳·학과/전공 63개, 정원내 모집 1,931명, 지원 18,564명, 경쟁률 9.6:1, 학과별 중앙값 6.5:1, 충원율 97.9%.<br>
 · 한국대학교육협의회 대학·학과 표준데이터(공공데이터포털, 기준일 2026-03-18) — 학과명이 정확히 ‘심리학과’인 대학 28곳, 입학정원 합계 648명.<br>
@@ -242,7 +247,7 @@ body.editing .slide [contenteditable="true"]{outline:2px dashed var(--yellow);ou
 <p class="brand">자료: 하루 한컷 · 공공데이터 기반 대학 실속 비교 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com</p>
 </section>
 
-<div id="nav" data-edit-ui>
+<div id="nav">
 <button id="prevBtn">← 이전</button>
 <div id="dots"></div>
 <span id="pageno"></span>
@@ -251,7 +256,7 @@ body.editing .slide [contenteditable="true"]{outline:2px dashed var(--yellow);ou
 
 <script>
 const slides=[...document.querySelectorAll('.slide')];
-let cur=0,editing=false;
+let cur=0;
 const dots=document.getElementById('dots');
 slides.forEach((s,i)=>{const b=document.createElement('button');b.title=s.dataset.title;b.onclick=()=>go(i);dots.appendChild(b);});
 function countUp(slide){
@@ -276,13 +281,12 @@ function go(i){
 document.getElementById('prevBtn').onclick=()=>go(cur-1);
 document.getElementById('nextBtn').onclick=()=>go(cur+1);
 document.addEventListener('keydown',e=>{
- if(editing)return;
  if(e.key==='ArrowRight'||e.key===' ')go(cur+1);
  if(e.key==='ArrowLeft')go(cur-1);
 });
 let wheelLock=false;
 document.addEventListener('wheel',e=>{
- if(editing||wheelLock)return;
+ if(wheelLock)return;
  const s=slides[cur];
  const canScroll=s.scrollHeight>s.clientHeight+4;
  if(canScroll){
@@ -296,14 +300,13 @@ document.addEventListener('wheel',e=>{
 let touchX=null;
 document.addEventListener('touchstart',e=>touchX=e.touches[0].clientX,{passive:true});
 document.addEventListener('touchend',e=>{
- if(editing||touchX===null)return;
+ if(touchX===null)return;
  const dx=e.changedTouches[0].clientX-touchX;
  if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));
  touchX=null;
 },{passive:true});
 /* 패럴랙스 */
 document.addEventListener('mousemove',e=>{
- if(editing)return;
  const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
  document.getElementById('orb1').style.transform=`translate(${x*36}px,${y*36}px)`;
  document.getElementById('orb2').style.transform=`translate(${x*-28}px,${y*-28}px)`;
@@ -311,7 +314,6 @@ document.addEventListener('mousemove',e=>{
 /* 카드 틸트 */
 document.querySelectorAll('.card').forEach(c=>{
  c.addEventListener('mousemove',e=>{
-  if(editing)return;
   const r=c.getBoundingClientRect();
   const rx=((e.clientY-r.top)/r.height-.5)*-8,ry=((e.clientX-r.left)/r.width-.5)*8;
   c.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
@@ -331,26 +333,7 @@ document.getElementById('sideBtn').onclick=()=>document.getElementById('sidebar'
 document.getElementById('srcBtn').onclick=()=>document.getElementById('modal').classList.add('open');
 document.getElementById('modalClose').onclick=()=>document.getElementById('modal').classList.remove('open');
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.target.classList.remove('open');});
-/* 수정모드·발표용 저장 */
-const editBtn=document.getElementById('editBtn'),saveBtn=document.getElementById('saveBtn');
-editBtn.onclick=()=>{
- editing=!editing;
- document.body.classList.toggle('editing',editing);
- editBtn.textContent=editing?'수정 완료':'수정모드';
- saveBtn.style.display=editing?'':'none';
- slides.forEach(s=>s.querySelectorAll('h1,h2,.lead,.big,.small,.note,td,li,.src,.brand').forEach(el=>el.contentEditable=editing));
-};
-saveBtn.onclick=()=>{
- const clone=document.documentElement.cloneNode(true);
- clone.setAttribute('data-saved','true');
- clone.querySelectorAll('[data-edit-ui]').forEach(el=>el.remove());
- clone.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
- clone.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('active',i===0));
- const blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'});
- const a=document.createElement('a');
- a.href=URL.createObjectURL(blob);a.download='심리학과-실속비교-발표용.html';a.click();
- URL.revokeObjectURL(a.href);
-};
+
 go(0);
 </script>
 </body>

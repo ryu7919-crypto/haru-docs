@@ -139,8 +139,6 @@ td{color:var(--sub)} td b{color:var(--ink)}
 #modal li{color:var(--sub);line-height:1.65;font-size:.93rem;margin:0 0 .55em 1.1em}
 #modal li b{color:var(--ink)}
 .closeX{float:right;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;width:2.25rem;font-size:1rem;font-weight:800}
-html[data-editing="true"] [data-editable]{outline:2px dashed var(--amber);outline-offset:3px;border-radius:4px}
-html[data-saved="true"] [data-edit-ui]{display:none!important}
 @media(max-width:760px){
   .slide{padding:4.4rem 1.1rem 6rem}
   .cover{justify-content:flex-start}
@@ -189,9 +187,17 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
   table{min-width:0}
   a{color:inherit;text-decoration:none}
 }
-#editBtn{display:none !important}
 </style>
-<script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head>
+<script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>/* 표·가로 스크롤 영역에서 시작했거나 세로로 더 크게 움직인 터치는 장을 넘기지 않는다 */
+(function(){var x=0,y=0,touchSkip=false;
+function inWide(t){for(var n=t&&t.nodeType===1?t:t&&t.parentElement;n&&n!==document.body;n=n.parentElement){
+if(n.matches('table,.tbl,.table-card'))return true;
+if(n.scrollWidth>n.clientWidth+4&&/auto|scroll/.test(getComputedStyle(n).overflowX)&&!n.matches('.slide,.wrap'))return true;}return false;}
+window.addEventListener('touchstart',function(e){touchSkip=e.touches.length>1||inWide(e.target);x=e.touches[0].clientX;y=e.touches[0].clientY;},{capture:true,passive:true});
+window.addEventListener('touchend',function(e){var p=e.changedTouches[0],dx=p.clientX-x,dy=p.clientY-y;
+if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(dy))))e.stopImmediatePropagation();},{capture:true,passive:true});
+})();</script>
+</head>
 <body>
 <div id="progress"></div>
 <div id="stageWrap"><div id="stage">
@@ -199,9 +205,9 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
 
 <!-- 1 표지 -->
 <section class="slide cover">
-  <div><span class="kicker" data-editable>실속 비교 시리즈 · 특수목적대학</span></div>
-  <h1 data-editable>등록금 0원,<br>졸업 후 진로까지<br><span class="hl">확정되는 대학</span>이 있다</h1>
-  <p class="sub" data-editable>특별법으로 설치된 특수목적대학은 일반 대학 지원 횟수와 별도로 지원할 수 있고, 학비·기숙사·진로에서 파격적인 조건을 제공합니다. 대신 의무복무와 진로 고정이라는 대가가 따릅니다. 그 실속과 대가를 유형별로 비교합니다.</p>
+  <div><span class="kicker">실속 비교 시리즈 · 특수목적대학</span></div>
+  <h1>등록금 0원,<br>졸업 후 진로까지<br><span class="hl">확정되는 대학</span>이 있다</h1>
+  <p class="sub">특별법으로 설치된 특수목적대학은 일반 대학 지원 횟수와 별도로 지원할 수 있고, 학비·기숙사·진로에서 파격적인 조건을 제공합니다. 대신 의무복무와 진로 고정이라는 대가가 따릅니다. 그 실속과 대가를 유형별로 비교합니다.</p>
   <div class="coverStats">
     <div class="card"><div class="big"><span data-count="86.9" data-dec="1">0</span><small> : 1</small></div><div class="unit">경찰대학 경쟁률 (2026학년도, 정원 대비)</div></div>
     <div class="card"><div class="big"><span data-count="90">0</span><small>%</small></div><div class="unit">KENTECH 기숙사 수용률 — 4년제 중앙값 23.7%</div></div>
@@ -214,8 +220,8 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
 <!-- 2 핵심 요약 -->
 <section class="slide">
   <span class="kicker">결론 먼저</span>
-  <h2 data-editable>실속의 크기는 ‘대가를 감수할 수 있는가’로 갈립니다</h2>
-  <p class="lead" data-editable>특수목적대학의 공통 구조는 <b>비용 절감 + 진로 확정</b>을 주는 대신 <b>의무 기간과 진로 고정</b>을 요구하는 교환입니다. 유형별로 그 교환 비율이 다릅니다.</p>
+  <h2>실속의 크기는 ‘대가를 감수할 수 있는가’로 갈립니다</h2>
+  <p class="lead">특수목적대학의 공통 구조는 <b>비용 절감 + 진로 확정</b>을 주는 대신 <b>의무 기간과 진로 고정</b>을 요구하는 교환입니다. 유형별로 그 교환 비율이 다릅니다.</p>
   <div class="grid g3">
     <div class="card"><span class="tag rose">비용 0원 + 진로 확정</span><h3>사관학교 · 경찰대 · 농수산대</h3><p>학비·의식주 전액 국비에 졸업 후 <b>임관·임용·영농</b>이 확정됩니다. 대신 <b>6~10년 의무</b>와 중도 이탈 시 학비 상환이 조건입니다.</p></div>
     <div class="card"><span class="tag">비용 낮음 + 선택권 유지</span><h3>과기원 · 교원대 · 전통문화대</h3><p>장학금으로 사실상 <b>전액 면제 수준</b>, 기숙사도 넉넉합니다. 졸업 후 진로는 자유롭지만 임용·취업은 본인 경쟁입니다.</p></div>
@@ -230,8 +236,8 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
 <!-- 3 지도와 특례 -->
 <section class="slide">
   <span class="kicker">정의와 지원 특례</span>
-  <h2 data-editable>특수목적대학, 무엇이 ‘특수’한가</h2>
-  <p class="lead" data-editable>국가 목적(과학기술·국방·치안·예술·농업·교원 등)을 위해 <b>특별법으로 설치</b>된 대학입니다. 복수지원·이중등록 금지의 예외가 적용돼 일반 대학과 <b>동시에 지원</b>할 수 있습니다.</p>
+  <h2>특수목적대학, 무엇이 ‘특수’한가</h2>
+  <p class="lead">국가 목적(과학기술·국방·치안·예술·농업·교원 등)을 위해 <b>특별법으로 설치</b>된 대학입니다. 복수지원·이중등록 금지의 예외가 적용돼 일반 대학과 <b>동시에 지원</b>할 수 있습니다.</p>
   <div class="grid g4">
     <div class="card"><span class="tag">과학기술</span><h3>과기특성화대학</h3><p>KAIST · GIST · DGIST · UNIST · KENTECH (+ 사립 POSTECH)</p></div>
     <div class="card"><span class="tag rose">국방·치안</span><h3>사관학교 · 경찰대</h3><p>육·해·공군, 국군간호, 경찰대학 — 임관·임용 보장</p></div>
@@ -249,8 +255,8 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
 <!-- 4 과기특성화 -->
 <section class="slide">
   <span class="kicker">1. 과학기술특성화대학</span>
-  <h2 data-editable>연구중심 소수정예, 여섯 학교의 얼굴</h2>
-  <p class="lead" data-editable>학부 신입생이 <b>200~800명</b> 규모로 작고, 대학원 진학 비율이 높습니다. 취업률 62~69%는 대학원 진학을 빼고 봐야 하는 수치라 일반 대학과 단순 비교하면 안 됩니다.</p>
+  <h2>연구중심 소수정예, 여섯 학교의 얼굴</h2>
+  <p class="lead">학부 신입생이 <b>200~800명</b> 규모로 작고, 대학원 진학 비율이 높습니다. 취업률 62~69%는 대학원 진학을 빼고 봐야 하는 수치라 일반 대학과 단순 비교하면 안 됩니다.</p>
   <div class="grid g3">
     <div class="card"><span class="tag">대전 · 1971</span><h3>KAIST</h3><p>학부 신입생 약 <b>800명</b>으로 최대 규모. 강점은 <b>전자·반도체·AI</b>.</p></div>
     <div class="card"><span class="tag">포항 · 1986 · 사립</span><h3>POSTECH</h3><p>신입생 300~400명. <b>신소재·화학·물리</b> 기초과학 강세.</p></div>
@@ -265,7 +271,7 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
 <!-- 5 과기원 차트 -->
 <section class="slide">
   <span class="kicker">1. 과학기술특성화대학 · 수치</span>
-  <h2 data-editable>명목 등록금은 높아 보여도, 실제 부담은 다릅니다</h2>
+  <h2>명목 등록금은 높아 보여도, 실제 부담은 다릅니다</h2>
   <div class="grid g2">
     <div class="card">
       <h3>명목 연간 등록금 (2026 공시)</h3>
@@ -297,7 +303,7 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
 <!-- 6 과기원 경쟁률 -->
 <section class="slide">
   <span class="kicker">1. 과학기술특성화대학 · 입시</span>
-  <h2 data-editable>경쟁률은 높지만, 별도 지원이라 ‘추가 카드’입니다</h2>
+  <h2>경쟁률은 높지만, 별도 지원이라 ‘추가 카드’입니다</h2>
   <div class="grid g2">
     <div class="card">
       <h3>경쟁률 (2026 공시)</h3>
@@ -328,8 +334,8 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
 <!-- 7 사관학교 모집 -->
 <section class="slide">
   <span class="kicker">2. 사관학교 · 경찰대학</span>
-  <h2 data-editable>모집 인원은 적고, 경쟁률은 전 유형 최고 수준</h2>
-  <p class="lead" data-editable>2026학년도 모집 기준입니다. 선발은 1차 필기(국·영·수), 체력검정, 면접, 신체검사와 수능 반영으로 이뤄지며 <b>나이·신체 조건 제한</b>이 있습니다.</p>
+  <h2>모집 인원은 적고, 경쟁률은 전 유형 최고 수준</h2>
+  <p class="lead">2026학년도 모집 기준입니다. 선발은 1차 필기(국·영·수), 체력검정, 면접, 신체검사와 수능 반영으로 이뤄지며 <b>나이·신체 조건 제한</b>이 있습니다.</p>
   <div class="grid g2">
     <div class="card">
       <h3>경쟁률 (2026, 정원 대비)</h3>
@@ -354,7 +360,7 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
 <!-- 8 사관 혜택·의무 -->
 <section class="slide">
   <span class="kicker">2. 사관학교 · 경찰대학 · 교환 조건</span>
-  <h2 data-editable>전액 국비의 대가는 6~10년의 의무복무</h2>
+  <h2>전액 국비의 대가는 6~10년의 의무복무</h2>
   <div class="grid g3">
     <div class="card"><span class="tag green">받는 것</span><h3>학비·의식주 전액 국비</h3><p>등록금과 생활비가 들지 않고, <b>품위유지비</b>가 월 지급됩니다(2025 기준 1학년 121만5,000원 ~ 4학년 165만원).</p></div>
     <div class="card"><span class="tag">졸업 후</span><h3>임관·임용 확정</h3><p>사관학교는 <b>소위 임관</b>, 간호사관은 간호사 면허 + 소위, 경찰대는 <b>경위 임용</b>으로 진로가 확정됩니다.</p></div>
@@ -377,7 +383,7 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
 <!-- 9 예술·전통·체육 -->
 <section class="slide">
   <span class="kicker">3. 예술 · 전통 · 체육</span>
-  <h2 data-editable>적성이 확실할 때만 실속이 되는 전문 트랙</h2>
+  <h2>적성이 확실할 때만 실속이 되는 전문 트랙</h2>
   <div class="grid g3">
     <div class="card"><span class="tag violet">서울 · 특별법 국립</span><h3>한국예술종합학교</h3>
       <p>입학정원 <b>558명</b>, 연 등록금 481만원, 1인당 장학금 247만원. 음악·무용·연극·영화·미술·전통예술원.</p>
@@ -395,7 +401,7 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
 <!-- 10 농수산·해양 -->
 <section class="slide">
   <span class="kicker">4. 농수산 · 해양</span>
-  <h2 data-editable>학비 무료와 면허, 그러나 산업 변동성을 봐야 합니다</h2>
+  <h2>학비 무료와 면허, 그러나 산업 변동성을 봐야 합니다</h2>
   <div class="grid g2">
     <div class="card"><span class="tag green">전주 · 학비 무료</span><h3>한국농수산대학교</h3><ul class="tight">
       <li><b>3+1학제</b>: 3년 전문학사 + 1년 학사 과정</li>
@@ -415,7 +421,7 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
 <!-- 11 교원 양성 -->
 <section class="slide">
   <span class="kicker">5. 교원 양성</span>
-  <h2 data-editable>등록금은 낮지만, 임용 경쟁이 실속을 결정합니다</h2>
+  <h2>등록금은 낮지만, 임용 경쟁이 실속을 결정합니다</h2>
   <div class="grid g2">
     <div class="card"><span class="tag">청주 · 국내 유일 종합교원양성대</span><h3>한국교원대학교</h3><ul class="tight">
       <li>입학정원 <b>546명</b>, 학부 수업료Ⅰ 면제</li>
@@ -439,7 +445,7 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
 <!-- 12 비교표 -->
 <section class="slide">
   <span class="kicker">유형별 비교표</span>
-  <h2 data-editable>한 표로 보는 교환 조건</h2>
+  <h2>한 표로 보는 교환 조건</h2>
   <div class="tblWrap"><table>
     <tr><th>유형</th><th>학비</th><th>기숙사</th><th>졸업 후 진로</th><th>의무 기간</th><th>선발 방식</th><th>핵심 리스크</th></tr>
     <tr><td>과기특성화</td><td>장학금으로 <b>전액 면제 수준</b></td><td>54~90%</td><td>자유 (대학원·연구 연계 강함)</td><td>없음</td><td>서류·면접 중심, 별도 지원</td><td>비수도권, 이공계 단일 트랙</td></tr>
@@ -456,7 +462,7 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
 <!-- 13 실속 관점 -->
 <section class="slide">
   <span class="kicker">실속 관점 정리</span>
-  <h2 data-editable>어떤 학생에게 어떤 유형이 ‘실속’인가</h2>
+  <h2>어떤 학생에게 어떤 유형이 ‘실속’인가</h2>
   <div class="grid g3">
     <div class="card"><span class="tag rose">진로 확신형</span><h3>사관학교 · 경찰대 · 농수산대</h3><p>직업이 정해진 학생에게는 <b>가장 큰 실속</b>입니다. 비용 0원에 진로 확정, 병역까지 해결됩니다. 확신이 없으면 가장 비싼 선택이 됩니다.</p></div>
     <div class="card"><span class="tag">이공계 연구형</span><h3>과기특성화대학</h3><p>의무 없이 장학금·기숙사·연구 환경을 누리는 <b>균형형 실속</b>입니다. 별도 지원이라 일반 대학 카드와 병행할 수 있는 점이 큽니다.</p></div>
@@ -472,7 +478,7 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
 <!-- 14 체크리스트·결론·출처 -->
 <section class="slide">
   <span class="kicker">체크리스트 · 결론</span>
-  <h2 data-editable>지원 전, 여섯 가지를 확인하세요</h2>
+  <h2>지원 전, 여섯 가지를 확인하세요</h2>
   <div class="grid g3">
     <div class="card"><h3>1. 진로 확정도</h3><p>10년 뒤에도 이 직업을 원하는가? 의무형은 확신이 실속의 전제입니다.</p></div>
     <div class="card"><h3>2. 의무복무 감수</h3><p>의무 기간과 근무지, 전역·이탈 제도를 구체적으로 확인했는가?</p></div>
@@ -488,15 +494,13 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
   <p class="brandLine">자료: 하루 한컷 · 공공데이터 기반 대학 실속 비교 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com<br>공시 기준: 대학알리미 2026 공시 · 수정일 2026-12-21</p>
 </section>
 
-<div id="tools" data-edit-ui>
+<div id="tools">
   <button class="toolBtn" id="themeBtn" type="button">밤 모드</button>
   <button class="toolBtn" id="detailBtn" type="button">세부 내용</button>
   <button class="toolBtn" id="sourceBtn" type="button">출처</button>
-  <button class="toolBtn" id="editBtn" type="button">수정모드</button>
-  <button class="toolBtn" id="saveBtn" type="button">저장(HTML)</button>
 </div>
 
-<aside id="sidebar" data-edit-ui aria-label="세부 내용">
+<aside id="sidebar" aria-label="세부 내용">
   <button class="closeX" id="sideClose" type="button" aria-label="닫기">×</button>
   <h3 id="sideTitle"></h3>
   <p id="sideSummary"></p>
@@ -504,7 +508,7 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
   <p class="src" id="sideSource"></p>
 </aside>
 
-<div id="modalBack" data-edit-ui>
+<div id="modalBack">
   <div id="modal" role="dialog" aria-modal="true" aria-label="출처 목록">
     <button class="closeX" id="modalClose" type="button" aria-label="닫기">×</button>
     <h3>출처와 기준</h3>
@@ -520,7 +524,7 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
   </div>
 </div>
 
-<nav id="nav" data-edit-ui>
+<nav id="nav">
   <button class="navBtn" id="prevBtn" type="button">← 이전</button>
   <div id="dots"></div>
   <span id="pageNum"></span>
@@ -532,7 +536,7 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
 (function(){
   var slides=[].slice.call(document.querySelectorAll('.slide'));
   var dotsBox=document.getElementById('dots'), pageNum=document.getElementById('pageNum');
-  var progress=document.getElementById('progress'), cur=0, editing=false;
+  var progress=document.getElementById('progress'), cur=0;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   slides.forEach(function(_,i){
     var d=document.createElement('button'); d.className='dot'; d.type='button';
@@ -555,7 +559,6 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
       requestAnimationFrame(function(){requestAnimationFrame(function(){ b.style.width=b.getAttribute('data-w')+'%'; });}); });
   }
   function go(i){
-    if(editing) return;
     cur=Math.max(0,Math.min(slides.length-1,i));
     slides.forEach(function(s,j){ s.classList.toggle('active',j===cur); s.classList.toggle('before',j<cur); });
     dots.forEach(function(d,j){ d.classList.toggle('on',j===cur); });
@@ -573,7 +576,6 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
   document.getElementById('prevBtn').addEventListener('click',function(){go(cur-1);});
   document.getElementById('nextBtn').addEventListener('click',function(){go(cur+1);});
   document.addEventListener('keydown',function(e){
-    if(editing) return;
     if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(cur+1);}
     if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1);}
     if(e.key==='Home')go(0); if(e.key==='End')go(slides.length-1);
@@ -581,7 +583,7 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
   });
   var wheelLock=false, wheelAcc=0, wheelAccTimer=null;
   document.getElementById('stage').addEventListener('wheel',function(e){
-    if(editing||wheelLock||!e.deltaY) return;
+    if(wheelLock||!e.deltaY) return;
     if(e.target.closest&&e.target.closest('#sidebar,#modalBack,#tools,#nav')) return;
     /* 내부 스크롤이 맨 위/맨 아래에 닿았을 때만 장 넘김 */
     var node=e.target;
@@ -604,7 +606,7 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
   var tx=null,ty=null;
   document.getElementById('stage').addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
   document.getElementById('stage').addEventListener('touchend',function(e){
-    if(editing||tx===null) return;
+    if(tx===null) return;
     var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
     if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.4) go(cur+(dx<0?1:-1));
     tx=ty=null;
@@ -622,7 +624,7 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
   /* parallax + tilt */
   var orbs=[].slice.call(document.querySelectorAll('.orb'));
   document.getElementById('stage').addEventListener('mousemove',function(e){
-    if(editing||reduce) return;
+    if(reduce) return;
     var r=e.currentTarget.getBoundingClientRect();
     var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
     orbs.forEach(function(o){var d=parseFloat(o.getAttribute('data-depth'));
@@ -630,7 +632,7 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
   });
   document.querySelectorAll('.card').forEach(function(c){
     c.addEventListener('mousemove',function(e){
-      if(editing||reduce) return;
+      if(reduce) return;
       var r=c.getBoundingClientRect();
       var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
       c.style.transform='perspective(700px) rotateY('+(x*5)+'deg) rotateX('+(-y*5)+'deg) translateY(-2px)';
@@ -671,34 +673,6 @@ html[data-saved="true"] [data-edit-ui]{display:none!important}
   document.getElementById('sourceBtn').addEventListener('click',function(){modalBack.classList.add('open');});
   document.getElementById('modalClose').addEventListener('click',closeModal);
   modalBack.addEventListener('click',function(e){if(e.target===modalBack)closeModal();});
-  /* edit mode + save */
-  var editBtn=document.getElementById('editBtn');
-  editBtn.addEventListener('click',function(){
-    editing=!editing;
-    document.documentElement.setAttribute('data-editing',editing?'true':'false');
-    editBtn.classList.toggle('on',editing);
-    editBtn.textContent=editing?'수정 완료':'수정모드';
-    document.querySelectorAll('[data-editable], .card h3, .card p, .lead, .note, td, th').forEach(function(el){
-      if(editing) el.setAttribute('contenteditable','true'); else el.removeAttribute('contenteditable');
-    });
-  });
-  document.getElementById('saveBtn').addEventListener('click',function(){
-    var clone=document.documentElement.cloneNode(true);
-    clone.setAttribute('data-saved','true');
-    clone.removeAttribute('data-editing');
-    clone.querySelectorAll('[data-edit-ui]').forEach(function(el){el.remove();});
-    clone.querySelectorAll('[contenteditable]').forEach(function(el){el.removeAttribute('contenteditable');});
-    clone.querySelectorAll('.slide').forEach(function(s,i){
-      s.classList.toggle('active',i===0); s.classList.remove('before'); s.removeAttribute('style');
-    });
-    clone.querySelectorAll('.card,.orb').forEach(function(el){el.removeAttribute('style');});
-    var html='<!doctype html>\n'+clone.outerHTML;
-    var blob=new Blob([html],{type:'text/html;charset=utf-8'});
-    var a=document.createElement('a');
-    a.href=URL.createObjectURL(blob); a.download='특수목적대학-실속비교.html';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
-  });
   go(0);
 })();
 </script>

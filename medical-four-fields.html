@@ -104,7 +104,7 @@ td{color:var(--sub)} td b{color:var(--ink)}
 #dots button{width:26px;height:40px;display:flex;align-items:center;justify-content:center;padding:0}
 #dots button i{display:block;width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .3s}
 #dots button.on i{width:24px;border-radius:99px;background:var(--accent)}
-@media (max-width:760px){#dots{display:none}#controls{flex-wrap:wrap;justify-content:center;row-gap:6px;padding-left:8px;padding-right:8px}.ctl{padding:0 11px;font-size:13px;height:42px}.ctl.icon{width:42px}#pageno{min-width:52px;font-size:13px}.ctl-group{gap:6px}#editbar{max-width:94vw;flex-wrap:wrap;justify-content:center;border-radius:18px;padding:10px 12px;font-size:13px}}
+@media (max-width:760px){#dots{display:none}#controls{flex-wrap:wrap;justify-content:center;row-gap:6px;padding-left:8px;padding-right:8px}.ctl{padding:0 11px;font-size:13px;height:42px}.ctl.icon{width:42px}#pageno{min-width:52px;font-size:13px}.ctl-group{gap:6px}}
 /* sidebar & modal */
 #scrim{position:fixed;inset:0;background:rgba(10,20,30,.45);backdrop-filter:blur(3px);z-index:70;opacity:0;visibility:hidden;transition:.3s}
 #scrim.on{opacity:1;visibility:visible}
@@ -124,13 +124,6 @@ td{color:var(--sub)} td b{color:var(--ink)}
 #modal h3{font-size:25px;font-weight:800;margin-bottom:16px}
 #modal li{font-size:15.5px;line-height:1.65;color:var(--sub);margin:0 0 10px 20px}
 #modal li b{color:var(--ink)}
-/* edit mode */
-html[data-saved="true"] [data-edit-ui]{display:none!important}
-body.editing [data-edit]{outline:2px dashed var(--accent);outline-offset:3px;border-radius:6px;cursor:text}
-#editbar{display:none;position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--stage);border-radius:999px;padding:8px 10px 8px 20px;align-items:center;gap:10px;font-size:14.5px;font-weight:700;box-shadow:var(--shadow)}
-#editbar.on{display:flex}
-#editbar button{background:var(--accent);color:#fff;border-radius:999px;padding:0 16px;height:38px;font-weight:800;font-size:14px}
-#editbar button.ghost{background:transparent;color:inherit;border:1px solid currentColor}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* 인쇄: 장마다 한 페이지 */
 @page{size:A4 landscape;margin:0}
@@ -142,7 +135,7 @@ body.editing [data-edit]{outline:2px dashed var(--accent);outline-offset:3px;bor
   }
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact;transition:none!important}
   html,body{height:auto;overflow:visible;background:#fff}
-  #progress,#controls,#editbar,#scrim,#sidebar,#modal,.orb{display:none!important}
+  #progress,#controls,#scrim,#sidebar,#modal,.orb{display:none!important}
   #viewport{position:static;display:block}
   #stage{width:auto;height:auto;transform:none!important;box-shadow:none;border-radius:0;overflow:visible;background:#fff}
   .slide{position:relative;inset:auto;opacity:1!important;visibility:visible!important;transform:none!important;overflow:visible;height:100vh;page-break-after:always;break-after:page;page-break-inside:avoid;break-inside:avoid}
@@ -170,9 +163,17 @@ html.m #dots{display:none}html.m #controls{flex-wrap:nowrap;justify-content:spac
 html.m #sidebar{width:100%;padding:24px 20px 40px}html.m #modal .box{padding:28px 20px 22px}
 }
 .tscroll{display:contents}.thint{display:none;margin-top:14px;font-size:13px;font-weight:700;color:var(--accent)}
-#editBtn{display:none !important}#editDone{display:none !important}#editbar{display:none !important}
 </style>
 <script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>/* 표·가로 스크롤 영역에서 시작했거나 세로로 더 크게 움직인 터치는 장을 넘기지 않는다 */
+(function(){var x=0,y=0,touchSkip=false;
+function inWide(t){for(var n=t&&t.nodeType===1?t:t&&t.parentElement;n&&n!==document.body;n=n.parentElement){
+if(n.matches('table,.tbl,.table-card'))return true;
+if(n.scrollWidth>n.clientWidth+4&&/auto|scroll/.test(getComputedStyle(n).overflowX)&&!n.matches('.slide,.wrap'))return true;}return false;}
+window.addEventListener('touchstart',function(e){touchSkip=e.touches.length>1||inWide(e.target);x=e.touches[0].clientX;y=e.touches[0].clientY;},{capture:true,passive:true});
+window.addEventListener('touchend',function(e){var p=e.changedTouches[0],dx=p.clientX-x,dy=p.clientY-y;
+if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(dy))))e.stopImmediatePropagation();},{capture:true,passive:true});
+})();</script>
 </head>
 <body>
 <div id="progress"></div>
@@ -181,9 +182,9 @@ html.m #sidebar{width:100%;padding:24px 20px 40px}html.m #modal .box{padding:28p
 
 <!-- 1 표지 -->
 <section class="slide cover">
-  <div class="kicker" data-edit>메디컬 실속 비교 · 의치한약수</div>
-  <h1 data-edit>치대·한의대·약대·수의대<br><span class="grad">실속 비교</span></h1>
-  <p class="lead" style="margin-top:22px" data-edit>네 분야 모두 <b>6년제</b>이고 졸업 후 국가시험에 합격하면 면허를 받습니다. 차이는 <b>정원의 희소성, 등록금, 졸업 후 경로</b>에서 갈립니다. 의대와 나란히 놓고 숫자로 비교합니다.</p>
+  <div class="kicker">메디컬 실속 비교 · 의치한약수</div>
+  <h1>치대·한의대·약대·수의대<br><span class="grad">실속 비교</span></h1>
+  <p class="lead" style="margin-top:22px">네 분야 모두 <b>6년제</b>이고 졸업 후 국가시험에 합격하면 면허를 받습니다. 차이는 <b>정원의 희소성, 등록금, 졸업 후 경로</b>에서 갈립니다. 의대와 나란히 놓고 숫자로 비교합니다.</p>
   <div class="covercards">
     <div class="card tilt"><span class="tag chi">치과대학</span><div class="big"><span class="count" data-to="11">0</span><small> 개교</small></div><p class="unit">2026 모집 약 670명</p></div>
     <div class="card tilt"><span class="tag han">한의과대학</span><div class="big"><span class="count" data-to="12">0</span><small> 곳</small></div><p class="unit">2027 모집 725명</p></div>
@@ -199,23 +200,23 @@ html.m #sidebar{width:100%;padding:24px 20px 40px}html.m #modal .box{padding:28p
 
 <!-- 2 핵심 요약 -->
 <section class="slide">
-  <div class="kicker" data-edit>결론 먼저</div>
-  <h2 data-edit>네 분야, 실속의 결이 다릅니다</h2>
-  <p class="lead" data-edit>선발은 사실상 <b>입학 단계에서 결정</b>됩니다. 국가시험 합격률이 대체로 90% 안팎이라, 어디에 들어가느냐가 곧 면허로 이어지는 구조입니다.</p>
+  <div class="kicker">결론 먼저</div>
+  <h2>네 분야, 실속의 결이 다릅니다</h2>
+  <p class="lead">선발은 사실상 <b>입학 단계에서 결정</b>됩니다. 국가시험 합격률이 대체로 90% 안팎이라, 어디에 들어가느냐가 곧 면허로 이어지는 구조입니다.</p>
   <div class="grid g4">
-    <div class="card tilt"><span class="tag chi">치대</span><h3 data-edit>희소하지만 개원비가 큼</h3><p data-edit>11개교, 모집 약 670명. 비급여 진료 비중이 크고 개원 비용이 네 분야 중 가장 무겁습니다.</p></div>
-    <div class="card tilt"><span class="tag han">한의대</span><h3 data-edit>수도권은 단 2곳</h3><p data-edit>12곳 중 경희대·가천대만 수도권. 인문계열 지원 가능 전형이 있는 학교도 있습니다.</p></div>
-    <div class="card tilt"><span class="tag yak">약대</span><h3 data-edit>정원이 가장 넓음</h3><p data-edit>37개교 약 1,750명으로 진입 문이 가장 넓고, 졸업 후 진로도 가장 다양합니다.</p></div>
-    <div class="card tilt"><span class="tag su">수의대</span><h3 data-edit>가장 좁고, 등록금은 저렴</h3><p data-edit>10개교 중 9곳이 국립, 정원 약 500명 동결. 반려동물 시장 성장의 수혜 분야입니다.</p></div>
+    <div class="card tilt"><span class="tag chi">치대</span><h3>희소하지만 개원비가 큼</h3><p>11개교, 모집 약 670명. 비급여 진료 비중이 크고 개원 비용이 네 분야 중 가장 무겁습니다.</p></div>
+    <div class="card tilt"><span class="tag han">한의대</span><h3>수도권은 단 2곳</h3><p>12곳 중 경희대·가천대만 수도권. 인문계열 지원 가능 전형이 있는 학교도 있습니다.</p></div>
+    <div class="card tilt"><span class="tag yak">약대</span><h3>정원이 가장 넓음</h3><p>37개교 약 1,750명으로 진입 문이 가장 넓고, 졸업 후 진로도 가장 다양합니다.</p></div>
+    <div class="card tilt"><span class="tag su">수의대</span><h3>가장 좁고, 등록금은 저렴</h3><p>10개교 중 9곳이 국립, 정원 약 500명 동결. 반려동물 시장 성장의 수혜 분야입니다.</p></div>
   </div>
-  <p class="note" data-edit><b>읽는 법</b> — 정원·등록금·국시 합격률·지역인재·졸업 후 경로 순으로 봅니다. 수치는 기준 연도를 함께 표기했고, 없는 수치는 만들지 않았습니다.</p>
+  <p class="note"><b>읽는 법</b> — 정원·등록금·국시 합격률·지역인재·졸업 후 경로 순으로 봅니다. 수치는 기준 연도를 함께 표기했고, 없는 수치는 만들지 않았습니다.</p>
 </section>
 
 <!-- 3 정원 비교 -->
 <section class="slide">
-  <div class="kicker" data-edit>정원 희소성</div>
-  <h2 data-edit>의대 3,123명 vs 나머지는 그 6분의 1부터</h2>
-  <p class="lead" data-edit>같은 ‘메디컬’이라도 모집 규모가 크게 다릅니다. <b>수의대 약 500명</b>이 가장 좁고, 약대는 의대의 절반을 넘습니다.</p>
+  <div class="kicker">정원 희소성</div>
+  <h2>의대 3,123명 vs 나머지는 그 6분의 1부터</h2>
+  <p class="lead">같은 ‘메디컬’이라도 모집 규모가 크게 다릅니다. <b>수의대 약 500명</b>이 가장 좁고, 약대는 의대의 절반을 넘습니다.</p>
   <div class="bars">
     <div class="barrow"><div class="bl">수의대</div><div class="track"><div class="fill su" style="--w:16%"></div></div><div class="bv">약 500명<small>10개교 · 수년째 동결</small></div></div>
     <div class="barrow"><div class="bl">치대</div><div class="track"><div class="fill chi" style="--w:21.5%"></div></div><div class="bv">약 670명<small>11개교 · 2026 정원 내</small></div></div>
@@ -223,66 +224,66 @@ html.m #sidebar{width:100%;padding:24px 20px 40px}html.m #modal .box{padding:28p
     <div class="barrow"><div class="bl">약대</div><div class="track"><div class="fill yak" style="--w:56%"></div></div><div class="bv">약 1,750명<small>37개교</small></div></div>
     <div class="barrow"><div class="bl">의대</div><div class="track"><div class="fill med" style="--w:100%"></div></div><div class="bv">약 3,123명<small>39개교 · 2026 모집</small></div></div>
   </div>
-  <p class="note" data-edit>막대 길이는 모집 인원에 비례합니다. 치대 입학정원 총량은 750명 수준이며, 위 수치는 2026학년도 정원 내 모집 기준입니다. 기준 연도가 분야마다 달라 절대 비교에는 한계가 있습니다.</p>
+  <p class="note">막대 길이는 모집 인원에 비례합니다. 치대 입학정원 총량은 750명 수준이며, 위 수치는 2026학년도 정원 내 모집 기준입니다. 기준 연도가 분야마다 달라 절대 비교에는 한계가 있습니다.</p>
 </section>
 
 <!-- 4 치과대학 -->
 <section class="slide">
-  <div class="kicker" style="color:var(--chi)" data-edit>치과대학 · 11개교</div>
-  <h2 data-edit>서울·연세·경희부터 원광까지, 지역인재가 절반</h2>
-  <p class="lead" data-edit>서울대, 연세대, 경희대, 단국대(천안), 강원대(강릉), 경북대, 부산대(양산), 전남대, 전북대, 조선대, 원광대. 2026학년도 정원 내 모집 약 670명 중 <b>지역인재가 약 316명</b>입니다.</p>
+  <div class="kicker" style="color:var(--chi)">치과대학 · 11개교</div>
+  <h2>서울·연세·경희부터 원광까지, 지역인재가 절반</h2>
+  <p class="lead">서울대, 연세대, 경희대, 단국대(천안), 강원대(강릉), 경북대, 부산대(양산), 전남대, 전북대, 조선대, 원광대. 2026학년도 정원 내 모집 약 670명 중 <b>지역인재가 약 316명</b>입니다.</p>
   <div class="grid g3">
-    <div class="card tilt"><div class="big"><span class="count" data-to="670">0</span><small> 명</small></div><p class="unit">2026 정원 내 모집 (입학정원 총 750명 수준)</p><p style="margin-top:10px" data-edit>경희·조선·원광 각 80명, 단국 70명, 연세·경북 각 60명, 서울 45명(+학석사 통합) 등</p></div>
-    <div class="card tilt"><div class="big">88.0<small>%</small></div><p class="unit">치과의사 국가시험 제78회 (2026)</p><p style="margin-top:10px" data-edit>응시 828명, 합격 729명. 전년 91.4%에서 하락했고 실기·필기가 분리 시행됩니다.</p></div>
-    <div class="card tilt"><div class="big">282<small>만 원~</small></div><p class="unit">학기 등록금 예시 (2026 신입생)</p><p style="margin-top:10px" data-edit>강원대 치의예과 282만 원(국립) vs 원광대 582만 3,500원. 국공립·사립 격차가 큽니다.</p></div>
+    <div class="card tilt"><div class="big"><span class="count" data-to="670">0</span><small> 명</small></div><p class="unit">2026 정원 내 모집 (입학정원 총 750명 수준)</p><p style="margin-top:10px">경희·조선·원광 각 80명, 단국 70명, 연세·경북 각 60명, 서울 45명(+학석사 통합) 등</p></div>
+    <div class="card tilt"><div class="big">88.0<small>%</small></div><p class="unit">치과의사 국가시험 제78회 (2026)</p><p style="margin-top:10px">응시 828명, 합격 729명. 전년 91.4%에서 하락했고 실기·필기가 분리 시행됩니다.</p></div>
+    <div class="card tilt"><div class="big">282<small>만 원~</small></div><p class="unit">학기 등록금 예시 (2026 신입생)</p><p style="margin-top:10px">강원대 치의예과 282만 원(국립) vs 원광대 582만 3,500원. 국공립·사립 격차가 큽니다.</p></div>
   </div>
-  <p class="note" data-edit><b>졸업 후</b> — 개원, 봉직의, 치과병원 인턴·레지던트를 거치는 전문의 수련. 비급여 진료 비중이 크지만 <b>개원 비용</b>이 네 분야 중 가장 큰 부담입니다.</p>
+  <p class="note"><b>졸업 후</b> — 개원, 봉직의, 치과병원 인턴·레지던트를 거치는 전문의 수련. 비급여 진료 비중이 크지만 <b>개원 비용</b>이 네 분야 중 가장 큰 부담입니다.</p>
 </section>
 
 <!-- 5 한의과대학 -->
 <section class="slide">
-  <div class="kicker" style="color:var(--han)" data-edit>한의과대학 · 11곳 + 전문대학원 1곳</div>
-  <h2 data-edit>수도권은 경희·가천 두 곳뿐입니다</h2>
-  <p class="lead" data-edit>가천, 경희, 대구한의, 대전, 동국 WISE, 동신, 동의, 상지, 세명, 우석, 원광대와 부산대 한의학전문대학원. 2027학년도 정원 내 모집 <b>725명</b>(수시 74.2%, 정시 25.8%)입니다.</p>
+  <div class="kicker" style="color:var(--han)">한의과대학 · 11곳 + 전문대학원 1곳</div>
+  <h2>수도권은 경희·가천 두 곳뿐입니다</h2>
+  <p class="lead">가천, 경희, 대구한의, 대전, 동국 WISE, 동신, 동의, 상지, 세명, 우석, 원광대와 부산대 한의학전문대학원. 2027학년도 정원 내 모집 <b>725명</b>(수시 74.2%, 정시 25.8%)입니다.</p>
   <div class="grid g3">
-    <div class="card tilt"><div class="big"><span class="count" data-to="725">0</span><small> 명</small></div><p class="unit">2027 정원 내 모집</p><p style="margin-top:10px" data-edit>인문계열 학생이 지원할 수 있는 전형이 있는 학교가 있어 문과 출신에게도 문이 열려 있습니다.</p></div>
-    <div class="card tilt"><div class="big">96.3<small>%</small></div><p class="unit">한의사 국가시험 제81회 (2026)</p><p style="margin-top:10px" data-edit>응시 779명, 합격 750명. 최근 5년 합격률은 91.1~98.5% 범위였습니다.</p></div>
-    <div class="card tilt"><div class="big">527.5<small>만 원</small></div><p class="unit">학기 등록금 예시 (2026)</p><p style="margin-top:10px" data-edit>원광대 한의예과 기준. 대부분 사립이라 국립 중심인 수의대와 대조됩니다.</p></div>
+    <div class="card tilt"><div class="big"><span class="count" data-to="725">0</span><small> 명</small></div><p class="unit">2027 정원 내 모집</p><p style="margin-top:10px">인문계열 학생이 지원할 수 있는 전형이 있는 학교가 있어 문과 출신에게도 문이 열려 있습니다.</p></div>
+    <div class="card tilt"><div class="big">96.3<small>%</small></div><p class="unit">한의사 국가시험 제81회 (2026)</p><p style="margin-top:10px">응시 779명, 합격 750명. 최근 5년 합격률은 91.1~98.5% 범위였습니다.</p></div>
+    <div class="card tilt"><div class="big">527.5<small>만 원</small></div><p class="unit">학기 등록금 예시 (2026)</p><p style="margin-top:10px">원광대 한의예과 기준. 대부분 사립이라 국립 중심인 수의대와 대조됩니다.</p></div>
   </div>
-  <p class="note" data-edit><b>구분 주의</b> — 한약학과는 <b>한약사</b> 면허로 가는 별도 경로입니다. 졸업 후에는 한의원 개원, 한방병원 수련(전문의 8개 과목), 공중보건한의사 등이 있습니다.</p>
+  <p class="note"><b>구분 주의</b> — 한약학과는 <b>한약사</b> 면허로 가는 별도 경로입니다. 졸업 후에는 한의원 개원, 한방병원 수련(전문의 8개 과목), 공중보건한의사 등이 있습니다.</p>
 </section>
 
 <!-- 6 약학대학 -->
 <section class="slide">
-  <div class="kicker" style="color:var(--yak)" data-edit>약학대학 · 37개교</div>
-  <h2 data-edit>통합 6년제, 고교 졸업 후 바로 신입학</h2>
-  <p class="lead" data-edit>2022학년도부터 통합 6년제로 바뀌고 <b>PEET가 폐지</b>됐습니다(마지막 시행 2022년). 총 정원 약 1,750명, 수도권에 16곳(서울 8, 경기·인천 8)이 몰려 있습니다.</p>
+  <div class="kicker" style="color:var(--yak)">약학대학 · 37개교</div>
+  <h2>통합 6년제, 고교 졸업 후 바로 신입학</h2>
+  <p class="lead">2022학년도부터 통합 6년제로 바뀌고 <b>PEET가 폐지</b>됐습니다(마지막 시행 2022년). 총 정원 약 1,750명, 수도권에 16곳(서울 8, 경기·인천 8)이 몰려 있습니다.</p>
   <div class="grid g3">
-    <div class="card tilt"><div class="big"><span class="count" data-to="1750">0</span><small> 명</small></div><p class="unit">총 정원 (37개교)</p><p style="margin-top:10px" data-edit>강원·제주 각 1곳을 빼면 전국에 고르게 분포해 지역 선택지가 가장 넓습니다.</p></div>
-    <div class="card tilt"><div class="big">92.1<small>%</small></div><p class="unit">약사 국가시험 제77회 (2026)</p><p style="margin-top:10px" data-edit>응시 1,897명, 합격 1,747명. 2025년 94.9%에서 소폭 하락했고 CBT가 도입됐습니다.</p></div>
-    <div class="card tilt"><div class="big">521.5<small>만 원</small></div><p class="unit">학기 등록금 예시 (2026)</p><p style="margin-top:10px" data-edit>원광대 약학과 521만 4,500원, 한약학과 443만 7,500원으로 학과 간 차이도 있습니다.</p></div>
+    <div class="card tilt"><div class="big"><span class="count" data-to="1750">0</span><small> 명</small></div><p class="unit">총 정원 (37개교)</p><p style="margin-top:10px">강원·제주 각 1곳을 빼면 전국에 고르게 분포해 지역 선택지가 가장 넓습니다.</p></div>
+    <div class="card tilt"><div class="big">92.1<small>%</small></div><p class="unit">약사 국가시험 제77회 (2026)</p><p style="margin-top:10px">응시 1,897명, 합격 1,747명. 2025년 94.9%에서 소폭 하락했고 CBT가 도입됐습니다.</p></div>
+    <div class="card tilt"><div class="big">521.5<small>만 원</small></div><p class="unit">학기 등록금 예시 (2026)</p><p style="margin-top:10px">원광대 약학과 521만 4,500원, 한약학과 443만 7,500원으로 학과 간 차이도 있습니다.</p></div>
   </div>
-  <p class="note" data-edit><b>졸업 후</b> — 약국 개설·근무약사, 병원약사, 제약회사, 공직까지 진로가 가장 다양합니다. 전문약사 제도가 있고, 한약사와는 업무 범위가 구분됩니다.</p>
+  <p class="note"><b>졸업 후</b> — 약국 개설·근무약사, 병원약사, 제약회사, 공직까지 진로가 가장 다양합니다. 전문약사 제도가 있고, 한약사와는 업무 범위가 구분됩니다.</p>
 </section>
 
 <!-- 7 수의과대학 -->
 <section class="slide">
-  <div class="kicker" style="color:var(--su)" data-edit>수의과대학 · 10개교</div>
-  <h2 data-edit>건국대만 사립, 나머지는 전부 국립</h2>
-  <p class="lead" data-edit>서울대, 건국대, 강원대, 경북대, 경상국립대, 전남대, 전북대, 제주대, 충남대, 충북대. 총 정원 <b>약 496~500명</b>으로 수년째 동결돼 가장 희소합니다.</p>
+  <div class="kicker" style="color:var(--su)">수의과대학 · 10개교</div>
+  <h2>건국대만 사립, 나머지는 전부 국립</h2>
+  <p class="lead">서울대, 건국대, 강원대, 경북대, 경상국립대, 전남대, 전북대, 제주대, 충남대, 충북대. 총 정원 <b>약 496~500명</b>으로 수년째 동결돼 가장 희소합니다.</p>
   <div class="grid g3">
-    <div class="card tilt"><div class="big"><span class="count" data-to="500">0</span><small> 명 안팎</small></div><p class="unit">총 정원 (10개교)</p><p style="margin-top:10px" data-edit>국립 중심이라 등록금이 상대적으로 저렴한 것이 실속의 핵심입니다.</p></div>
-    <div class="card tilt"><div class="big">97.8<small>%</small></div><p class="unit">수의사 국가시험 제70회 (2026)</p><p style="margin-top:10px" data-edit>응시 541명, 합격 529명으로 10년 내 최고. 최근 5년 평균 96.6%입니다.</p></div>
-    <div class="card tilt"><div class="big">9<small> / 10곳</small></div><p class="unit">국립 수의과대학 비중</p><p style="margin-top:10px" data-edit>비수도권 국립이 많아 지역인재 전형의 혜택을 받기 좋은 구조입니다.</p></div>
+    <div class="card tilt"><div class="big"><span class="count" data-to="500">0</span><small> 명 안팎</small></div><p class="unit">총 정원 (10개교)</p><p style="margin-top:10px">국립 중심이라 등록금이 상대적으로 저렴한 것이 실속의 핵심입니다.</p></div>
+    <div class="card tilt"><div class="big">97.8<small>%</small></div><p class="unit">수의사 국가시험 제70회 (2026)</p><p style="margin-top:10px">응시 541명, 합격 529명으로 10년 내 최고. 최근 5년 평균 96.6%입니다.</p></div>
+    <div class="card tilt"><div class="big">9<small> / 10곳</small></div><p class="unit">국립 수의과대학 비중</p><p style="margin-top:10px">비수도권 국립이 많아 지역인재 전형의 혜택을 받기 좋은 구조입니다.</p></div>
   </div>
-  <p class="note" data-edit><b>졸업 후</b> — 반려동물 임상, 산업동물, 공중방역수의사(병역 대체), 검역·연구직. 반려동물 시장 성장과 산업동물 인력난이라는 양면이 공존합니다.</p>
+  <p class="note"><b>졸업 후</b> — 반려동물 임상, 산업동물, 공중방역수의사(병역 대체), 검역·연구직. 반려동물 시장 성장과 산업동물 인력난이라는 양면이 공존합니다.</p>
 </section>
 
 <!-- 8 등록금 -->
 <section class="slide">
-  <div class="kicker" data-edit>등록금과 6년 총비용</div>
-  <h2 data-edit>국립이냐 사립이냐가 총비용을 가릅니다</h2>
-  <p class="lead" data-edit>의학계열 연평균 등록금은 <b>1,032만 5,900원</b>으로 계열 중 최고입니다(교육부·대교협 2026년 4월 공시). 4년제 전체 평균은 727만 원, 국공립 425만 원, 사립 823만 원입니다.</p>
+  <div class="kicker">등록금과 6년 총비용</div>
+  <h2>국립이냐 사립이냐가 총비용을 가릅니다</h2>
+  <p class="lead">의학계열 연평균 등록금은 <b>1,032만 5,900원</b>으로 계열 중 최고입니다(교육부·대교협 2026년 4월 공시). 4년제 전체 평균은 727만 원, 국공립 425만 원, 사립 823만 원입니다.</p>
   <div class="bars" style="gap:16px;margin-top:28px">
     <div class="barrow"><div class="bl">강원대 치의예</div><div class="track"><div class="fill chi" style="--w:48.4%"></div></div><div class="bv">학기 282만 원<small>12학기 단순 환산 약 3,384만 원</small></div></div>
     <div class="barrow"><div class="bl">원광대 한약학</div><div class="track"><div class="fill han" style="--w:76.2%"></div></div><div class="bv">학기 443.8만 원<small>12학기 단순 환산 약 5,325만 원</small></div></div>
@@ -290,96 +291,92 @@ html.m #sidebar{width:100%;padding:24px 20px 40px}html.m #modal .box{padding:28p
     <div class="barrow"><div class="bl">원광대 한의예</div><div class="track"><div class="fill han" style="--w:90.6%"></div></div><div class="bv">학기 527.5만 원<small>12학기 단순 환산 약 6,330만 원</small></div></div>
     <div class="barrow"><div class="bl">원광대 치의예</div><div class="track"><div class="fill chi" style="--w:100%"></div></div><div class="bv">학기 582.4만 원<small>12학기 단순 환산 약 6,988만 원</small></div></div>
   </div>
-  <p class="note" data-edit>2026학년도 신입생 학기 등록금 예시이며, 막대 길이는 학기 등록금에 비례합니다. <b>예과와 본과 등록금이 다를 수 있어</b> 12학기 단순 곱셈은 추정치입니다. 실제 총액은 학교별 공시를 확인하세요.</p>
+  <p class="note">2026학년도 신입생 학기 등록금 예시이며, 막대 길이는 학기 등록금에 비례합니다. <b>예과와 본과 등록금이 다를 수 있어</b> 12학기 단순 곱셈은 추정치입니다. 실제 총액은 학교별 공시를 확인하세요.</p>
 </section>
 
 <!-- 9 국시 합격률 -->
 <section class="slide">
-  <div class="kicker" data-edit>국가시험 합격률 · 2026년</div>
-  <h2 data-edit>전부 88% 이상, 그래도 구조는 다릅니다</h2>
-  <p class="lead" data-edit>합격률이 높다는 것은 <b>입학이 곧 면허에 가깝다</b>는 뜻입니다. 다만 시험 구조가 달라 단순한 우열로 읽으면 안 됩니다.</p>
+  <div class="kicker">국가시험 합격률 · 2026년</div>
+  <h2>전부 88% 이상, 그래도 구조는 다릅니다</h2>
+  <p class="lead">합격률이 높다는 것은 <b>입학이 곧 면허에 가깝다</b>는 뜻입니다. 다만 시험 구조가 달라 단순한 우열로 읽으면 안 됩니다.</p>
   <div class="bars">
     <div class="barrow"><div class="bl">수의사</div><div class="track"><div class="fill su" style="--w:97.8%"></div></div><div class="bv">97.8%<small>제70회 · 응시 541명, 합격 529명</small></div></div>
     <div class="barrow"><div class="bl">한의사</div><div class="track"><div class="fill han" style="--w:96.3%"></div></div><div class="bv">96.3%<small>제81회 · 응시 779명, 합격 750명</small></div></div>
     <div class="barrow"><div class="bl">약사</div><div class="track"><div class="fill yak" style="--w:92.1%"></div></div><div class="bv">92.1%<small>제77회 · 응시 1,897명, 합격 1,747명</small></div></div>
     <div class="barrow"><div class="bl">치과의사</div><div class="track"><div class="fill chi" style="--w:88%"></div></div><div class="bv">88.0%<small>제78회 · 응시 828명, 합격 729명</small></div></div>
   </div>
-  <p class="note" data-edit>막대 길이는 합격률에 비례합니다. 치과의사 시험은 실기·필기 분리 시행, 약사 시험은 CBT 도입 등 구조가 서로 다릅니다. 출처: 국시원·농림축산검역본부 발표(2026).</p>
+  <p class="note">막대 길이는 합격률에 비례합니다. 치과의사 시험은 실기·필기 분리 시행, 약사 시험은 CBT 도입 등 구조가 서로 다릅니다. 출처: 국시원·농림축산검역본부 발표(2026).</p>
 </section>
 
 <!-- 10 지역인재와 입시 -->
 <section class="slide">
-  <div class="kicker" data-edit>지역인재와 입시</div>
-  <h2 data-edit>비수도권 학생에게 유리한 구조입니다</h2>
-  <p class="lead" data-edit>네 분야 모두 비수도권 학교 비중이 높습니다. 한의대는 수도권이 2곳뿐이고, 수의대는 10곳 중 8곳이 비수도권 국립입니다.</p>
+  <div class="kicker">지역인재와 입시</div>
+  <h2>비수도권 학생에게 유리한 구조입니다</h2>
+  <p class="lead">네 분야 모두 비수도권 학교 비중이 높습니다. 한의대는 수도권이 2곳뿐이고, 수의대는 10곳 중 8곳이 비수도권 국립입니다.</p>
   <div class="grid g3">
-    <div class="card tilt"><span class="tag chi">치대</span><h3 data-edit>지역인재 약 316명</h3><p data-edit>2026 정원 내 모집 약 670명의 절반 가까이가 지역인재 전형입니다. 해당 지역 고교 출신 자격을 먼저 확인하세요.</p></div>
-    <div class="card tilt"><span class="tag han">한의대</span><h3 data-edit>수시 74.2%</h3><p data-edit>2027 모집 725명 중 수시가 4분의 3입니다. 인문계열 지원 가능 전형이 있는 학교도 있어 전형 설계가 중요합니다.</p></div>
-    <div class="card tilt"><span class="tag yak">약대</span><h3 data-edit>수도권 16곳</h3><p data-edit>37개교 중 수도권이 16곳(서울 8, 경기·인천 8)으로 가장 수도권 비중이 높습니다. PEET 없이 수시·정시 신입학입니다.</p></div>
+    <div class="card tilt"><span class="tag chi">치대</span><h3>지역인재 약 316명</h3><p>2026 정원 내 모집 약 670명의 절반 가까이가 지역인재 전형입니다. 해당 지역 고교 출신 자격을 먼저 확인하세요.</p></div>
+    <div class="card tilt"><span class="tag han">한의대</span><h3>수시 74.2%</h3><p>2027 모집 725명 중 수시가 4분의 3입니다. 인문계열 지원 가능 전형이 있는 학교도 있어 전형 설계가 중요합니다.</p></div>
+    <div class="card tilt"><span class="tag yak">약대</span><h3>수도권 16곳</h3><p>37개교 중 수도권이 16곳(서울 8, 경기·인천 8)으로 가장 수도권 비중이 높습니다. PEET 없이 수시·정시 신입학입니다.</p></div>
   </div>
   <ul class="tick" style="margin-top:26px">
-    <li data-edit><b>자격 확인</b> — 지역인재는 출신 고교 소재지 등 자격 요건이 학교마다 다릅니다.</li>
-    <li data-edit><b>전형 확인</b> — 수시·정시 비율과 수능 최저학력기준은 매년 모집요강에서 확인해야 합니다.</li>
+    <li><b>자격 확인</b> — 지역인재는 출신 고교 소재지 등 자격 요건이 학교마다 다릅니다.</li>
+    <li><b>전형 확인</b> — 수시·정시 비율과 수능 최저학력기준은 매년 모집요강에서 확인해야 합니다.</li>
   </ul>
 </section>
 
 <!-- 11 진로 비교표 -->
 <section class="slide">
-  <div class="kicker" data-edit>졸업 후 진로 비교</div>
-  <h2 data-edit>면허 이후의 삶이 진짜 차이입니다</h2>
+  <div class="kicker">졸업 후 진로 비교</div>
+  <h2>면허 이후의 삶이 진짜 차이입니다</h2>
   <div class="thint">표를 옆으로 밀어 보세요</div><div class="tscroll"><table>
     <tr><th style="width:15%">분야</th><th style="width:29%">대표 경로</th><th style="width:28%">개원·근무 형태</th><th>병역·공직</th></tr>
-    <tr><td><span class="dotc" style="background:var(--chi)"></span>치과의사</td><td data-edit>개원, 봉직의, 전문의 수련(인턴·레지던트)</td><td data-edit><b>개원 비용이 큼</b>, 비급여 진료 비중 높음</td><td data-edit>공중보건의 등</td></tr>
-    <tr><td><span class="dotc" style="background:var(--han)"></span>한의사</td><td data-edit>한의원 개원, 한방병원 수련(전문의 8개 과목)</td><td data-edit>개원 중심, 한약사와 업무 범위 구분</td><td data-edit>공중보건한의사</td></tr>
-    <tr><td><span class="dotc" style="background:var(--yak)"></span>약사</td><td data-edit>약국 개설·근무약사, 병원약사, 제약회사, 공직</td><td data-edit>개설부터 취업까지 <b>선택지가 가장 넓음</b>, 전문약사 제도</td><td data-edit>공직·제약 등</td></tr>
-    <tr><td><span class="dotc" style="background:var(--su)"></span>수의사</td><td data-edit>반려동물 임상, 산업동물, 검역·연구직</td><td data-edit>동물병원 개원·근무, 산업동물 인력난</td><td data-edit><b>공중방역수의사</b>(병역 대체)</td></tr>
+    <tr><td><span class="dotc" style="background:var(--chi)"></span>치과의사</td><td>개원, 봉직의, 전문의 수련(인턴·레지던트)</td><td><b>개원 비용이 큼</b>, 비급여 진료 비중 높음</td><td>공중보건의 등</td></tr>
+    <tr><td><span class="dotc" style="background:var(--han)"></span>한의사</td><td>한의원 개원, 한방병원 수련(전문의 8개 과목)</td><td>개원 중심, 한약사와 업무 범위 구분</td><td>공중보건한의사</td></tr>
+    <tr><td><span class="dotc" style="background:var(--yak)"></span>약사</td><td>약국 개설·근무약사, 병원약사, 제약회사, 공직</td><td>개설부터 취업까지 <b>선택지가 가장 넓음</b>, 전문약사 제도</td><td>공직·제약 등</td></tr>
+    <tr><td><span class="dotc" style="background:var(--su)"></span>수의사</td><td>반려동물 임상, 산업동물, 검역·연구직</td><td>동물병원 개원·근무, 산업동물 인력난</td><td><b>공중방역수의사</b>(병역 대체)</td></tr>
   </table></div>
-  <p class="note" data-edit>소득 수준은 개원 여부·지역·경력에 따라 편차가 커서 이 자료에서는 수치를 제시하지 않습니다. 근무 형태와 초기 비용 구조로 비교하는 편이 정확합니다.</p>
+  <p class="note">소득 수준은 개원 여부·지역·경력에 따라 편차가 커서 이 자료에서는 수치를 제시하지 않습니다. 근무 형태와 초기 비용 구조로 비교하는 편이 정확합니다.</p>
 </section>
 
 <!-- 12 목적별 추천 -->
 <section class="slide">
-  <div class="kicker" data-edit>목적별 추천</div>
-  <h2 data-edit>무엇을 우선하느냐로 답이 갈립니다</h2>
+  <div class="kicker">목적별 추천</div>
+  <h2>무엇을 우선하느냐로 답이 갈립니다</h2>
   <div class="grid g2">
-    <div class="card tilt"><span class="tag su">등록금 실속</span><h3 data-edit>수의대 국립 · 치대 국립</h3><p data-edit>수의대는 10곳 중 9곳이 국립이라 등록금 부담이 가장 낮습니다. 치대도 강원대처럼 국립이면 학기 282만 원 수준입니다.</p></div>
-    <div class="card tilt"><span class="tag yak">진입 기회</span><h3 data-edit>약대</h3><p data-edit>37개교 약 1,750명으로 정원이 가장 넓고 수도권 학교도 16곳입니다. 졸업 후 진로 선택지도 가장 다양합니다.</p></div>
-    <div class="card tilt"><span class="tag han">문과 출신</span><h3 data-edit>한의대 인문 전형</h3><p data-edit>인문계열 지원 가능 전형이 있는 학교가 있어, 이과 중심인 메디컬에서 예외적인 경로입니다.</p></div>
-    <div class="card tilt"><span class="tag chi">개원 지향</span><h3 data-edit>치대 · 한의대</h3><p data-edit>개원 중심 경로입니다. 다만 치대는 개원 비용이 크므로 졸업 후 자금 계획까지 함께 세워야 합니다.</p></div>
+    <div class="card tilt"><span class="tag su">등록금 실속</span><h3>수의대 국립 · 치대 국립</h3><p>수의대는 10곳 중 9곳이 국립이라 등록금 부담이 가장 낮습니다. 치대도 강원대처럼 국립이면 학기 282만 원 수준입니다.</p></div>
+    <div class="card tilt"><span class="tag yak">진입 기회</span><h3>약대</h3><p>37개교 약 1,750명으로 정원이 가장 넓고 수도권 학교도 16곳입니다. 졸업 후 진로 선택지도 가장 다양합니다.</p></div>
+    <div class="card tilt"><span class="tag han">문과 출신</span><h3>한의대 인문 전형</h3><p>인문계열 지원 가능 전형이 있는 학교가 있어, 이과 중심인 메디컬에서 예외적인 경로입니다.</p></div>
+    <div class="card tilt"><span class="tag chi">개원 지향</span><h3>치대 · 한의대</h3><p>개원 중심 경로입니다. 다만 치대는 개원 비용이 크므로 졸업 후 자금 계획까지 함께 세워야 합니다.</p></div>
   </div>
-  <p class="note" data-edit>추천은 정원·등록금·경로 구조 기준이며, 개인의 적성과 진료 대상(사람·동물)에 대한 선호가 최종 판단 기준입니다.</p>
+  <p class="note">추천은 정원·등록금·경로 구조 기준이며, 개인의 적성과 진료 대상(사람·동물)에 대한 선호가 최종 판단 기준입니다.</p>
 </section>
 
 <!-- 13 체크리스트 -->
 <section class="slide">
-  <div class="kicker" data-edit>체크리스트 · 결론</div>
-  <h2 data-edit>지원 전에 다섯 가지만 확인하세요</h2>
+  <div class="kicker">체크리스트 · 결론</div>
+  <h2>지원 전에 다섯 가지만 확인하세요</h2>
   <div class="grid g2" style="margin-top:24px">
     <ul class="tick">
-      <li data-edit><b>적성과 진료 대상</b> — 사람인가, 동물인가. 손기술·상담·연구 중 무엇이 맞는가</li>
-      <li data-edit><b>지역인재 자격</b> — 출신 고교 소재지로 지원 가능한 전형이 있는가</li>
-      <li data-edit><b>등록금 총액</b> — 예과·본과를 합친 6년 총액을 학교 공시로 확인했는가</li>
+      <li><b>적성과 진료 대상</b> — 사람인가, 동물인가. 손기술·상담·연구 중 무엇이 맞는가</li>
+      <li><b>지역인재 자격</b> — 출신 고교 소재지로 지원 가능한 전형이 있는가</li>
+      <li><b>등록금 총액</b> — 예과·본과를 합친 6년 총액을 학교 공시로 확인했는가</li>
     </ul>
     <ul class="tick">
-      <li data-edit><b>개원 자금</b> — 졸업 후 개원까지 필요한 초기 비용을 감당할 수 있는가</li>
-      <li data-edit><b>모집요강</b> — 수시·정시 비율과 수능 최저를 최신 요강으로 확인했는가</li>
-      <li data-edit><b>병역 계획</b> — 공중보건의·공중방역수의사 등 대체 경로를 고려했는가</li>
+      <li><b>개원 자금</b> — 졸업 후 개원까지 필요한 초기 비용을 감당할 수 있는가</li>
+      <li><b>모집요강</b> — 수시·정시 비율과 수능 최저를 최신 요강으로 확인했는가</li>
+      <li><b>병역 계획</b> — 공중보건의·공중방역수의사 등 대체 경로를 고려했는가</li>
     </ul>
   </div>
-  <p class="lead" style="margin-top:30px" data-edit>정원이 가장 좁은 <b>수의대</b>, 문이 가장 넓은 <b>약대</b>, 수도권이 희소한 <b>한의대</b>, 개원비가 무거운 <b>치대</b>. 실속은 숫자로 비교하되, 선택은 적성으로 하세요.</p>
-  <p class="note" data-edit><b>출처</b> — 국시원·농림축산검역본부 국가시험 발표(2026), 교육부·한국대학교육협의회 대학정보공시(2026년 4월), 각 대학 모집요강. 기준 연도는 각 장에 표기했습니다.</p>
+  <p class="lead" style="margin-top:30px">정원이 가장 좁은 <b>수의대</b>, 문이 가장 넓은 <b>약대</b>, 수도권이 희소한 <b>한의대</b>, 개원비가 무거운 <b>치대</b>. 실속은 숫자로 비교하되, 선택은 적성으로 하세요.</p>
+  <p class="note"><b>출처</b> — 국시원·농림축산검역본부 국가시험 발표(2026), 교육부·한국대학교육협의회 대학정보공시(2026년 4월), 각 대학 모집요강. 기준 연도는 각 장에 표기했습니다.</p>
   <p class="brand-line">자료: 하루 한컷 · 공공데이터 기반 대학 실속 비교 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com</p>
   <p class="revision-line">공시 기준: 2026년 4월 대학정보공시 · 2026~2027학년도 모집요강 | 수정일 2026-12-21</p>
 </section>
 
 </div></div>
 
-<div id="editbar" data-edit-ui><span>수정모드 — 제목·본문을 눌러 고치세요</span>
-  <button id="saveBtn" type="button">저장(발표용 HTML 다운로드)</button>
-  <button id="editDone" type="button" class="ghost">종료</button>
-</div>
 
-<nav id="controls" data-edit-ui aria-label="슬라이드 이동">
+<nav id="controls" aria-label="슬라이드 이동">
   <div class="ctl-group">
     <button class="ctl icon" id="prevBtn" type="button" aria-label="이전 장">‹</button>
     <button class="ctl icon" id="nextBtn" type="button" aria-label="다음 장">›</button>
@@ -390,12 +387,11 @@ html.m #sidebar{width:100%;padding:24px 20px 40px}html.m #modal .box{padding:28p
     <button class="ctl" id="detailBtn" type="button">세부 내용</button>
     <button class="ctl" id="srcBtn" type="button">출처</button>
     <button class="ctl" id="themeBtn" type="button" aria-label="낮 밤 전환">밤</button>
-    <button class="ctl" id="editBtn" type="button">수정모드</button>
   </div>
 </nav>
 
-<div id="scrim" data-edit-ui></div>
-<aside id="sidebar" data-edit-ui aria-label="세부 내용">
+<div id="scrim"></div>
+<aside id="sidebar" aria-label="세부 내용">
   <button class="xbtn" id="sideClose" type="button" aria-label="닫기">✕</button>
   <h3 id="sideTitle"></h3>
   <p class="s-sub" id="sideSub"></p>
@@ -403,7 +399,7 @@ html.m #sidebar{width:100%;padding:24px 20px 40px}html.m #modal .box{padding:28p
   <div class="src" id="sideSrc"></div>
 </aside>
 
-<div id="modal" data-edit-ui role="dialog" aria-label="출처">
+<div id="modal" role="dialog" aria-label="출처">
   <div class="box">
     <button class="xbtn" id="modalClose" type="button" aria-label="닫기">✕</button>
     <h3>출처와 기준</h3>
@@ -421,7 +417,7 @@ html.m #sidebar{width:100%;padding:24px 20px 40px}html.m #modal .box{padding:28p
 (function(){
 "use strict";
 var slides=[].slice.call(document.querySelectorAll(".slide"));
-var total=slides.length, cur=0, editing=false;
+var total=slides.length, cur=0;
 var stage=document.getElementById("stage");
 var dotsBox=document.getElementById("dots");
 var pageno=document.getElementById("pageno");
@@ -465,7 +461,6 @@ function countUp(slide){
   });
 }
 function go(i){
-  if(editing)return;
   cur=Math.max(0,Math.min(total-1,i));
   slides.forEach(function(s,j){
     s.classList.toggle("active",j===cur);
@@ -480,7 +475,6 @@ function go(i){
 document.getElementById("prevBtn").addEventListener("click",function(){go(cur-1);});
 document.getElementById("nextBtn").addEventListener("click",function(){go(cur+1);});
 document.addEventListener("keydown",function(e){
-  if(editing)return;
   if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault();go(cur+1);}
   else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(cur-1);}
   else if(e.key==="Home")go(0);
@@ -489,7 +483,7 @@ document.addEventListener("keydown",function(e){
 });
 var wheelLock=false;
 document.addEventListener("wheel",function(e){
-  if(isM()||editing||wheelLock||sidebar.classList.contains("on")||modal.classList.contains("on"))return;
+  if(isM()||wheelLock||sidebar.classList.contains("on")||modal.classList.contains("on"))return;
   if(Math.abs(e.deltaY)<24)return;
   /* 슬라이드 안쪽 세로 스크롤이 남아 있으면 장을 넘기지 않고 내부 스크롤을 우선한다.
      맨 위에서 위로, 맨 아래에서 아래로 휠을 굴릴 때만 장이 넘어간다. */
@@ -513,7 +507,7 @@ document.addEventListener("wheel",function(e){
 var tx=null,ty=null;
 document.addEventListener("touchstart",function(e){tx=isM()?null:e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
 document.addEventListener("touchend",function(e){
-  if(tx===null||editing)return;
+  if(tx===null)return;
   var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
   if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy))go(cur+(dx<0?1:-1));
   tx=null;
@@ -524,7 +518,7 @@ document.addEventListener("touchend",function(e){
     var x = null, y = 0, dir = 0;
     document.addEventListener('touchstart', function (e) {
       x = null; dir = 0;
-      if (!isM() || e.touches.length > 1 || editing || sidebar.classList.contains("on")||modal.classList.contains("on") || e.target.closest('.svg-wrap,.tscroll,.chart-box,.toolbar,.bottom-nav,#controls,table,input,button')) return;
+      if (!isM() || e.touches.length > 1 || sidebar.classList.contains("on")||modal.classList.contains("on") || e.target.closest('.svg-wrap,.tscroll,.chart-box,.toolbar,.bottom-nav,#controls,table,input,button')) return;
       x = e.touches[0].clientX; y = e.touches[0].clientY;
     }, { passive: true });
     document.addEventListener('touchmove', function (e) {
@@ -556,13 +550,12 @@ window.addEventListener("resize",fit); fit();
 /* parallax + tilt */
 var orbs=document.querySelectorAll(".orb");
 document.addEventListener("mousemove",function(e){
-  if(editing||isM())return;
+  if(isM())return;
   var x=(e.clientX/window.innerWidth-.5), y=(e.clientY/window.innerHeight-.5);
   orbs.forEach(function(o,i){var f=(i+1)*14;o.style.transform="translate("+(-x*f)+"px,"+(-y*f)+"px)";});
 });
 document.querySelectorAll(".tilt").forEach(function(card){
   card.addEventListener("mousemove",function(e){
-    if(editing)return;
     var r=card.getBoundingClientRect();
     var rx=((e.clientY-r.top)/r.height-.5)*-7, ry=((e.clientX-r.left)/r.width-.5)*7;
     card.style.transform="perspective(800px) rotateX("+rx+"deg) rotateY("+ry+"deg) translateY(-3px)";
@@ -596,35 +589,6 @@ document.getElementById("srcBtn").addEventListener("click",function(){modal.clas
 document.getElementById("sideClose").addEventListener("click",closeAll);
 document.getElementById("modalClose").addEventListener("click",closeAll);
 scrim.addEventListener("click",closeAll);
-
-/* edit mode & save */
-var editbar=document.getElementById("editbar");
-function setEditing(on){
-  editing=on;
-  document.body.classList.toggle("editing",on);
-  editbar.classList.toggle("on",on);
-  document.querySelectorAll("[data-edit]").forEach(function(el){
-    if(on)el.setAttribute("contenteditable","true");else el.removeAttribute("contenteditable");
-  });
-}
-document.getElementById("editBtn").addEventListener("click",function(){setEditing(true);});
-document.getElementById("editDone").addEventListener("click",function(){setEditing(false);});
-document.getElementById("saveBtn").addEventListener("click",function(){
-  var clone=document.documentElement.cloneNode(true);
-  clone.setAttribute("data-saved","true");
-  clone.querySelectorAll("[data-edit-ui]").forEach(function(el){el.remove();});
-  clone.querySelectorAll("[contenteditable]").forEach(function(el){el.removeAttribute("contenteditable");});
-  clone.querySelectorAll(".slide").forEach(function(s,i){
-    s.classList.toggle("active",i===0); s.classList.remove("prev");
-  });
-  var st=clone.querySelector("#stage"); if(st)st.removeAttribute("style");
-  var blob=new Blob(["<!doctype html>\n"+clone.outerHTML],{type:"text/html;charset=utf-8"});
-  var a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="치대-한의대-약대-수의대-실속비교.html";
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
-});
 
 /* 인쇄 시 방문하지 않은 장의 숫자·막대도 최종값으로 표시 */
 window.addEventListener("beforeprint",function(){
