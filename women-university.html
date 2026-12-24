@@ -210,7 +210,7 @@ body.editing #editbar{display:flex}
   .map-grid,.rec-grid,.steps{grid-template-columns:1fr}
   .chart-grid,.check-grid{grid-template-columns:1fr}
   .bar-row{grid-template-columns:76px minmax(0,1fr) 88px;font-size:12px}
-  .table-card{overflow-x:auto}
+  .table-card{overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch;flex-shrink:0}
   h2.title{font-size:30px}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}
@@ -666,12 +666,24 @@ body.editing #editbar{display:flex}
     var now=Date.now();if(now-wheelLock<950)return;
     wheelLock=now;go(current+(e.deltaY>0?1:-1));
   },{passive:true});
-  var touchX=null;
-  document.addEventListener("touchstart",function(e){touchX=e.touches[0].clientX;},{passive:true});
+/* 표처럼 옆으로 밀리는 곳, 열린 세부 내용·출처 창에서 시작한 터치는 장 넘기기에서 뺀다 */
+function touchBlocked(node){
+  var open=document.querySelector("dialog[open],#sidebar.open,#modal.open,#sb.open,#sourceDialog[open]");if(open)return true;
+  while(node&&node!==document.body){
+    if(node.nodeType===1&&!node.classList.contains("slide")&&!node.classList.contains("wrap")){
+      if(node.matches(".table-card,.tblWrap,input,button,canvas"))return true;
+      if(node.scrollWidth>node.clientWidth+2&&/auto|scroll/.test(getComputedStyle(node).overflowX))return true;
+    }
+    node=node.parentNode;
+  }
+  return false;
+}
+  var touchX=null,touchY=null;
+  document.addEventListener("touchstart",function(e){touchX=touchBlocked(e.target)?null:e.touches[0].clientX;touchY=e.touches[0].clientY;},{passive:true});
   document.addEventListener("touchend",function(e){
     if(touchX===null||editing)return;
     var dx=e.changedTouches[0].clientX-touchX;
-    if(Math.abs(dx)>56)go(current+(dx<0?1:-1));
+    if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-touchY))go(current+(dx<0?1:-1));
     touchX=null;
   },{passive:true});
   /* parallax + tilt */
