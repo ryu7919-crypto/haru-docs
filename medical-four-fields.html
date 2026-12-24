@@ -150,6 +150,26 @@ body.editing [data-edit]{outline:2px dashed var(--accent);outline-offset:3px;bor
   .card{transform:none!important;box-shadow:none}
   .fill{width:var(--w)!important}
 }
+/* 휴대폰 세로 화면(html.m): 축소하지 않고 한 줄로 쌓는다 */
+@media screen{
+html.m,html.m body{overscroll-behavior:none}
+html.m body{padding-bottom:0}
+html.m #viewport{display:block}html.m #stage{width:100%;height:100%;height:100dvh;border-radius:0;box-shadow:none}
+html.m .orb{display:none}
+html.m .slide{display:block;padding:30px 18px 96px;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+html.m .kicker{font-size:13.5px}html.m h1{font-size:35px}html.m h2{font-size:28px;line-height:1.28}html.m .lead{font-size:16.5px}
+html.m .grid{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px}html.m .card{padding:18px 18px 16px}html.m .card h3{font-size:20px}html.m .card p{font-size:15.5px}html.m .card .tag{margin-bottom:10px}
+html.m .covercards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}html.m .covercards .card{padding:14px}html.m .covercards .big{font-size:27px}html.m .covercards .unit{font-size:13.5px}
+html.m .cover .meta{gap:8px;margin-top:18px}html.m .pill{font-size:14px;padding:9px 14px;border-radius:16px;line-height:1.5}
+html.m .source-badge{position:static;margin-top:16px;text-align:left}html.m .source-badge span{border-radius:14px;padding:10px 14px}
+html.m .big{font-size:36px}html.m .big small{font-size:17px}
+html.m .bars{margin-top:20px !important;gap:16px !important}html.m .barrow{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}html.m .barrow .bl{font-size:16.5px;text-align:left;order:1}html.m .barrow .bv{font-size:16.5px;text-align:right;order:2}html.m .barrow .track{grid-column:1/-1;order:3;height:22px}
+html.m ul.tick li{font-size:15.5px}html.m .note{font-size:14.5px}
+html.m .tscroll{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:16px}html.m .tscroll table{margin-top:0;font-size:14.5px;min-width:var(--tw,560px)}html.m .tscroll th,html.m .tscroll td{padding:11px 9px}html.m .tscroll td:first-child,html.m .tscroll th:first-child{position:sticky;left:0;background:var(--stage);z-index:1}html.m .thint{display:block}
+html.m #dots{display:none}html.m #controls{flex-wrap:nowrap;justify-content:space-between;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--stage);border-top:1px solid var(--line)}html.m .ctl{padding:0 11px;font-size:13px;height:42px;box-shadow:none}html.m .ctl.icon{width:42px;padding:0}html.m #pageno{min-width:52px;font-size:13px}html.m .ctl-group{gap:5px}
+html.m #sidebar{width:100%;padding:24px 20px 40px}html.m #modal .box{padding:28px 20px 22px}
+}
+.tscroll{display:contents}.thint{display:none;margin-top:14px;font-size:13px;font-weight:700;color:var(--accent)}
 #editBtn{display:none !important}#editDone{display:none !important}#editbar{display:none !important}
 </style>
 <script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -307,13 +327,13 @@ body.editing [data-edit]{outline:2px dashed var(--accent);outline-offset:3px;bor
 <section class="slide">
   <div class="kicker" data-edit>졸업 후 진로 비교</div>
   <h2 data-edit>면허 이후의 삶이 진짜 차이입니다</h2>
-  <table>
+  <div class="thint">표를 옆으로 밀어 보세요</div><div class="tscroll"><table>
     <tr><th style="width:15%">분야</th><th style="width:29%">대표 경로</th><th style="width:28%">개원·근무 형태</th><th>병역·공직</th></tr>
     <tr><td><span class="dotc" style="background:var(--chi)"></span>치과의사</td><td data-edit>개원, 봉직의, 전문의 수련(인턴·레지던트)</td><td data-edit><b>개원 비용이 큼</b>, 비급여 진료 비중 높음</td><td data-edit>공중보건의 등</td></tr>
     <tr><td><span class="dotc" style="background:var(--han)"></span>한의사</td><td data-edit>한의원 개원, 한방병원 수련(전문의 8개 과목)</td><td data-edit>개원 중심, 한약사와 업무 범위 구분</td><td data-edit>공중보건한의사</td></tr>
     <tr><td><span class="dotc" style="background:var(--yak)"></span>약사</td><td data-edit>약국 개설·근무약사, 병원약사, 제약회사, 공직</td><td data-edit>개설부터 취업까지 <b>선택지가 가장 넓음</b>, 전문약사 제도</td><td data-edit>공직·제약 등</td></tr>
     <tr><td><span class="dotc" style="background:var(--su)"></span>수의사</td><td data-edit>반려동물 임상, 산업동물, 검역·연구직</td><td data-edit>동물병원 개원·근무, 산업동물 인력난</td><td data-edit><b>공중방역수의사</b>(병역 대체)</td></tr>
-  </table>
+  </table></div>
   <p class="note" data-edit>소득 수준은 개원 여부·지역·경력에 따라 편차가 커서 이 자료에서는 수치를 제시하지 않습니다. 근무 형태와 초기 비용 구조로 비교하는 편이 정확합니다.</p>
 </section>
 
@@ -469,7 +489,7 @@ document.addEventListener("keydown",function(e){
 });
 var wheelLock=false;
 document.addEventListener("wheel",function(e){
-  if(editing||wheelLock||sidebar.classList.contains("on")||modal.classList.contains("on"))return;
+  if(isM()||editing||wheelLock||sidebar.classList.contains("on")||modal.classList.contains("on"))return;
   if(Math.abs(e.deltaY)<24)return;
   /* 슬라이드 안쪽 세로 스크롤이 남아 있으면 장을 넘기지 않고 내부 스크롤을 우선한다.
      맨 위에서 위로, 맨 아래에서 아래로 휠을 굴릴 때만 장이 넘어간다. */
@@ -491,7 +511,7 @@ document.addEventListener("wheel",function(e){
   go(cur+(e.deltaY>0?1:-1));
 },{passive:true});
 var tx=null,ty=null;
-document.addEventListener("touchstart",function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+document.addEventListener("touchstart",function(e){tx=isM()?null:e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
 document.addEventListener("touchend",function(e){
   if(tx===null||editing)return;
   var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
@@ -499,8 +519,35 @@ document.addEventListener("touchend",function(e){
   tx=null;
 },{passive:true});
 
+  /* 손가락으로 넘기기. 표·그림·차트·버튼과 열린 창에서 시작한 터치는 뺀다 */
+  (function () {
+    var x = null, y = 0, dir = 0;
+    document.addEventListener('touchstart', function (e) {
+      x = null; dir = 0;
+      if (!isM() || e.touches.length > 1 || editing || sidebar.classList.contains("on")||modal.classList.contains("on") || e.target.closest('.svg-wrap,.tscroll,.chart-box,.toolbar,.bottom-nav,#controls,table,input,button')) return;
+      x = e.touches[0].clientX; y = e.touches[0].clientY;
+    }, { passive: true });
+    document.addEventListener('touchmove', function (e) {
+      if (x === null) return;
+      var dx = e.touches[0].clientX - x, dy = e.touches[0].clientY - y;
+      if (!dir && Math.max(Math.abs(dx), Math.abs(dy)) > 8) dir = Math.abs(dx) > Math.abs(dy) * 1.2 ? 1 : 2;
+      if (dir === 1 && e.cancelable) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener('touchend', function (e) {
+      if (x === null) return;
+      var dx = e.changedTouches[0].clientX - x; x = null;
+      if (dir === 1 && Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  })();
+
 /* fit 16:9 stage */
+
+  /* 휴대폰 세로 화면: 축소하지 않고 한 줄로 쌓는다 (html.m) */
+  var mobQ = window.matchMedia('(max-width:820px) and (orientation:portrait)');
+  function isM() { return document.documentElement.classList.contains('m'); }
+  function setM() { document.documentElement.classList.toggle('m', mobQ.matches); }
 function fit(){
+  setM();if(isM()){stage.style.transform="none";return;}
   var s=Math.min(window.innerWidth/1300,window.innerHeight/760);
   stage.style.transform="scale("+s+")";
 }
@@ -509,7 +556,7 @@ window.addEventListener("resize",fit); fit();
 /* parallax + tilt */
 var orbs=document.querySelectorAll(".orb");
 document.addEventListener("mousemove",function(e){
-  if(editing)return;
+  if(editing||isM())return;
   var x=(e.clientX/window.innerWidth-.5), y=(e.clientY/window.innerHeight-.5);
   orbs.forEach(function(o,i){var f=(i+1)*14;o.style.transform="translate("+(-x*f)+"px,"+(-y*f)+"px)";});
 });
