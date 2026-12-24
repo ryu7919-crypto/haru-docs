@@ -8,7 +8,6 @@
 <title>인서울 상위 10개 대학 실속 비교</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-html[data-saved="true"] [data-edit-ui]{display:none!important}
 *{box-sizing:border-box}
 :root{
   --bg:#e9edf6;--slide:#fbfcff;--slide2:#eef2ff;--ink:#141a2e;--muted:#5b6478;--line:#d9deee;
@@ -99,10 +98,6 @@ tr:hover td{background:var(--chip)}
 .modal-box h3{margin:0 36px 12px 0;font-size:20px}
 .modal-box li{line-height:1.75;color:var(--muted);font-size:14.5px}
 .modal-box a{color:var(--accent);font-weight:700}
-body.editing [data-editable]{outline:2px dashed var(--amber);outline-offset:3px;border-radius:6px}
-.edit-banner{display:none;max-width:1280px;margin:0 auto;padding:0 18px}
-body.editing .edit-banner{display:block}
-.edit-banner div{background:var(--amber);color:#1c1200;border-radius:12px;padding:10px 14px;font-weight:800;font-size:13.5px;margin-bottom:8px}
 @media (max-width:760px){
   .stage{aspect-ratio:auto;max-height:none;min-height:calc(100dvh - 190px)}
   .g2,.g3,.g4{grid-template-columns:1fr}
@@ -123,7 +118,7 @@ body.editing .edit-banner{display:block}
   }
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact;transition:none!important}
   body{background:#fff;padding:0}
-  #progress,.topbar,.controls,.edit-banner,.scrim,.sidebar,.modal,.blob{display:none!important}
+  #progress,.topbar,.controls,.scrim,.sidebar,.modal,.blob{display:none!important}
   .stage-wrap{display:block;padding:0}
   .stage{width:100%;aspect-ratio:auto;max-height:none;min-height:0;background:#fff;border:none;border-radius:0;box-shadow:none;overflow:visible}
   .slide{position:relative;inset:auto;opacity:1!important;pointer-events:auto;transform:none!important;overflow:visible;padding:20px 24px;page-break-after:always;break-after:page}
@@ -134,7 +129,7 @@ body.editing .edit-banner{display:block}
   h1{font-size:44px} h2{font-size:30px} .lead{font-size:15px}
 }
 </style>
-<style>#editBtn{display:none !important}</style>
+
 <script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -144,10 +139,7 @@ body.editing .edit-banner{display:block}
   <button class="btn" id="detailBtn">세부 내용</button>
   <button class="btn" id="sourceBtn">출처</button>
   <button class="btn" id="themeBtn" aria-label="낮 밤 전환">🌙 밤 모드</button>
-  <button class="btn" id="editBtn" data-edit-ui>수정모드</button>
-  <button class="btn primary" id="saveBtn" data-edit-ui>저장 (발표용 HTML)</button>
 </header>
-<div class="edit-banner" data-edit-ui><div>수정모드: 제목·본문·숫자를 눌러 바로 고칠 수 있습니다. 이동은 잠시 멈춥니다. 끝나면 수정모드를 다시 눌러 끄세요.</div></div>
 
 <main class="stage-wrap"><section class="stage" id="stage" aria-label="슬라이드">
 
@@ -155,24 +147,24 @@ body.editing .edit-banner{display:block}
 <article class="slide active">
   <div class="blob a" data-parallax="18"></div><div class="blob b" data-parallax="-12"></div>
   <div class="cover-inner">
-    <span class="kicker" data-editable>대학알리미 공식 공시 · 2025~2026년 기준</span>
-    <h1 data-editable>인서울 상위 10개 대학,<br><span class="accent">이름값 말고 실속</span>으로 비교</h1>
-    <p class="lead" data-editable>등록금에서 장학금을 뺀 <b>실부담</b>, 기숙사 수용률, 취업률, 중도탈락률, 학생 1인당 교육비까지. 같은 “인서울 상위권”이라도 4년 비용과 생활 조건은 크게 다릅니다.</p>
+    <span class="kicker">대학알리미 공식 공시 · 2025~2026년 기준</span>
+    <h1>인서울 상위 10개 대학,<br><span class="accent">이름값 말고 실속</span>으로 비교</h1>
+    <p class="lead">등록금에서 장학금을 뺀 <b>실부담</b>, 기숙사 수용률, 취업률, 중도탈락률, 학생 1인당 교육비까지. 같은 “인서울 상위권”이라도 4년 비용과 생활 조건은 크게 다릅니다.</p>
     <div class="chips" id="uniChips"></div>
     <div class="grid g3">
       <div class="card tilt"><div class="small">등록금 최저 · 서울시립대</div><div class="big teal"><span class="num" data-count="253">0</span>만원</div><p>연평균 등록금. 사립 최고 연세대 996만원의 약 4분의 1 수준입니다.</p></div>
       <div class="card tilt"><div class="small">기숙사 수용률 최고 · 연세대</div><div class="big accent"><span class="num" data-count="34.3" data-dec="1">0</span>%</div><p>10개교 중 유일하게 30%를 넘습니다. 나머지는 대부분 11~19%입니다.</p></div>
       <div class="card tilt"><div class="small">취업률 최고 · 서강대</div><div class="big amber"><span class="num" data-count="73.1" data-dec="1">0</span>%</div><p>2024.12.31 기준 공시 취업률. 학과 구성의 영향을 함께 봐야 합니다.</p></div>
     </div>
-    <span class="source-badge" data-editable>출처: 대학알리미 2026 공시 기반 · 장학금 2025년 · 취업률 2025 공시(2024.12.31 기준)</span>
+    <span class="source-badge">출처: 대학알리미 2026 공시 기반 · 장학금 2025년 · 취업률 2025 공시(2024.12.31 기준)</span>
   </div>
 </article>
 
 <!-- 2 선정 기준 -->
 <article class="slide">
   <span class="kicker">먼저, 기준부터 분명히</span>
-  <h2 data-editable>“상위 10개”의 기준은<br><span class="accent">‘서연고서성한중경외시’</span>입니다</h2>
-  <p class="lead" data-editable>이 문서는 입시에서 통용되는 관행적 구분인 <b>서울대·연세대·고려대·서강대·성균관대·한양대·중앙대·경희대·한국외대·서울시립대</b> 10개 대학을 비교합니다.</p>
+  <h2>“상위 10개”의 기준은<br><span class="accent">‘서연고서성한중경외시’</span>입니다</h2>
+  <p class="lead">이 문서는 입시에서 통용되는 관행적 구분인 <b>서울대·연세대·고려대·서강대·성균관대·한양대·중앙대·경희대·한국외대·서울시립대</b> 10개 대학을 비교합니다.</p>
   <div class="grid g2">
     <div class="card tilt"><h3>이 기준이 의미하는 것</h3><p>정시 합격선과 수험생 선호도를 반영해 수험생·학부모·입시 업계에서 널리 쓰이는 묶음입니다. 그래서 “인서울 상위권”을 한눈에 비교하는 출발점으로 삼았습니다.</p></div>
     <div class="card tilt"><h3>이 기준이 아닌 것</h3><p><b>정부나 대학이 발표한 공식 순위가 아닙니다.</b> 대학 간 우열을 1위부터 10위까지 매긴 것도 아니며, 이 문서의 나열 순서가 곧 순위도 아닙니다.</p></div>
@@ -184,7 +176,7 @@ body.editing .edit-banner{display:block}
 <!-- 3 핵심 요약 -->
 <article class="slide">
   <span class="kicker">결론 먼저</span>
-  <h2 data-editable>핵심은 세 가지 — <span class="accent">공립·국립의 비용, 기숙사의 희소성, 취업률의 학과 효과</span></h2>
+  <h2>핵심은 세 가지 — <span class="accent">공립·국립의 비용, 기숙사의 희소성, 취업률의 학과 효과</span></h2>
   <div class="grid g2" style="margin-top:18px">
     <div class="card tilt"><h3>1. 비용 격차는 설립 유형에서 갈립니다</h3><p>실부담 추정(등록금−1인당 장학금)은 서울시립대 <b>약 1만원</b>, 서울대 <b>약 270만원</b>, 사립 8개교는 <b>461만~594만원</b>. 개인별 장학 수령에 따라 달라지지만 구조적 격차는 분명합니다.</p></div>
     <div class="card tilt"><h3>2. 기숙사는 연세대만 여유가 있습니다</h3><p>연세대 34.3%를 빼면 최고가 성균관대 18.9%. 고려대 11.2%·서울시립대 11.3%는 <b>서울 자취비를 총비용에 넣어야</b> 현실적인 비교가 됩니다.</p></div>
@@ -196,7 +188,7 @@ body.editing .edit-banner{display:block}
 <!-- 4 등록금 장학 실부담 -->
 <article class="slide">
   <span class="kicker">돈 ① 등록금 · 장학금 · 실부담</span>
-  <h2 data-editable>실부담 추정: 서울시립대 약 1만원, 서울대 270만원, 사립 461만~594만원</h2>
+  <h2>실부담 추정: 서울시립대 약 1만원, 서울대 270만원, 사립 461만~594만원</h2>
   <p class="lead" style="margin-bottom:14px">연평균 등록금(2026 공시)에서 1인당 장학금(2025년, 국가장학금 포함 평균)을 뺀 값입니다. <b>전원이 받는 금액이 아니므로</b> 개인별로는 크게 다를 수 있습니다.</p>
   <div class="bars" id="costBars"></div>
   <p class="small" style="margin-top:12px">등록금 자체는 서울시립대 253만원(공립) · 서울대 609만원(국립) · 사립은 한국외대 779만원~연세대 996만원. 1인당 장학금은 연세대 401만원이 최고이고 성균관대 377만원, 한양대 376만원, 고려대 369만원 순입니다.</p>
@@ -205,7 +197,7 @@ body.editing .edit-banner{display:block}
 <!-- 5 기숙사 -->
 <article class="slide">
   <span class="kicker">돈 ② 기숙사와 주거비</span>
-  <h2 data-editable>기숙사 수용률, 연세대 34.3%만 두드러지고 나머지는 11~19%</h2>
+  <h2>기숙사 수용률, 연세대 34.3%만 두드러지고 나머지는 11~19%</h2>
   <p class="lead" style="margin-bottom:14px">2026 공시 기준입니다. 수용률이 낮을수록 <b>서울 자취·하숙 비용이 등록금 격차를 뒤집을 수</b> 있어, 지방 학생은 주거비를 반드시 함께 계산해야 합니다.</p>
   <div class="bars" id="dormBars"></div>
   <div class="note" style="margin-top:14px"><b>읽는 법:</b> 성균관대 18.9%·한국외대 18.0%가 그다음이고, 고려대 11.2%·서울시립대 11.3%·서강대 11.6%·중앙대 11.7%는 가장 낮습니다. 수용률은 신청자 대비 합격률이 아니라 전체 학생 대비 수용 인원 비율입니다.</div>
@@ -214,7 +206,7 @@ body.editing .edit-banner{display:block}
 <!-- 6 취업 중도탈락 -->
 <article class="slide">
   <span class="kicker">성과 취업률 · 중도탈락률</span>
-  <h2 data-editable>취업률은 서강대, 중도탈락률은 서울대가 가장 안정적</h2>
+  <h2>취업률은 서강대, 중도탈락률은 서울대가 가장 안정적</h2>
   <div class="grid g2" style="margin-top:16px">
     <div>
       <h3 style="margin:0 0 10px">취업률 (%) · 2025 공시, 2024.12.31 기준</h3>
@@ -231,7 +223,7 @@ body.editing .edit-banner{display:block}
 <!-- 7 교육비 교원 경쟁률 -->
 <article class="slide">
   <span class="kicker">여건 교육비 · 교원 · 경쟁률</span>
-  <h2 data-editable>학생 1인당 교육비, 서울대 6,509만원으로 압도적</h2>
+  <h2>학생 1인당 교육비, 서울대 6,509만원으로 압도적</h2>
   <div class="grid g2" style="margin-top:14px">
     <div>
       <h3 style="margin:0 0 10px">학생 1인당 교육비 (만원) · 2026 공시</h3>
@@ -247,7 +239,7 @@ body.editing .edit-banner{display:block}
 <!-- 8 전체 비교표 -->
 <article class="slide">
   <span class="kicker">한눈에 전체 비교표</span>
-  <h2 data-editable style="font-size:clamp(24px,3vw,36px)">10개 대학 핵심 지표 (대학알리미 공시)</h2>
+  <h2 style="font-size:clamp(24px,3vw,36px)">10개 대학 핵심 지표 (대학알리미 공시)</h2>
   <div style="overflow-x:auto">
   <table id="fullTable">
     <thead><tr><th>대학</th><th>등록금<br>(만원)</th><th class="hide-m">장학금<br>(만원)</th><th>실부담*<br>(만원)</th><th>기숙사<br>(%)</th><th>취업률<br>(%)</th><th>중도탈락<br>(%)</th><th class="hide-m">교육비<br>(만원)</th></tr></thead>
@@ -260,7 +252,7 @@ body.editing .edit-banner{display:block}
 <!-- 9 목적별 추천 -->
 <article class="slide">
   <span class="kicker">목적별 추천</span>
-  <h2 data-editable>무엇을 우선하느냐에 따라 답이 달라집니다</h2>
+  <h2>무엇을 우선하느냐에 따라 답이 달라집니다</h2>
   <div class="grid g3" style="margin-top:16px">
     <div class="card tilt"><h3>💰 비용이 최우선</h3><p><b>서울시립대 → 서울대.</b> 실부담 약 1만원과 270만원으로 사립과 격차가 큽니다. 단, 기숙사 수용률은 둘 다 낮아 주거비를 더해 계산하세요.</p></div>
     <div class="card tilt"><h3>🏠 기숙사·주거 안정</h3><p><b>연세대.</b> 수용률 34.3%로 유일하게 30%를 넘습니다. 등록금은 최고지만 장학금도 401만원으로 최고입니다.</p></div>
@@ -274,14 +266,14 @@ body.editing .edit-banner{display:block}
 <!-- 10 결론 출처 -->
 <article class="slide">
   <span class="kicker">결론 · 출처와 한계</span>
-  <h2 data-editable>이름값보다, <span class="accent">4년 총비용과 학과</span>로 고르세요</h2>
+  <h2>이름값보다, <span class="accent">4년 총비용과 학과</span>로 고르세요</h2>
   <div class="grid g2" style="margin-top:16px">
     <div class="card tilt"><h3>지원 전 체크리스트</h3><p>① 희망 학과의 취업률·중도탈락률 확인 &nbsp;② 국가장학금 소득구간별 실제 수령액 계산 &nbsp;③ 기숙사 신청 자격과 자취 시세 합산 &nbsp;④ 전형별 경쟁률·충원율 확인 &nbsp;⑤ 캠퍼스 위치와 통학 시간 점검</p></div>
     <div class="card tilt"><h3>이 문서의 한계</h3><p>‘서연고서성한중경외시’는 공식 순위가 아닌 관행적 구분입니다. 지표는 대학 전체 평균이라 학과별 편차가 크고, 실부담은 평균 장학금을 뺀 추정치입니다. 최신 값은 대학알리미에서 다시 확인하세요.</p></div>
   </div>
   <div class="note" style="margin-top:14px"><b>출처:</b> 대학알리미(academyinfo.go.kr) 각 대학 공시 페이지 — 등록금·기숙사 수용률·중도탈락률·학생 1인당 교육비·전임교원 1인당 학생수·신입생 경쟁률/충원율 2026 공시, 1인당 장학금 2025년 기준, 취업률 2025 공시(2024.12.31 기준). 캠퍼스가 있는 대학은 본교 통합 공시 값입니다.</div>
-  <p class="brand-line" data-editable>자료: <b>하루 한컷</b> · 공공데이터 기반 대학 실속 비교 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com</p>
-  <p class="doc-meta" data-editable>공시 기준: 대학알리미 2026 공시(장학금 2025년, 취업률 2025 공시·2024.12.31 기준) · 문서 수정일 2026-12-21</p>
+  <p class="brand-line">자료: <b>하루 한컷</b> · 공공데이터 기반 대학 실속 비교 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com</p>
+  <p class="doc-meta">공시 기준: 대학알리미 2026 공시(장학금 2025년, 취업률 2025 공시·2024.12.31 기준) · 문서 수정일 2026-12-21</p>
 </article>
 
 </section></main>
@@ -368,7 +360,7 @@ var DETAILS=[
 ];
 
 var slides=[].slice.call(document.querySelectorAll(".slide"));
-var cur=0, editing=false;
+var cur=0;
 var dotsEl=document.getElementById("dots");
 slides.forEach(function(_,i){
   var b=document.createElement("button");b.setAttribute("aria-label",(i+1)+"번째 장");
@@ -384,7 +376,6 @@ function countUp(slide){
   });
 }
 function go(i){
-  if(editing)return;
   cur=Math.max(0,Math.min(slides.length-1,i));
   slides.forEach(function(s,j){s.classList.toggle("active",j===cur);s.classList.toggle("prev",j<cur);if(j===cur)s.scrollTop=0;});
   [].slice.call(dotsEl.children).forEach(function(d,j){d.classList.toggle("on",j===cur);});
@@ -395,14 +386,13 @@ function go(i){
 document.getElementById("prevBtn").onclick=function(){go(cur-1);};
 document.getElementById("nextBtn").onclick=function(){go(cur+1);};
 document.addEventListener("keydown",function(e){
-  if(editing)return;
   if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();go(cur+1);}
   if(e.key==="ArrowLeft")go(cur-1);
   if(e.key==="Escape"){closeSide();closeModal();}
 });
 var wheelLock=0,lastInnerWheel=0;
 document.getElementById("stage").addEventListener("wheel",function(e){
-  if(editing||!e.deltaY)return;
+  if(!e.deltaY)return;
   var s=slides[cur],down=e.deltaY>0,up=e.deltaY<0,now=Date.now();
   var scrollable=s.scrollHeight>s.clientHeight+4;
   var atBottom=s.scrollTop+s.clientHeight>=s.scrollHeight-4,atTop=s.scrollTop<=4;
@@ -429,13 +419,12 @@ function touchBlocked(node){
 }
 var ty=0;document.getElementById("stage").addEventListener("touchstart",function(e){tx=touchBlocked(e.target)?null:e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
 document.getElementById("stage").addEventListener("touchend",function(e){
-  if(tx===null||editing)return;var dx=e.changedTouches[0].clientX-tx;
+  if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;
   if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-ty))go(cur+(dx<0?1:-1));tx=null;
 },{passive:true});
 
 /* parallax + tilt */
 document.getElementById("stage").addEventListener("mousemove",function(e){
-  if(editing)return;
   var r=e.currentTarget.getBoundingClientRect();
   var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
   document.querySelectorAll("[data-parallax]").forEach(function(el){
@@ -445,7 +434,7 @@ document.getElementById("stage").addEventListener("mousemove",function(e){
 });
 document.querySelectorAll(".tilt").forEach(function(card){
   card.addEventListener("mousemove",function(e){
-    if(editing)return;var r=card.getBoundingClientRect();
+    var r=card.getBoundingClientRect();
     var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
     card.style.transform="perspective(700px) rotateY("+(x*5)+"deg) rotateX("+(-y*5)+"deg)";
   });
@@ -476,29 +465,6 @@ document.getElementById("sourceBtn").onclick=function(){modal.classList.add("ope
 document.getElementById("modalClose").onclick=closeModal;
 modal.addEventListener("click",function(e){if(e.target===modal)closeModal();});
 
-/* edit & save */
-var editBtn=document.getElementById("editBtn");
-editBtn.onclick=function(){
-  editing=!editing;document.body.classList.toggle("editing",editing);
-  editBtn.textContent=editing?"수정모드 끄기":"수정모드";
-  document.querySelectorAll("[data-editable]").forEach(function(el){
-    if(editing)el.setAttribute("contenteditable","true");else el.removeAttribute("contenteditable");
-  });
-};
-document.getElementById("saveBtn").onclick=function(){
-  var clone=document.documentElement.cloneNode(true);
-  clone.setAttribute("data-saved","true");
-  clone.querySelectorAll("[data-edit-ui]").forEach(function(el){el.remove();});
-  clone.querySelectorAll("[contenteditable]").forEach(function(el){el.removeAttribute("contenteditable");});
-  clone.querySelectorAll(".slide").forEach(function(s,j){
-    s.classList.toggle("active",j===0);s.classList.remove("prev");});
-  var bar=clone.querySelector("#progress");if(bar)bar.style.width="10%";
-  var page=clone.querySelector("#pageno");if(page)page.textContent="1 / 10";
-  var blob=new Blob(["<!doctype html>\n"+clone.outerHTML],{type:"text/html;charset=utf-8"});
-  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
-  a.download="인서울-상위10개대학-실속비교.html";a.click();
-  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
-};
 go(0);
 </script>
 </body>

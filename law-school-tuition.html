@@ -32,7 +32,6 @@ body{
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   overflow:hidden;
 }
-html[data-saved="true"] [data-edit-ui]{display:none!important}
 button{font:inherit;cursor:pointer;min-height:36px}
 h1,h2,h3{text-wrap:balance;margin:0}
 p{margin:0}
@@ -163,10 +162,6 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
 .tab-panel.on{display:block;animation:fadeUp .4s ease}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-[contenteditable="true"]{outline:2px dashed var(--gold);outline-offset:3px;border-radius:6px}
-#edit-bar{position:absolute;top:16px;left:22px;z-index:55;display:none;gap:8px;align-items:center;background:var(--card);border:1px solid var(--gold);border-radius:999px;padding:6px 8px 6px 16px;font-size:13px;font-weight:800;box-shadow:var(--shadow)}
-#edit-bar.on{display:flex}
-
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:760px){
   #stage{width:100vw;height:100dvh}
@@ -210,14 +205,23 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
   body{padding-bottom:0}
   #viewport{position:static;display:block;background:#fff}
   #stage{width:auto;height:auto;overflow:visible;background:#fff;box-shadow:none}
-  .orb,#progress,#chrome,#top-tools,#edit-bar,#sidebar,#scrim,#modal{display:none!important}
+  .orb,#progress,#chrome,#top-tools,#sidebar,#scrim,#modal{display:none!important}
   .slide{position:relative;inset:auto;height:100vh;padding:40px 56px 44px;opacity:1;visibility:visible;transform:none;overflow:hidden;break-inside:avoid;break-after:page;page-break-after:always}
   .slide:last-of-type{break-after:auto;page-break-after:auto}
   .bar-fill{width:var(--w)}
 }
 </style>
-<style>#btn-edit,#edit-bar{display:none !important}</style>
+
 <script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>/* 표·가로 스크롤 영역에서 시작했거나 세로로 더 크게 움직인 터치는 장을 넘기지 않는다 */
+(function(){var x=0,y=0,touchSkip=false;
+function inWide(t){for(var n=t&&t.nodeType===1?t:t&&t.parentElement;n&&n!==document.body;n=n.parentElement){
+if(n.matches('table,.tbl,.table-card'))return true;
+if(n.scrollWidth>n.clientWidth+4&&/auto|scroll/.test(getComputedStyle(n).overflowX)&&!n.matches('.slide,.wrap'))return true;}return false;}
+window.addEventListener('touchstart',function(e){touchSkip=e.touches.length>1||inWide(e.target);x=e.touches[0].clientX;y=e.touches[0].clientY;},{capture:true,passive:true});
+window.addEventListener('touchend',function(e){var p=e.changedTouches[0],dx=p.clientX-x,dy=p.clientY-y;
+if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(dy))))e.stopImmediatePropagation();},{capture:true,passive:true});
+})();</script>
 </head>
 <body>
 <div id="viewport">
@@ -225,16 +229,10 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
   <div class="orb a"></div><div class="orb b"></div>
   <div id="progress"></div>
 
-  <div id="top-tools" data-edit-ui>
+  <div id="top-tools">
     <button class="tool-btn" id="btn-detail" type="button">세부 내용</button>
     <button class="tool-btn" id="btn-source" type="button">출처</button>
-    <button class="tool-btn" id="btn-edit" type="button">수정모드</button>
     <button class="tool-btn" id="btn-theme" type="button" aria-label="낮밤 전환">🌙 밤</button>
-  </div>
-  <div id="edit-bar" data-edit-ui>
-    <span>수정 중 — 제목·본문을 눌러 고치세요</span>
-    <button class="tool-btn on" id="btn-save" type="button">저장(발표용 HTML 다운로드)</button>
-    <button class="tool-btn" id="btn-edit-off" type="button">종료</button>
   </div>
 
   <!-- 1 표지 -->
@@ -244,9 +242,9 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
       <path d="M58 52L36 96M58 52l22 44M30 96a28 14 0 0 0 56 0zM142 52l-22 44M142 52l22 44M114 96a28 14 0 0 0 56 0z"/>
     </svg>
     <div class="kicker">Law School · 실속 비교 시리즈</div>
-    <h1 data-editable>법학전문대학원<br><span class="gold">실속 비교</span></h1>
+    <h1>법학전문대학원<br><span class="gold">실속 비교</span></h1>
     <div class="rule"></div>
-    <p class="sub" data-editable>전국 25개 로스쿨을 등록금·장학금·변호사시험 합격률·특성화로 비교합니다.
+    <p class="sub">전국 25개 로스쿨을 등록금·장학금·변호사시험 합격률·특성화로 비교합니다.
     이름값이 아니라, <b>3년의 비용과 합격 확률</b>로 고르는 법을 정리했습니다.</p>
     <div class="cover-stats">
       <div class="stat"><div class="num"><span data-count="25">0</span><small>개교</small></div><div class="lab">전국 법학전문대학원</div></div>
@@ -261,8 +259,8 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
   <!-- 2 핵심 요약 -->
   <section class="slide">
     <div class="kicker">결론 먼저</div>
-    <h2 data-editable>실속의 핵심은 <em>국공립의 비용</em>과 <em>수도권의 합격률</em></h2>
-    <p class="lead" data-editable>어느 한쪽이 정답은 아닙니다. 비용을 줄일수록 합격률 평균은 낮아지고, 합격률이 높은 학교는 입학 문턱과 등록금이 함께 높습니다.</p>
+    <h2>실속의 핵심은 <em>국공립의 비용</em>과 <em>수도권의 합격률</em></h2>
+    <p class="lead">어느 한쪽이 정답은 아닙니다. 비용을 줄일수록 합격률 평균은 낮아지고, 합격률이 높은 학교는 입학 문턱과 등록금이 함께 높습니다.</p>
     <div class="body">
       <div class="grid g3">
         <article class="card tilt"><span class="tag">비용</span><h3>국공립이 연 400만~500만원 저렴</h3>
@@ -274,7 +272,7 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
       </div>
       <div class="callout" style="margin-top:16px">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.5"/></svg>
-        <p data-editable><b>한 줄 요약:</b> 돈이 먼저면 국공립, 합격 확률이 먼저면 수도권 상위권, 지역 정착이 목표면 그 지역 거점 로스쿨이 실속입니다. 장학금 구조 덕분에 실제 부담은 표면 등록금보다 훨씬 낮아질 수 있습니다.</p>
+        <p><b>한 줄 요약:</b> 돈이 먼저면 국공립, 합격 확률이 먼저면 수도권 상위권, 지역 정착이 목표면 그 지역 거점 로스쿨이 실속입니다. 장학금 구조 덕분에 실제 부담은 표면 등록금보다 훨씬 낮아질 수 있습니다.</p>
       </div>
     </div>
   </section>
@@ -282,8 +280,8 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
   <!-- 3 전국 분포와 정원 -->
   <section class="slide">
     <div class="kicker">전체 현황</div>
-    <h2 data-editable>25개교, 정원 2,000명 — <em>서울에 절반</em>이 몰려 있습니다</h2>
-    <p class="lead" data-editable>법학전문대학원협의회 구분으로 수도권(강원 포함) 15개교, 지방권 10개교. 서울 소재 12개교의 정원만 1,000명으로 전체의 절반입니다.</p>
+    <h2>25개교, 정원 2,000명 — <em>서울에 절반</em>이 몰려 있습니다</h2>
+    <p class="lead">법학전문대학원협의회 구분으로 수도권(강원 포함) 15개교, 지방권 10개교. 서울 소재 12개교의 정원만 1,000명으로 전체의 절반입니다.</p>
     <div class="body">
       <div class="grid g4 keep" style="margin-bottom:16px">
         <div class="stat"><div class="num">12<small>개교 · 1,000명</small></div><div class="lab">서울 소재 (서울대·고려대·연세대 등)</div></div>
@@ -316,8 +314,8 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
   <!-- 4 등록금 -->
   <section class="slide">
     <div class="kicker">등록금과 실질 부담</div>
-    <h2 data-editable>표면 등록금보다 <em>장학금 뺀 실질 등록금</em>을 보세요</h2>
-    <p class="lead" data-editable>2022년 기준 분석(대학알리미 자료)에서는 연평균 표면 등록금 약 1,425만원, 장학금을 차감한 실질 등록금 연평균 약 910만원이었습니다. 최신 표면 등록금은 2025학년도 연평균 1,495만2,946원으로 올랐고, 학교 간 격차는 표면보다 실질에서 더 벌어집니다.</p>
+    <h2>표면 등록금보다 <em>장학금 뺀 실질 등록금</em>을 보세요</h2>
+    <p class="lead">2022년 기준 분석(대학알리미 자료)에서는 연평균 표면 등록금 약 1,425만원, 장학금을 차감한 실질 등록금 연평균 약 910만원이었습니다. 최신 표면 등록금은 2025학년도 연평균 1,495만2,946원으로 올랐고, 학교 간 격차는 표면보다 실질에서 더 벌어집니다.</p>
     <div class="body">
       <div class="grid g2">
         <div class="card">
@@ -352,8 +350,8 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
   <!-- 5 장학금 -->
   <section class="slide">
     <div class="kicker">장학금 구조</div>
-    <h2 data-editable>재학생 절반이 장학금, <em>5명 중 1명은 전액 면제</em></h2>
-    <p class="lead" data-editable>로스쿨은 등록금 수입의 30% 이상을 장학금으로 편성하도록 돼 있어, 소득 구간에 따라 실제 부담이 크게 달라집니다.</p>
+    <h2>재학생 절반이 장학금, <em>5명 중 1명은 전액 면제</em></h2>
+    <p class="lead">로스쿨은 등록금 수입의 30% 이상을 장학금으로 편성하도록 돼 있어, 소득 구간에 따라 실제 부담이 크게 달라집니다.</p>
     <div class="body">
       <div class="grid g4 keep" style="margin-bottom:16px">
         <div class="stat"><div class="num"><span data-count="30">0</span><small>% 이상</small></div><div class="lab">등록금 총액 대비 장학금 편성 기준</div></div>
@@ -384,8 +382,8 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
   <!-- 6 합격률 단년 -->
   <section class="slide">
     <div class="kicker">변호사시험 합격률 · 단년</div>
-    <h2 data-editable>제14회 합격률, <em>서울대 86.7%</em>부터 25.7%까지</h2>
-    <p class="lead" data-editable>2025년 제14회 전체 합격률은 52.28%(응시 3,336명 중 1,744명). 졸업예정자(초시) 합격률은 약 75.65%로, 재응시자가 섞인 전체 수치와는 다릅니다.</p>
+    <h2>제14회 합격률, <em>서울대 86.7%</em>부터 25.7%까지</h2>
+    <p class="lead">2025년 제14회 전체 합격률은 52.28%(응시 3,336명 중 1,744명). 졸업예정자(초시) 합격률은 약 75.65%로, 재응시자가 섞인 전체 수치와는 다릅니다.</p>
     <div class="body">
       <div class="grid g2">
         <div class="card">
@@ -417,7 +415,7 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
           </div>
           <div class="callout teal">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 15c4-3 8 2 12-1V5c-4 3-8-2-12 1"/></svg>
-            <p data-editable><b>2026년 제15회 업데이트:</b> 전체 합격률 50.95%(3,364명 중 1,714명), 서울대 85.9%·고려대 72.6%·서강대 71.2%·연세대 69.6% 순이었습니다(법무부 통계, 법률신문 분석).</p>
+            <p><b>2026년 제15회 업데이트:</b> 전체 합격률 50.95%(3,364명 중 1,714명), 서울대 85.9%·고려대 72.6%·서강대 71.2%·연세대 69.6% 순이었습니다(법무부 통계, 법률신문 분석).</p>
           </div>
         </div>
       </div>
@@ -427,8 +425,8 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
   <!-- 7 누적 합격률 -->
   <section class="slide">
     <div class="kicker">변호사시험 합격률 · 누적</div>
-    <h2 data-editable>단년 수치보다 <em>누적 합격률</em>이 실속에 가깝습니다</h2>
-    <p class="lead" data-editable>응시자 대비 합격률은 재응시자(N수생)가 쌓인 학교일수록 낮아 보입니다. 입학한 사람 중 몇 명이 결국 합격했는지를 보는 누적 합격률과 함께 읽어야 합니다.</p>
+    <h2>단년 수치보다 <em>누적 합격률</em>이 실속에 가깝습니다</h2>
+    <p class="lead">응시자 대비 합격률은 재응시자(N수생)가 쌓인 학교일수록 낮아 보입니다. 입학한 사람 중 몇 명이 결국 합격했는지를 보는 누적 합격률과 함께 읽어야 합니다.</p>
     <div class="body">
       <div class="grid g2">
         <div class="card">
@@ -461,8 +459,8 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
   <!-- 8 수도권 vs 지방 -->
   <section class="slide">
     <div class="kicker">격차 해석</div>
-    <h2 data-editable>수도권 vs 지방, 격차는 <em>실재하지만 이유가 있습니다</em></h2>
-    <p class="lead" data-editable>2026년 제15회 기준 서울 소재 로스쿨 평균 합격률 65.7%, 비서울권 40.5%로 25.2%p 차이가 났습니다(법률신문 분석). 이 숫자를 그대로 학교 서열로 읽으면 놓치는 것이 많습니다.</p>
+    <h2>수도권 vs 지방, 격차는 <em>실재하지만 이유가 있습니다</em></h2>
+    <p class="lead">2026년 제15회 기준 서울 소재 로스쿨 평균 합격률 65.7%, 비서울권 40.5%로 25.2%p 차이가 났습니다(법률신문 분석). 이 숫자를 그대로 학교 서열로 읽으면 놓치는 것이 많습니다.</p>
     <div class="body">
       <table class="cmp">
         <tr><th style="width:20%">구분</th><th>수도권 로스쿨</th><th>지방 로스쿨</th></tr>
@@ -473,7 +471,7 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
       </table>
       <div class="callout" style="margin-top:16px">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0zM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0z"/></svg>
-        <p data-editable><b>실속 판단:</b> 서울 대형 로펌이 목표면 수도권 상위권의 프리미엄이 값을 합니다. 지역 변호사·공공기관이 목표라면 지방 거점대의 낮은 비용과 지역 네트워크가 더 큰 실속일 수 있습니다.</p>
+        <p><b>실속 판단:</b> 서울 대형 로펌이 목표면 수도권 상위권의 프리미엄이 값을 합니다. 지역 변호사·공공기관이 목표라면 지방 거점대의 낮은 비용과 지역 네트워크가 더 큰 실속일 수 있습니다.</p>
       </div>
     </div>
   </section>
@@ -481,8 +479,8 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
   <!-- 9 특성화 -->
   <section class="slide">
     <div class="kicker">특성화 분야</div>
-    <h2 data-editable>학교마다 내세우는 <em>특성화 분야</em>가 다릅니다</h2>
-    <p class="lead" data-editable>법학전문대학원협의회 가이드 기준 대표 특성화입니다. 진로 분야가 정해져 있다면 합격률·비용과 함께 이 축을 보세요.</p>
+    <h2>학교마다 내세우는 <em>특성화 분야</em>가 다릅니다</h2>
+    <p class="lead">법학전문대학원협의회 가이드 기준 대표 특성화입니다. 진로 분야가 정해져 있다면 합격률·비용과 함께 이 축을 보세요.</p>
     <div class="body">
       <div class="grid g3">
         <article class="card tilt"><span class="tag">기업 · 금융</span><h3>기업법무 중심</h3>
@@ -505,8 +503,8 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
   <!-- 10 목적별 추천 -->
   <section class="slide">
     <div class="kicker">목적별 추천</div>
-    <h2 data-editable>목적을 고르면 <em>후보가 좁혀집니다</em></h2>
-    <p class="lead" data-editable>아래 버튼을 눌러 목적별 실속 후보를 확인하세요. 추천은 데이터에 근거한 조건부 제안이며, 입학 가능성은 본인 지표(LEET·학점·영어)에 따라 달라집니다.</p>
+    <h2>목적을 고르면 <em>후보가 좁혀집니다</em></h2>
+    <p class="lead">아래 버튼을 눌러 목적별 실속 후보를 확인하세요. 추천은 데이터에 근거한 조건부 제안이며, 입학 가능성은 본인 지표(LEET·학점·영어)에 따라 달라집니다.</p>
     <div class="body">
       <div class="tabs" role="tablist">
         <button class="tab on" type="button" data-tab="cost">비용 최소</button>
@@ -569,7 +567,7 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
   <!-- 11 체크리스트 -->
   <section class="slide">
     <div class="kicker">선택 체크리스트</div>
-    <h2 data-editable>지원 전에 이 <em>여섯 가지</em>를 대조하세요</h2>
+    <h2>지원 전에 이 <em>여섯 가지</em>를 대조하세요</h2>
     <div class="body">
       <ul class="check">
         <li><b>내 지표로 가능한 학교인가</b>LEET·학부 성적·영어 성적과 정성평가 비중은 학교마다 다릅니다. 경쟁률 숫자보다 전년도 입학생 지표 분포를 보세요.</li>
@@ -581,7 +579,7 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
       </ul>
       <div class="callout teal" style="margin-top:16px">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
-        <p data-editable>비법학사·타 대학 출신을 각각 3분의 1 이상 선발하는 규정이 있어, 학부 전공이 법학이 아니어도 지원할 수 있습니다. 특별전형(정원의 7% 이상)은 취약계층에게 별도 통로가 됩니다.</p>
+        <p>비법학사·타 대학 출신을 각각 3분의 1 이상 선발하는 규정이 있어, 학부 전공이 법학이 아니어도 지원할 수 있습니다. 특별전형(정원의 7% 이상)은 취약계층에게 별도 통로가 됩니다.</p>
       </div>
     </div>
   </section>
@@ -589,7 +587,7 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
   <!-- 12 결론·출처 -->
   <section class="slide">
     <div class="kicker">결론</div>
-    <h2 data-editable>가장 비싼 학교가 아니라, <em>내 조건에서 합격 확률이 가장 높은 학교</em></h2>
+    <h2>가장 비싼 학교가 아니라, <em>내 조건에서 합격 확률이 가장 높은 학교</em></h2>
     <div class="body">
       <div class="grid g3" style="margin-bottom:16px">
         <article class="card tilt"><span class="tag">비용</span><h3>국공립 + 소득연계 장학</h3>
@@ -613,15 +611,15 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
   </section>
 
   <!-- chrome -->
-  <div id="chrome" data-edit-ui>
+  <div id="chrome">
     <button class="nav-btn" id="btn-prev" type="button" aria-label="이전 장">‹</button>
     <div id="dots"></div>
     <span id="pageno">1 / 12</span>
     <button class="nav-btn" id="btn-next" type="button" aria-label="다음 장">›</button>
   </div>
 
-  <div id="scrim" data-edit-ui></div>
-  <aside id="sidebar" data-edit-ui aria-label="세부 내용" inert>
+  <div id="scrim"></div>
+  <aside id="sidebar" aria-label="세부 내용" inert>
     <button class="x-btn" id="btn-side-close" type="button" aria-label="닫기">✕</button>
     <div class="kicker" style="margin-bottom:0">세부 내용</div>
     <h3 id="side-title"></h3>
@@ -630,7 +628,7 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
     <p class="src" id="side-source"></p>
   </aside>
 
-  <div id="modal" data-edit-ui role="dialog" aria-label="출처" inert>
+  <div id="modal" role="dialog" aria-label="출처" inert>
     <div class="box">
       <button class="x-btn" id="btn-modal-close" type="button" aria-label="닫기">✕</button>
       <h3>출처</h3>
@@ -654,7 +652,7 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
   var dotsBox=document.getElementById("dots")||document.createElement("div");
   var pageno=document.getElementById("pageno");
   var progress=document.getElementById("progress");
-  var cur=0, editing=false;
+  var cur=0;
 
   slides.forEach(function(_,i){
     var d=document.createElement("button");
@@ -680,7 +678,6 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
     });
   }
   function go(i){
-    if(editing) return;
     cur=Math.max(0,Math.min(slides.length-1,i));
     slides.forEach(function(s,j){
       s.classList.toggle("active",j===cur);
@@ -696,7 +693,6 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
   var _bp=document.getElementById("btn-prev"); if(_bp)_bp.addEventListener("click",function(){go(cur-1);});
   var _bn=document.getElementById("btn-next"); if(_bn)_bn.addEventListener("click",function(){go(cur+1);});
   document.addEventListener("keydown",function(e){
-    if(editing||e.target.isContentEditable) return;
     if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault();go(cur+1);}
     if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(cur-1);}
     if(e.key==="Home")go(0);
@@ -705,7 +701,7 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
   });
   var wheelLock=false;
   document.getElementById("stage").addEventListener("wheel",function(e){
-    if(editing||wheelLock||Math.abs(e.deltaY)<24) return;
+    if(wheelLock||Math.abs(e.deltaY)<24) return;
     /* 슬라이드 내부 스크롤이 맨 위/맨 아래에 닿았을 때만 장 넘김 */
     var sc=(e.target&&e.target.closest)?e.target.closest("#sidebar,#modal .box,.slide"):null;
     if(sc&&!sc.classList.contains("slide")) return;
@@ -720,7 +716,7 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
   var tx=null,ty=null;
   document.addEventListener("touchstart",function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
   document.addEventListener("touchend",function(e){
-    if(tx===null||editing) return;
+    if(tx===null) return;
     var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
     if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.4) go(cur+(dx<0?1:-1));
     tx=ty=null;
@@ -740,14 +736,12 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
   /* parallax + tilt */
   var orbs=document.querySelectorAll(".orb");
   document.getElementById("stage").addEventListener("mousemove",function(e){
-    if(editing) return;
     var x=(e.clientX/window.innerWidth-.5), y=(e.clientY/window.innerHeight-.5);
     orbs[0].style.transform="translate("+(x*-26)+"px,"+(y*-20)+"px)";
     orbs[1].style.transform="translate("+(x*20)+"px,"+(y*16)+"px)";
   });
   document.querySelectorAll(".tilt").forEach(function(card){
     card.addEventListener("mousemove",function(e){
-      if(editing) return;
       var r=card.getBoundingClientRect();
       var rx=((e.clientY-r.top)/r.height-.5)*-5, ry=((e.clientX-r.left)/r.width-.5)*5;
       card.style.transform="perspective(800px) rotateX("+rx+"deg) rotateY("+ry+"deg) translateY(-2px)";
@@ -801,36 +795,6 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#141414}
   });
   var _bmc=document.getElementById("btn-modal-close"); if(_bmc)_bmc.addEventListener("click",closeModal);
   if(scrim)scrim.addEventListener("click",function(){closeSide();closeModal();});
-
-  /* edit mode + save */
-  var editBar=document.getElementById("edit-bar");
-  function setEditing(on){
-    editing=on;
-    if(editBar)editBar.classList.toggle("on",on);
-    var _be=document.getElementById("btn-edit"); if(_be)_be.classList.toggle("on",on);
-    document.querySelectorAll("[data-editable]").forEach(function(el){
-      if(on)el.setAttribute("contenteditable","true");
-      else el.removeAttribute("contenteditable");
-    });
-  }
-  var _be2=document.getElementById("btn-edit"); if(_be2)_be2.addEventListener("click",function(){setEditing(!editing);});
-  var _beo=document.getElementById("btn-edit-off"); if(_beo)_beo.addEventListener("click",function(){setEditing(false);});
-  var _bsv=document.getElementById("btn-save"); if(_bsv)_bsv.addEventListener("click",function(){
-    var clone=document.documentElement.cloneNode(true);
-    clone.setAttribute("data-saved","true");
-    clone.querySelectorAll("[data-edit-ui]").forEach(function(el){el.remove();});
-    clone.querySelectorAll("[contenteditable]").forEach(function(el){el.removeAttribute("contenteditable");});
-    clone.querySelectorAll(".slide").forEach(function(s,i){
-      s.classList.toggle("active",i===0); s.classList.remove("prev");
-    });
-    var html="<!doctype html>\n"+clone.outerHTML;
-    var blob=new Blob([html],{type:"text/html;charset=utf-8"});
-    var a=document.createElement("a");
-    a.href=URL.createObjectURL(blob);
-    a.download="법학전문대학원-실속-비교.html";
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
-  });
 
   /* 인쇄 전 카운트업 수치를 최종값으로 확정 */
   window.addEventListener("beforeprint",function(){
