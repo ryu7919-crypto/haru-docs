@@ -237,13 +237,28 @@ window.addEventListener('touchstart',function(e){touchSkip=e.touches.length>1||i
 window.addEventListener('touchend',function(e){var p=e.changedTouches[0],dx=p.clientX-x,dy=p.clientY-y;
 if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(dy))))e.stopImmediatePropagation();},{capture:true,passive:true});
 })();</script>
-<style id="m664">@media (max-width:820px){.table-card{overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch;flex-shrink:0}}</style>
+<style id="m664">@media (max-width:820px){.table-card{overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch;flex-shrink:0}}/* 자료실 허브 링크 · 마지막 장 CTA (공통) */
+a.hub-link{text-decoration:none;cursor:pointer}
+.hub-link .hl-s{display:none}
+.deck-cta{margin-top:auto;padding-top:12px;font-size:12.5px;line-height:1.5;color:var(--muted,currentColor);text-align:right;opacity:.88;font-weight:600}
+.deck-cta a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+header .tools a.hub-link{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);pointer-events:auto}
+header .tools a.hub-link:hover{transform:translateY(-1px)}
+.deck-cta{margin-top:12px;margin-bottom:0}
+@media (max-width:900px){
+  header .tools a.hub-link{padding:7px 9px;font-size:11.5px;min-height:40px}
+  .hub-link .hl-l{display:none}
+  .hub-link .hl-s{display:inline}
+  .deck-cta{text-align:left;font-size:12px}
+}
+</style>
 </head>
 <body>
 <div id="progress"></div>
 <header>
   <div class="brand"><i></i><span>전문대·폴리텍 실속 비교</span></div>
   <div class="tools">
+<a class="hub-link" href="https://ryu7919-crypto.github.io/haru-docs/" aria-label="하루 한컷 자료실로 돌아가기"><span class="hl-l">← 하루 한컷 자료실</span><span class="hl-s">← 자료실</span></a>
     <button id="themeBtn" type="button" aria-label="낮 밤 전환">🌙 밤 모드</button>
     <button id="detailBtn" type="button">세부 내용 +</button>
     <button id="sourceBtn" type="button">출처</button>
@@ -481,6 +496,7 @@ if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(d
       </div>
       <p class="src rise">출처: 교육부·한국대학교육협의회 대학정보공시(2026년 4월, 전문대학 125개교 등록금) · 교육부 취업통계(2024년 졸업자 취업률) · 한국폴리텍대학 대학정보공시(2025년 취업률 77.9%, 1차 유지취업률 92.4%) · 한국전문대학교육협의회 유턴 입학 통계(2026학년도 2,500명) · 연합뉴스 등 보도(폴리텍 졸업생 9,769명, 2026년 2월; 폴리텍 등록금 학기당 약 110만~130만원, 과정별 차이 있음). 총액 수치는 연 등록금에 수학 기간을 곱한 단순 계산값입니다.</p>
       <p class="brandline rise">자료: 하루 한컷 · 공공데이터 기반 대학 실속 비교 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com<span class="meta">공시 기준: 등록금 2026년 4월 대학정보공시 · 취업률 2024년 졸업자(폴리텍 2025년 공시) | 수정일 2026-12-21</span></p>
+    <p class="deck-cta"><a href="https://ryu7919-crypto.github.io/haru-docs/">자료실 전체 보기</a> · <a href="mailto:ryu7919@gmail.com">1:1 실속 비교 리포트 문의</a>(29,900원 / 99,000원)</p>
     </div>
   </section>
 </main>

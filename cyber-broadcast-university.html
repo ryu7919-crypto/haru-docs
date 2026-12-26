@@ -221,6 +221,20 @@ dialog button{margin-top:18px;border:0;border-radius:999px;padding:10px 20px;bac
   .card,.glass{box-shadow:none}
 }
 @media screen and (max-width:600px){.bento{grid-template-columns:minmax(0,1fr)}.bento>*{grid-column:auto !important;grid-row:auto !important}}
+/* 자료실 허브 링크 · 마지막 장 CTA (공통) */
+a.hub-link{text-decoration:none;cursor:pointer}
+.hub-link .hl-s{display:none}
+.deck-cta{margin-top:auto;padding-top:12px;font-size:12.5px;line-height:1.5;color:var(--muted,currentColor);text-align:right;opacity:.88;font-weight:600}
+.deck-cta a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+header .tools a.hub-link{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);pointer-events:auto}
+header .tools a.hub-link:hover{transform:translateY(-1px)}
+.deck-cta{margin-top:12px;margin-bottom:0}
+@media (max-width:900px){
+  header .tools a.hub-link{padding:7px 9px;font-size:11.5px;min-height:40px}
+  .hub-link .hl-l{display:none}
+  .hub-link .hl-s{display:inline}
+  .deck-cta{text-align:left;font-size:12px}
+}
 </style>
 <script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -229,6 +243,7 @@ dialog button{margin-top:18px;border:0;border-radius:999px;padding:10px 20px;bac
 <header>
   <div class="brand"><i></i><span>사이버대·방송통신대 실속 비교</span></div>
   <div class="tools">
+<a class="hub-link" href="https://ryu7919-crypto.github.io/haru-docs/" aria-label="하루 한컷 자료실로 돌아가기"><span class="hl-l">← 하루 한컷 자료실</span><span class="hl-s">← 자료실</span></a>
     <button id="themeBtn" type="button" aria-label="낮 밤 전환">🌙 밤 모드</button>
     <button id="detailBtn" type="button">세부 내용 +</button>
     <button id="sourceBtn" type="button">출처</button>
@@ -462,6 +477,7 @@ dialog button{margin-top:18px;border:0;border-radius:999px;padding:10px 20px;bac
       <p class="src rise">출처: 한국방송통신대학교 2026학년도 등록 안내 · 각 사이버대학교 입학 공고(2026년 12월) · 국가평생교육진흥원 학점은행제 안내. 보도·안내 수치는 시점을 표기했으며, 최종 금액은 모집요강과 고지서를 확인하세요.</p>
       <p class="brand-line rise">자료: 하루 한컷 · 공공데이터 기반 대학 실속 비교 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com</p>
       <p class="doc-meta rise">기준 연도: 2026학년도(방통대 등록금) · 2026년 12월(사이버대 공고) | 수정일 2026-12-21</p>
+    <p class="deck-cta"><a href="https://ryu7919-crypto.github.io/haru-docs/">자료실 전체 보기</a> · <a href="mailto:ryu7919@gmail.com">1:1 실속 비교 리포트 문의</a>(29,900원 / 99,000원)</p>
     </div>
   </section>
 </main>

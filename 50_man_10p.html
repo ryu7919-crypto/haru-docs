@@ -660,6 +660,22 @@ html.m .bottom-nav{left:0;right:0;bottom:0;transform:none;justify-content:space-
 html.m #detail-sidebar{width:100%}html.m .sb-body{padding:18px 18px 40px}html.m .sb-head{padding:14px 18px}html.m .sb-title{font-size:23px}html.m .dlg-body{padding:16px 18px 24px}html.m .sb-kpi b{font-size:20px;white-space:normal}
 }
 .tscroll{display:contents}
+/* 자료실 허브 링크 · 마지막 장 CTA (공통) */
+a.hub-link{text-decoration:none;cursor:pointer}
+.hub-link .hl-s{display:none}
+.deck-cta{margin-top:auto;padding-top:12px;font-size:12.5px;line-height:1.5;color:var(--muted,currentColor);text-align:right;opacity:.88;font-weight:600}
+.deck-cta a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.tbtn.hub-link{color:inherit;font-weight:800}
+@media (max-width:760px){
+  .tbtn.hub-link{height:40px;padding:0 8px;font-size:12px}
+  .hub-link .hl-l{display:none}
+  .hub-link .hl-s{display:inline}
+  .deck-cta{text-align:left;font-size:12px}
+}
+html.m .tbtn.hub-link{height:40px;padding:0 8px;font-size:12px}
+html.m .hub-link .hl-l{display:none}
+html.m .hub-link .hl-s{display:inline}
+html.m .deck-cta{text-align:left;font-size:12px}
 </style>
 <script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>/* 표·가로 스크롤 영역에서 시작했거나 세로로 더 크게 움직인 터치는 장을 넘기지 않는다 */
@@ -680,7 +696,8 @@ if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(d
 
 <!-- toolbar -->
 <div id="toolbar" class="toolbar" role="toolbar" aria-label="발표 도구">
-  <button class="tbtn" id="btnTheme" type="button" title="낮↔밤 테마 전환" aria-label="낮밤 테마 전환">
+  <a class="tbtn hub-link" href="https://ryu7919-crypto.github.io/haru-docs/" aria-label="하루 한컷 자료실로 돌아가기"><span class="hl-l">← 하루 한컷 자료실</span><span class="hl-s">← 자료실</span></a>
+<button class="tbtn" id="btnTheme" type="button" title="낮↔밤 테마 전환" aria-label="낮밤 테마 전환">
     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
     <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/></svg>
     <span id="themeLabel">밤 모드</span>
@@ -1147,7 +1164,9 @@ if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(d
       <div class="disclaimer anim">본 자료는 공개 통계에 기반한 일반 정보입니다. 투자·세무·의료 결정은 본인 상황에 맞게 전문가와 상담하세요.</div>
     </div>
   </div>
-<div class="deck-footer"><span>자료: 하루 한컷 · 공공데이터 기반 50대 남자의 노후 준비 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com</span><span>수정일 : 2026-12-22</span></div></section>
+<div class="deck-footer"><span>자료: 하루 한컷 · 공공데이터 기반 50대 남자의 노후 준비 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com</span><span>수정일 : 2026-12-22</span></div>
+<p class="deck-cta"><a href="https://ryu7919-crypto.github.io/haru-docs/">자료실 전체 보기</a> · <a href="mailto:ryu7919@gmail.com">1:1 실속 비교 리포트 문의</a>(29,900원 / 99,000원)</p>
+</section>
 
 </div><!-- /#stage -->
 

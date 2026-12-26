@@ -187,6 +187,19 @@ td{color:var(--sub)} td b{color:var(--ink)}
   table{min-width:0}
   a{color:inherit;text-decoration:none}
 }
+/* 자료실 허브 링크 · 마지막 장 CTA (공통) */
+a.hub-link{text-decoration:none;cursor:pointer}
+.hub-link .hl-s{display:none}
+.deck-cta{margin-top:auto;padding-top:12px;font-size:12.5px;line-height:1.5;color:var(--muted,currentColor);text-align:right;opacity:.88;font-weight:600}
+.deck-cta a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.toolBtn.hub-link{display:inline-flex;align-items:center;color:var(--ink)}
+.deck-cta{margin-top:14px}
+@media (max-width:760px){
+  .toolBtn.hub-link{min-height:40px}
+  .hub-link .hl-l{display:none}
+  .hub-link .hl-s{display:inline}
+  .deck-cta{text-align:left;font-size:12px}
+}
 </style>
 <script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>/* 표·가로 스크롤 영역에서 시작했거나 세로로 더 크게 움직인 터치는 장을 넘기지 않는다 */
 (function(){var x=0,y=0,touchSkip=false;
@@ -492,9 +505,11 @@ if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(d
     <p class="note">출처: 대학알리미 2026 공시, 국립학교 설치령, 각 학교 2026·2027학년도 모집요강, 국회 자료(교대 임용 합격률), 언론 보도(목포해양대 취업률·항해계열 취업률·승선근무예비역 감축). 자세한 목록은 상단 ‘출처’ 버튼에서 확인할 수 있습니다.</p>
   </div>
   <p class="brandLine">자료: 하루 한컷 · 공공데이터 기반 대학 실속 비교 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com<br>공시 기준: 대학알리미 2026 공시 · 수정일 2026-12-21</p>
+<p class="deck-cta"><a href="https://ryu7919-crypto.github.io/haru-docs/">자료실 전체 보기</a> · <a href="mailto:ryu7919@gmail.com">1:1 실속 비교 리포트 문의</a>(29,900원 / 99,000원)</p>
 </section>
 
 <div id="tools">
+<a class="toolBtn hub-link" href="https://ryu7919-crypto.github.io/haru-docs/" aria-label="하루 한컷 자료실로 돌아가기"><span class="hl-l">← 하루 한컷 자료실</span><span class="hl-s">← 자료실</span></a>
   <button class="toolBtn" id="themeBtn" type="button">밤 모드</button>
   <button class="toolBtn" id="detailBtn" type="button">세부 내용</button>
   <button class="toolBtn" id="sourceBtn" type="button">출처</button>

@@ -207,7 +207,20 @@ window.addEventListener('touchstart',function(e){touchSkip=e.touches.length>1||i
 window.addEventListener('touchend',function(e){var p=e.changedTouches[0],dx=p.clientX-x,dy=p.clientY-y;
 if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(dy))))e.stopImmediatePropagation();},{capture:true,passive:true});
 })();</script>
-<style id="m664">@media (max-aspect-ratio:1/1) and (max-height:760px){.slide.cover .inner{height:auto;min-height:100%;padding-bottom:44px}}</style>
+<style id="m664">@media (max-aspect-ratio:1/1) and (max-height:760px){.slide.cover .inner{height:auto;min-height:100%;padding-bottom:44px}}/* 자료실 허브 링크 · 마지막 장 CTA (공통) */
+a.hub-link{text-decoration:none;cursor:pointer}
+.hub-link .hl-s{display:none}
+.deck-cta{margin-top:auto;padding-top:12px;font-size:12.5px;line-height:1.5;color:var(--muted,currentColor);text-align:right;opacity:.88;font-weight:600}
+.deck-cta a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.ctl.hub-link{color:var(--ink);text-decoration:none}
+.deck-cta{margin-top:14px}
+@media (max-aspect-ratio:1/1){
+  .ctl.hub-link{min-height:40px}
+  .hub-link .hl-l{display:none}
+  .hub-link .hl-s{display:inline}
+  .deck-cta{text-align:left;font-size:12px}
+}
+</style>
 </head>
 <body>
 <main class="stage" id="stage" aria-label="간호학과 실속 비교 슬라이드">
@@ -426,6 +439,7 @@ if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(d
    <p>대학알리미 2026 공시(4년제 112곳·경쟁률·충원율), 취업률 2024-12-31 기준(졸업자 26,026명·학과 51개 합산), 보건복지부 보도자료(2026학년도 정원 24,883명 동결, 졸업 전 취업 설문), 국시원 발표(제66회 합격률 95.4%), 한국간호교육평가원 인증 현황 225건, 등록금은 정시 등록기간 직전 확정이라 전년도인 2026학년도 자료(한국대학신문·진학사 분석). 자세한 목록은 아래 <b>출처</b> 버튼에서 확인하세요.</p></article>
  </div>
  <p class="brand-line">자료: <strong>하루 한컷</strong> · 공공데이터 기반 대학 실속 비교 | 1:1 비교 리포트·상담 문의: <strong>ryu7919@gmail.com</strong><span class="doc-meta">공시 기준 연도: 2026년 (대학알리미 공시) · 수정일: 2026-12-21</span></p>
+<p class="deck-cta"><a href="https://ryu7919-crypto.github.io/haru-docs/">자료실 전체 보기</a> · <a href="mailto:ryu7919@gmail.com">1:1 실속 비교 리포트 문의</a>(29,900원 / 99,000원)</p>
 </section>
 
 <!-- sidebar -->
@@ -457,6 +471,7 @@ if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(d
 </div>
 
 <nav class="controls" aria-label="슬라이드 이동">
+<a class="ctl hub-link" href="https://ryu7919-crypto.github.io/haru-docs/" aria-label="하루 한컷 자료실로 돌아가기"><span class="hl-l">← 하루 한컷 자료실</span><span class="hl-s">← 자료실</span></a>
  <button class="ctl" id="prevBtn" aria-label="이전 장">← 이전</button>
  <button class="ctl" id="themeBtn" aria-label="낮 밤 전환">🌙 밤</button>
  <button class="ctl" id="detailBtn">세부 내용</button>

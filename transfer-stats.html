@@ -125,6 +125,19 @@ nav.controls{position:relative;z-index:5;max-width:1320px;margin:0 auto;width:10
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .deck-footer{position:absolute;left:84px;right:84px;bottom:70px;z-index:21;text-align:center;font-size:12.5px;line-height:1.55;color:var(--muted);letter-spacing:-.01em;pointer-events:auto}.deck-footer span{display:block}.slide > .deck-footer{position:static;margin-top:auto;padding-top:14px;flex:none}.slide:has(> .deck-footer){overflow-y:auto}.slide:has(> .deck-footer) > *{flex-shrink:0;min-height:auto}  /* 이 덱은 슬라이드가 화면 크기에 따라 바뀌어, 바닥글을 마지막 장 본문 끝에 이어 붙임 */
+/* 자료실 허브 링크 · 마지막 장 CTA (공통) */
+a.hub-link{text-decoration:none;cursor:pointer}
+.hub-link .hl-s{display:none}
+.deck-cta{margin-top:auto;padding-top:12px;font-size:12.5px;line-height:1.5;color:var(--muted,currentColor);text-align:right;opacity:.88;font-weight:600}
+.deck-cta a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+header.top .tools a.hub-link{display:inline-flex;align-items:center;min-height:36px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:650;font-size:14px;backdrop-filter:blur(10px)}
+header.top .tools a.hub-link:hover{border-color:var(--accent)}
+@media (max-width:760px){
+  header.top .tools a.hub-link{padding:6px 10px;font-size:13px;min-height:40px}
+  .hub-link .hl-l{display:none}
+  .hub-link .hl-s{display:inline}
+  .deck-cta{text-align:left;font-size:12px}
+}
 </style>
 
 <script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -144,6 +157,7 @@ if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(d
 <header class="top">
  <div class="brand">편입생 실태·통계 분석</div>
  <div class="tools">
+<a class="hub-link" href="https://ryu7919-crypto.github.io/haru-docs/" aria-label="하루 한컷 자료실로 돌아가기"><span class="hl-l">← 하루 한컷 자료실</span><span class="hl-s">← 자료실</span></a>
   <button id="themeBtn" type="button" aria-label="낮 밤 전환">🌙 밤 모드</button>
   <button id="detailBtn" type="button">세부 내용</button>
   <button id="sourceBtn" type="button">출처</button>
@@ -381,7 +395,9 @@ if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(d
   <li>김영편입 등 학원 발표·안내 자료 (합격자 수·수강료는 학원 발표·사례 기준, 시점별 상이)</li>
  </ul></div>
  <div class="foot">수치 기준연도와 표본 한계는 각 장 하단에 표시했습니다. 지원 전 최신 모집요강과 공식 안내로 재확인하세요.</div>
-<div class="deck-footer"><span>자료: 하루 한컷 · 공공데이터 기반 편입생 실태·통계 분석 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com</span><span>수정일 : 2026-12-22</span></div></section>
+<div class="deck-footer"><span>자료: 하루 한컷 · 공공데이터 기반 편입생 실태·통계 분석 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com</span><span>수정일 : 2026-12-22</span></div>
+<p class="deck-cta"><a href="https://ryu7919-crypto.github.io/haru-docs/">자료실 전체 보기</a> · <a href="mailto:ryu7919@gmail.com">1:1 실속 비교 리포트 문의</a>(29,900원 / 99,000원)</p>
+</section>
 </div></main>
 <nav class="controls">
  <button id="prevBtn" type="button">← 이전</button>

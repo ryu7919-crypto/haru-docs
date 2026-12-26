@@ -118,6 +118,18 @@ td{color:var(--muted)}td:first-child{color:var(--ink);font-weight:800;white-spac
  .slide:last-child{page-break-after:auto;break-after:auto}
  .card,.step,.check{break-inside:avoid}
 }
+/* 자료실 허브 링크 · 마지막 장 CTA (공통) */
+a.hub-link{text-decoration:none;cursor:pointer}
+.hub-link .hl-s{display:none}
+.deck-cta{margin-top:auto;padding-top:12px;font-size:12.5px;line-height:1.5;color:var(--muted,currentColor);text-align:right;opacity:.88;font-weight:600}
+.deck-cta a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.ctl.hub-link{color:var(--ink);text-decoration:none}
+@media (max-width:760px){
+  .ctl.hub-link{min-height:40px}
+  .hub-link .hl-l{display:none}
+  .hub-link .hl-s{display:inline}
+  .deck-cta{text-align:left;font-size:12px}
+}
 </style>
 <script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -279,11 +291,13 @@ td{color:var(--muted)}td:first-child{color:var(--ink);font-weight:800;white-spac
  </div>
  <div class="note">모집 인원과 조건은 학년도 기준이며 매년 바뀝니다. 지원 전 각 대학 모집요강과 약정서를 반드시 확인하세요. 입시 합격선·경쟁률은 입시기관 분석·추정치를 포함합니다.</div>
  <p class="brandLine">자료: <b>하루 한컷</b> · 공공데이터 기반 대학 실속 비교 &nbsp;|&nbsp; 1:1 비교 리포트·상담 문의: <a href="mailto:ryu7919@gmail.com" style="color:inherit">ryu7919@gmail.com</a><span class="docMeta">기준: 2027학년도 모집 인원 · 2026학년도 경쟁률/합격선 &nbsp;|&nbsp; 문서 수정일 2026-12-21</span></p>
+<p class="deck-cta"><a href="https://ryu7919-crypto.github.io/haru-docs/">자료실 전체 보기</a> · <a href="mailto:ryu7919@gmail.com">1:1 실속 비교 리포트 문의</a>(29,900원 / 99,000원)</p>
 </section>
 
 </main></div>
 
 <nav id="controls" aria-label="슬라이드 조작">
+<a class="ctl hub-link" href="https://ryu7919-crypto.github.io/haru-docs/" aria-label="하루 한컷 자료실로 돌아가기"><span class="hl-l">← 하루 한컷 자료실</span><span class="hl-s">← 자료실</span></a>
  <button class="ctl" id="prevBtn">← 이전</button>
  <div id="dots"></div>
  <span id="pageNum">1 / 12</span>

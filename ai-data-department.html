@@ -47,6 +47,12 @@ html[data-theme=day] .dot{background:#9db4dd}.dot.on{background:#ffcd00;transfor
 @media(max-width:760px){.slide{padding:40px 24px 96px}.bar-row{grid-template-columns:96px 1fr 84px;font-size:15px}}
 @page{size:A4 landscape;margin:0}
 @media print{body{overflow:visible}.nav,#sidebar,#modal,#progress{display:none!important}.deck{height:auto}.slide{position:relative;opacity:1!important;pointer-events:auto;transform:none;width:297mm;height:210mm;page-break-after:always;overflow:hidden;padding:14mm 16mm}}
+/* 자료실 허브 링크 · 마지막 장 CTA (공통) */
+a.hub-link{text-decoration:none;cursor:pointer}
+a.ghost.hub-link{display:inline-flex;align-items:center;min-height:40px;padding:10px 18px;border-radius:999px;font-weight:700;background:rgba(255,255,255,.16);color:inherit;border:1px solid rgba(255,255,255,.35)}
+.deck-cta{margin-top:22px;font-size:15px;line-height:1.5;color:inherit;opacity:.78}
+.deck-cta a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media print{.hub-link{display:none}}
 </style>
 <script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>/* 표·가로 스크롤 영역에서 시작했거나 세로로 더 크게 움직인 터치는 장을 넘기지 않는다 */
@@ -205,6 +211,7 @@ if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(d
 </ul>
 <p class="src">수정일 2026-12-21. 지원 전 각 대학 모집요강과 대학알리미 원자료를 확인하세요.</p>
 <div class="brand">자료: 하루 한컷 · 공공데이터 기반 대학 실속 비교 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com</div>
+<p class="deck-cta"><a href="https://ryu7919-crypto.github.io/haru-docs/">자료실 전체 보기</a> · <a href="mailto:ryu7919@gmail.com">1:1 실속 비교 리포트 문의</a>(29,900원 / 99,000원)</p>
 </section>
 </main>
 
@@ -219,6 +226,7 @@ if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(d
 <button id="modalClose">닫기</button></div></div>
 
 <nav class="nav">
+<a class="ghost hub-link" href="https://ryu7919-crypto.github.io/haru-docs/" aria-label="하루 한컷 자료실로 돌아가기">← 하루 한컷 자료실</a>
 <button class="ghost" id="prevBtn">이전</button>
 <button class="ghost" id="themeBtn">낮/밤</button>
 <button class="ghost" id="srcBtn">출처</button>

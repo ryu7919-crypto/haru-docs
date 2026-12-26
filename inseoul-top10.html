@@ -128,6 +128,18 @@ tr:hover td{background:var(--chip)}
   .fill{width:var(--w)!important}
   h1{font-size:44px} h2{font-size:30px} .lead{font-size:15px}
 }
+/* 자료실 허브 링크 · 마지막 장 CTA (공통) */
+a.hub-link{text-decoration:none;cursor:pointer}
+.hub-link .hl-s{display:none}
+.deck-cta{margin-top:auto;padding-top:12px;font-size:12.5px;line-height:1.5;color:var(--muted,currentColor);text-align:right;opacity:.88;font-weight:600}
+.deck-cta a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.btn.hub-link{display:inline-flex;align-items:center;color:var(--ink)}
+@media (max-width:760px){
+  .btn.hub-link{min-height:40px}
+  .hub-link .hl-l{display:none}
+  .hub-link .hl-s{display:inline}
+  .deck-cta{text-align:left;font-size:12px}
+}
 </style>
 
 <script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -136,7 +148,8 @@ tr:hover td{background:var(--chip)}
 <div id="progress"></div>
 <header class="topbar">
   <div class="label">인서울 상위 10개 대학 <span>실속 비교 · 대학알리미 공시 기준</span></div>
-  <button class="btn" id="detailBtn">세부 내용</button>
+  <a class="btn hub-link" href="https://ryu7919-crypto.github.io/haru-docs/" aria-label="하루 한컷 자료실로 돌아가기"><span class="hl-l">← 하루 한컷 자료실</span><span class="hl-s">← 자료실</span></a>
+<button class="btn" id="detailBtn">세부 내용</button>
   <button class="btn" id="sourceBtn">출처</button>
   <button class="btn" id="themeBtn" aria-label="낮 밤 전환">🌙 밤 모드</button>
 </header>
@@ -274,6 +287,7 @@ tr:hover td{background:var(--chip)}
   <div class="note" style="margin-top:14px"><b>출처:</b> 대학알리미(academyinfo.go.kr) 각 대학 공시 페이지 — 등록금·기숙사 수용률·중도탈락률·학생 1인당 교육비·전임교원 1인당 학생수·신입생 경쟁률/충원율 2026 공시, 1인당 장학금 2025년 기준, 취업률 2025 공시(2024.12.31 기준). 캠퍼스가 있는 대학은 본교 통합 공시 값입니다.</div>
   <p class="brand-line">자료: <b>하루 한컷</b> · 공공데이터 기반 대학 실속 비교 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com</p>
   <p class="doc-meta">공시 기준: 대학알리미 2026 공시(장학금 2025년, 취업률 2025 공시·2024.12.31 기준) · 문서 수정일 2026-12-21</p>
+<p class="deck-cta"><a href="https://ryu7919-crypto.github.io/haru-docs/">자료실 전체 보기</a> · <a href="mailto:ryu7919@gmail.com">1:1 실속 비교 리포트 문의</a>(29,900원 / 99,000원)</p>
 </article>
 
 </section></main>

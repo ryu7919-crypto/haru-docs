@@ -260,6 +260,20 @@ dialog button{margin-top:18px;border:0;border-radius:999px;padding:10px 20px;bac
   .doc-meta{font-size:10.5px}
   a{color:inherit;text-decoration:none}
 }
+/* 자료실 허브 링크 · 마지막 장 CTA (공통) */
+a.hub-link{text-decoration:none;cursor:pointer}
+.hub-link .hl-s{display:none}
+.deck-cta{margin-top:auto;padding-top:12px;font-size:12.5px;line-height:1.5;color:var(--muted,currentColor);text-align:right;opacity:.88;font-weight:600}
+.deck-cta a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+header .tools a.hub-link{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);pointer-events:auto}
+header .tools a.hub-link:hover{transform:translateY(-1px)}
+.deck-cta{margin-top:12px;margin-bottom:0}
+@media (max-width:900px){
+  header .tools a.hub-link{padding:7px 9px;font-size:11.5px;min-height:40px}
+  .hub-link .hl-l{display:none}
+  .hub-link .hl-s{display:inline}
+  .deck-cta{text-align:left;font-size:12px}
+}
 </style>
 <script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>/* 표·가로 스크롤 영역에서 시작했거나 세로로 더 크게 움직인 터치는 장을 넘기지 않는다 */
@@ -277,6 +291,7 @@ if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(d
 <header>
   <div class="brand"><i></i><span>간호·보건계열 실속 비교</span></div>
   <div class="tools">
+<a class="hub-link" href="https://ryu7919-crypto.github.io/haru-docs/" aria-label="하루 한컷 자료실로 돌아가기"><span class="hl-l">← 하루 한컷 자료실</span><span class="hl-s">← 자료실</span></a>
     <button id="themeBtn" type="button" aria-label="낮 밤 전환">🌙 밤 모드</button>
     <button id="detailBtn" type="button">세부 내용 +</button>
     <button id="sourceBtn" type="button">출처</button>
@@ -533,6 +548,7 @@ if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(d
       <p class="src rise">출처: 한국보건의료인국가시험원(국시원) 합격자 발표 — 간호사 제66회(2026)·제65회(2025), 물리치료사·작업치료사·방사선사·임상병리사·치과위생사·보건의료정보관리사 제53·42회(2025), 1급 응급구조사 제32회(2026), 안경사 제37회(2024) · 보건복지부 간호대학 입학정원 발표(2025-02-27) · 한국간호교육평가원 인증 현황(2026년 7월 14일 기준) · 보건복지부·한국간호대학장협의회 졸업예정자 취업 현황 조사(2024년 12월, 응답 19개 대학·졸업예정자 1,707명 중 취업자 578명) · 대학알리미 학과 취업률 공시(2025, 2024년 졸업자) · 원광대 2026학년도 등록금 책정표, 부산대 2025학년도 등록금. 보도 수치는 본문에 시점을 표기했습니다.</p>
       <p class="brand-line rise">자료: <b>하루 한컷</b> · 공공데이터 기반 대학 실속 비교 | 1:1 비교 리포트·상담 문의: <span class="brand-email">ryu7919@gmail.com</span></p>
       <p class="doc-meta rise">공시·발표 기준: 국시원 최근 회차(2024~2026) · 대학알리미 2025 공시(2024년 졸업자) · 등록금 예시 2025~2026 | 수정일 2026-12-21</p>
+    <p class="deck-cta"><a href="https://ryu7919-crypto.github.io/haru-docs/">자료실 전체 보기</a> · <a href="mailto:ryu7919@gmail.com">1:1 실속 비교 리포트 문의</a>(29,900원 / 99,000원)</p>
     </div>
   </section>
 </main>

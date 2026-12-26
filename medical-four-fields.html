@@ -163,6 +163,21 @@ html.m #dots{display:none}html.m #controls{flex-wrap:nowrap;justify-content:spac
 html.m #sidebar{width:100%;padding:24px 20px 40px}html.m #modal .box{padding:28px 20px 22px}
 }
 .tscroll{display:contents}.thint{display:none;margin-top:14px;font-size:13px;font-weight:700;color:var(--accent)}
+/* 자료실 허브 링크 · 마지막 장 CTA (공통) */
+a.hub-link{text-decoration:none;cursor:pointer}
+.hub-link .hl-s{display:none}
+.deck-cta{margin-top:auto;padding-top:12px;font-size:12.5px;line-height:1.5;color:var(--muted,currentColor);text-align:right;opacity:.88;font-weight:600}
+.deck-cta a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.ctl.hub-link{color:var(--ink);text-decoration:none}
+@media (max-width:760px){
+  .ctl.hub-link{min-height:42px}
+  .hub-link .hl-l{display:none}
+  .hub-link .hl-s{display:inline}
+  .deck-cta{text-align:left;font-size:12px}
+}
+html.m .hub-link .hl-l{display:none}
+html.m .hub-link .hl-s{display:inline}
+html.m .deck-cta{text-align:left;font-size:12px}
 </style>
 <script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>/* 표·가로 스크롤 영역에서 시작했거나 세로로 더 크게 움직인 터치는 장을 넘기지 않는다 */
@@ -371,6 +386,7 @@ if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(d
   <p class="note"><b>출처</b> — 국시원·농림축산검역본부 국가시험 발표(2026), 교육부·한국대학교육협의회 대학정보공시(2026년 4월), 각 대학 모집요강. 기준 연도는 각 장에 표기했습니다.</p>
   <p class="brand-line">자료: 하루 한컷 · 공공데이터 기반 대학 실속 비교 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com</p>
   <p class="revision-line">공시 기준: 2026년 4월 대학정보공시 · 2026~2027학년도 모집요강 | 수정일 2026-12-21</p>
+<p class="deck-cta"><a href="https://ryu7919-crypto.github.io/haru-docs/">자료실 전체 보기</a> · <a href="mailto:ryu7919@gmail.com">1:1 실속 비교 리포트 문의</a>(29,900원 / 99,000원)</p>
 </section>
 
 </div></div>
@@ -378,6 +394,7 @@ if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(d
 
 <nav id="controls" aria-label="슬라이드 이동">
   <div class="ctl-group">
+<a class="ctl hub-link" href="https://ryu7919-crypto.github.io/haru-docs/" aria-label="하루 한컷 자료실로 돌아가기"><span class="hl-l">← 하루 한컷 자료실</span><span class="hl-s">← 자료실</span></a>
     <button class="ctl icon" id="prevBtn" type="button" aria-label="이전 장">‹</button>
     <button class="ctl icon" id="nextBtn" type="button" aria-label="다음 장">›</button>
     <span id="pageno">1 / 13</span>

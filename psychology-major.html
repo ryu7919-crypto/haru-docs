@@ -63,6 +63,12 @@ ul.check li::before{content:"✓ ";color:var(--yellow);font-weight:900}
  .card,table,ul.check li,.note{background:#f2f5fa;color:#111}
  .lead,.small,.src,.brand,.note{color:#333}
 }
+/* 자료실 허브 링크 · 마지막 장 CTA (공통) */
+a.hub-link{text-decoration:none;cursor:pointer}
+#toolbar a.hub-link{display:inline-flex;align-items:center;min-height:40px;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:700}
+.deck-cta{margin-top:22px;font-size:15px;line-height:1.5;color:var(--muted)}
+.deck-cta a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media print{.hub-link{display:none}}
 </style>
 
 <script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -80,6 +86,7 @@ if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(d
 <div id="progress"></div><div id="orb1"></div><div id="orb2"></div>
 
 <div id="toolbar">
+<a class="hub-link" href="https://ryu7919-crypto.github.io/haru-docs/" aria-label="하루 한컷 자료실로 돌아가기">← 하루 한컷 자료실</a>
 <button id="themeBtn" title="낮 밤 전환">☀ 낮</button>
 <button id="sideBtn">세부 내용</button>
 <button id="srcBtn">출처</button>
@@ -245,6 +252,7 @@ if(Math.max(Math.abs(dx),Math.abs(dy))>10&&(touchSkip||!(Math.abs(dx)>Math.abs(d
 <p class="lead">경쟁률 9.6:1은 심리학의 인기를, 수련 1~3년과 석사 요건은 전문가가 되는 시간을 말합니다. 두 숫자를 함께 볼 때 학과 선택이 실속 있어집니다.</p>
 <p class="src">출처: 대학알리미 2026 학과별 공시(한국대학교육협의회) · 한국대학교육협의회 대학·학과 표준데이터(2026-03-18) · 한국교육개발원 학과별 졸업 후 상황(2024-12-31) · 교육부·국가데이터처·한국교육개발원 「2024년도 고등교육기관 졸업자 취업통계」 · 교육부·한국대학교육협의회 「2025년 4월 대학정보공시 분석 결과」(전년도 공시) · 한국산업인력공단 큐넷 · 정신건강복지법 시행령 별표 1 · 청소년기본법 시행령 별표 3 · 한국상담심리학회 자격검정 안내. 학원 자체 분석 수치는 사용하지 않았습니다.<br>수정일: 2026-12-21</p>
 <p class="brand">자료: 하루 한컷 · 공공데이터 기반 대학 실속 비교 | 1:1 비교 리포트·상담 문의: ryu7919@gmail.com</p>
+<p class="deck-cta"><a href="https://ryu7919-crypto.github.io/haru-docs/">자료실 전체 보기</a> · <a href="mailto:ryu7919@gmail.com">1:1 실속 비교 리포트 문의</a>(29,900원 / 99,000원)</p>
 </section>
 
 <div id="nav">
