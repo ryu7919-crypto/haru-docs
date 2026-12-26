@@ -455,7 +455,6 @@ go(0);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){buildCharts(cur);});
 })();
 </script>
-<script>/* 작업용 초안 안내: Chart.js가 아직 인라인되지 않은 초안에서만 띠를 보여 줌 (build-deck 후 최종본에서는 안 뜸) */(function(){if(typeof Chart!=='undefined')return;var b=document.createElement('div');b.style.cssText='position:fixed;left:0;right:0;top:0;z-index:9999;background:#b45309;color:#fff;font:700 14px/1.45 \"Segoe UI\",system-ui,sans-serif;padding:8px 16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.25)';b.textContent='작업용 초안이에요. 그래프·폰트가 없어요 — 완성본은 E:\\프로젝트\\HTML문서자동생성 폴더의 _10p.html 을 여세요.';document.body.appendChild(b);})();</script>
 <script>(function(){var g=function(i){return document.getElementById(i)},E=[["2010.7.26", [7500, 6500, 5500, 4000], [2500, 2200, 1900, 1400]], ["2014.1.1", [9500, 8000, 6000, 4500], [3200, 2700, 2000, 1500]], ["2016.3.31", [10000, 8000, 6000, 5000], [3400, 2700, 2000, 1700]], ["2018.9.18", [11000, 10000, 6000, 5000], [3700, 3400, 2000, 1700]], ["2021.5.11", [15000, 13000, 7000, 6000], [5000, 4300, 2300, 2000]], ["2023.2.21", [16500, 14500, 8500, 7500], [5500, 4800, 2800, 2500]]];
 function w(v){v=Math.round(v);var a=Math.floor(v/10000),b=v%10000;return v?((a?a+'억':'')+(a&&b?' ':'')+(b?b.toLocaleString('ko-KR')+'만':'')+'원'):'0원';}
 function u(){var a=+g('s_a').value,e=E[+g('s_e').value],d=+g('r_d').value,v=+g('r_v').value,o=+g('r_o').value,t=e[1][a],l=e[2][a],m=d>t?0:Math.min(d,l),s=m+o,h=v/2,cut=m>0&&s>h;

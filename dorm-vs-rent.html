@@ -510,7 +510,6 @@ go(0);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){buildCharts(cur);});
 })();
 </script>
-<script>/* 작업용 초안 안내: Chart.js가 아직 인라인되지 않은 초안에서만 띠를 보여 줌 (build-deck 후 최종본에서는 안 뜸) */(function(){if(typeof Chart!=='undefined')return;var b=document.createElement('div');b.style.cssText='position:fixed;left:0;right:0;top:0;z-index:9999;background:#b45309;color:#fff;font:700 14px/1.45 \"Segoe UI\",system-ui,sans-serif;padding:8px 16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.25)';b.textContent='작업용 초안이에요. 그래프·폰트가 없어요 — 완성본은 E:\\프로젝트\\HTML문서자동생성 폴더의 _10p.html 을 여세요.';document.body.appendChild(b);})();</script>
 <script>(function(){var g=function(i){return document.getElementById(i)},R=['d','r','m','f','y'];function f(v){return Math.round(v).toLocaleString('ko-KR')+'만원';}
 function u(){var v={};R.forEach(function(k){var e=g('r_'+k);v[k]=parseFloat(e.value);g('o_'+k).textContent=(e.step.indexOf('.')>=0?v[k].toFixed(1):v[k])+e.getAttribute('data-u');});var a=v.d*v.m*v.y,b=(v.r+v.f)*12*v.y,m=Math.max(a,b),x=Math.round(b)-Math.round(a);g('b_d').style.width=a/m*100+'%';g('b_r').style.width=b/m*100+'%';g('v_d').textContent=f(a);g('v_r').textContent=f(b);g('v_g').textContent=f(Math.abs(x));g('v_t').textContent=x>0?'자취가 더 듭니다':x<0?'기숙사가 더 듭니다':'같습니다';}
 R.forEach(function(k){g('r_'+k).addEventListener('input',u);g('r_'+k).addEventListener('change',function(){this.blur();});});u();})();</script>
