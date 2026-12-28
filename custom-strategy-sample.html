@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>지원 전략 리포트 샘플(99,000원)</title>
 <meta name="description" content="가·나·다군 환산점수와 작년 기준선, 추가합격·등록 일정과 4년 총비용을 비교하는 1:1 대학 지원 전략 리포트(99,000원) 샘플입니다.">
@@ -13,13 +13,13 @@
 <style>
 *{box-sizing:border-box}
 :root{
- --bg:#060d1f;--bg2:#0a1730;
- --card:rgba(255,255,255,.045);--card-solid:#0d1c38;
- --ink:#f2f6ff;--muted:#a9bcdc;--faint:#7e93b8;
- --line:rgba(147,197,253,.16);--line-strong:rgba(147,197,253,.32);
- --blue:#3b82f6;--cyan:#22d3ee;--cyan-soft:rgba(34,211,238,.12);
- --green:#34d399;--red:#fb7185;--amber:#fbbf24;
- --grad:linear-gradient(92deg,#38bdf8,#22d3ee 55%,#818cf8);
+ --bg:#FDF9F3;--bg2:#F8EFE2;
+ --card:#FFFDF9;--card-solid:#FFFDF9;
+ --ink:#3B2820;--muted:#6A5445;--faint:#8F7A6A;
+ --line:#EADBC8;--line-strong:#D9C3A8;
+ --blue:#D98E2B;--cyan:#A9620F;--cyan-soft:#FBECD2;
+ --green:#5C7A43;--red:#C25B33;--amber:#D98E2B;
+ --grad:linear-gradient(92deg,#C25B33,#D98E2B 55%,#5C7A43);
  --shadow:0 24px 60px -24px rgba(0,0,0,.65);
 }
 html,body{margin:0;height:100%}
@@ -27,25 +27,25 @@ html{scroll-behavior:smooth}
 body{
  font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
  background:
-  radial-gradient(900px 520px at 85% -10%,rgba(59,130,246,.28),transparent 60%),
-  radial-gradient(760px 480px at -10% 30%,rgba(34,211,238,.14),transparent 60%),
-  radial-gradient(700px 520px at 110% 90%,rgba(129,140,248,.16),transparent 60%),
+  radial-gradient(900px 520px at 85% -10%,rgba(217,142,43,.20),transparent 60%),
+  radial-gradient(760px 480px at -10% 30%,rgba(194,91,51,.10),transparent 60%),
+  radial-gradient(700px 520px at 110% 90%,rgba(92,122,67,.12),transparent 60%),
   linear-gradient(180deg,var(--bg2),var(--bg) 420px);
  background-attachment:fixed;
  color:var(--ink);word-break:keep-all;overflow-wrap:break-word;
  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
-::selection{background:rgba(34,211,238,.35);color:#fff}
+::selection{background:rgba(217,142,43,.35);color:#fff}
 button,a{min-height:44px}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
 
 /* 상단 바 */
 .top{
  position:sticky;top:0;z-index:20;
- background:rgba(6,13,31,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+ background:rgba(253,249,243,.88);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
  border-bottom:1px solid var(--line);
- color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;
+ color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:16px;
  padding:8px clamp(18px,4vw,56px);line-height:1.35;font-weight:700;font-size:clamp(13.5px,2vw,17px);letter-spacing:-.01em;
 }
 .top .count{
@@ -53,8 +53,8 @@ button,a{min-height:44px}
  border:1px solid var(--line-strong);background:var(--cyan-soft);
  padding:5px 14px;border-radius:999px;font-size:.92em;
 }
-.progress{position:sticky;top:57px;z-index:20;height:3px;background:rgba(147,197,253,.12)}
-.progress i{display:block;height:100%;background:var(--grad);border-radius:0 999px 999px 0;box-shadow:0 0 14px rgba(34,211,238,.55);transition:width .45s cubic-bezier(.22,1,.36,1)}
+.progress{position:sticky;top:57px;z-index:20;height:3px;background:#EADBC8}
+.progress i{display:block;height:100%;background:var(--grad);border-radius:0 999px 999px 0;box-shadow:0 0 14px rgba(217,142,43,.55);transition:width .45s cubic-bezier(.22,1,.36,1)}
 
 /* 슬라이드 */
 .deck{position:relative;max-width:1180px;margin:0 auto;padding:clamp(26px,4vw,52px) clamp(16px,4vw,48px) 110px}
@@ -68,42 +68,42 @@ button,a{min-height:44px}
 .kicker{
  display:inline-flex;align-items:center;gap:8px;
  color:var(--cyan);font-weight:800;font-size:clamp(13px,1.8vw,15px);letter-spacing:.02em;
- background:var(--cyan-soft);border:1px solid rgba(34,211,238,.3);
+ background:var(--cyan-soft);border:1px solid #D9C3A8;
  padding:6px 14px;border-radius:999px;margin:0 0 17px;
 }
 .kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
-h1,h2{margin:0;line-height:1.14;letter-spacing:-.035em;color:#fff;font-weight:850}
+h1,h2{margin:0;line-height:1.14;letter-spacing:-.035em;color:var(--ink);font-weight:850}
 h1{font-size:clamp(38px,6.4vw,68px)}
 h2{font-size:clamp(30px,4.8vw,50px)}
 .lead{color:var(--muted);font-size:clamp(16px,2.3vw,21px);line-height:1.58;margin:13px 0 0;max-width:920px;font-weight:500}
-.rule{height:1px;border:0;background:linear-gradient(90deg,var(--cyan),rgba(147,197,253,.25) 45%,transparent);margin:24px 0}
+.rule{height:1px;border:0;background:linear-gradient(90deg,var(--cyan),rgba(217,195,168,.25) 45%,transparent);margin:24px 0}
 
 /* 카드 */
 .grid{display:grid;gap:18px}.g2{grid-template-columns:1.15fr .85fr}.g2e{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
 .card{
- background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+ background:var(--card);
  border:1px solid var(--line);border-radius:24px;
  padding:clamp(20px,2.6vw,30px);box-shadow:var(--shadow);
  transition:transform .25s ease,border-color .25s ease;
 }
 .card:hover{transform:translateY(-3px);border-color:var(--line-strong)}
-.card.soft{background:linear-gradient(160deg,rgba(59,130,246,.18),rgba(34,211,238,.06));border-color:rgba(96,165,250,.3)}
-.card.cream{background:linear-gradient(160deg,rgba(251,191,36,.13),rgba(251,191,36,.04));border-color:rgba(251,191,36,.3)}
-.card h3{margin:0 0 15px;font-size:clamp(20px,2.6vw,26px);color:#fff;letter-spacing:-.02em;font-weight:800}
+.card.soft{background:#FBECD2;border-color:#D9C3A8}
+.card.cream{background:#F9E1D4;border-color:#E5A992}
+.card h3{margin:0 0 15px;font-size:clamp(20px,2.6vw,26px);color:var(--ink);letter-spacing:-.02em;font-weight:800}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:clamp(15.5px,2vw,19px);line-height:1.5;font-weight:550}
 li{display:flex;gap:12px;align-items:flex-start}
-.dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:var(--grad);margin-top:9px;box-shadow:0 0 10px rgba(34,211,238,.7)}
+.dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:var(--grad);margin-top:9px;box-shadow:0 0 10px rgba(217,142,43,.7)}
 .check{color:var(--cyan);font-weight:900}
 .tag{
- display:inline-block;background:var(--cyan-soft);color:var(--cyan);border:1px solid rgba(34,211,238,.35);
+ display:inline-block;background:var(--cyan-soft);color:var(--cyan);border:1px solid #D9C3A8;
  font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px;vertical-align:middle;margin-left:6px;white-space:nowrap;
 }
 .pill{
- display:block;background:rgba(6,13,31,.45);border:1px solid var(--line);border-radius:16px;
- padding:14px 18px;font-weight:800;font-size:17.5px;margin-bottom:10px;color:#fff;letter-spacing:-.01em;
+ display:block;background:#fff;border:1px solid var(--line);border-radius:16px;
+ padding:14px 18px;font-weight:800;font-size:17.5px;margin-bottom:10px;color:var(--ink);letter-spacing:-.01em;
  transition:border-color .2s ease,background .2s ease;
 }
-.pill:hover{border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.08)}
+.pill:hover{border-color:#D98E2B;background:#FBECD2}
 .note{color:var(--faint);font-size:14px;line-height:1.65;margin-top:18px}
 .bigprice{font-size:clamp(32px,5vw,52px);font-weight:900;letter-spacing:-.03em;
  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -111,53 +111,53 @@ li{display:flex;gap:12px;align-items:flex-start}
 /* 표 */
 table{
  width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;
- background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+ background:#fff;
  border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
  font-size:clamp(14px,1.9vw,17.5px);
 }
-th,td{padding:14px 16px;text-align:left;border-bottom:1px solid rgba(147,197,253,.1);line-height:1.45;vertical-align:top}
-th{background:rgba(59,130,246,.16);color:#bfdbfe;font-weight:800;font-size:.92em;letter-spacing:.01em}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid #EADBC8;line-height:1.45;vertical-align:top}
+th{background:#F8EFE2;color:var(--ink);font-weight:800;font-size:.92em;letter-spacing:.01em}
 tr:last-child td{border-bottom:0}
 tbody tr,table tr{transition:background .18s ease}
-table tr:hover td{background:rgba(34,211,238,.05)}
+table tr:hover td{background:#FDF9F3}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
-td b{color:#fff}
+td b{color:var(--ink)}
 .pos{color:var(--green);font-weight:900}.neg{color:var(--red);font-weight:900}.mid{color:var(--amber);font-weight:900}
 .badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap;border:1px solid transparent}
-.b-green{background:rgba(52,211,153,.14);color:#6ee7b7;border-color:rgba(52,211,153,.35)}
-.b-amber{background:rgba(251,191,36,.13);color:#fcd34d;border-color:rgba(251,191,36,.35)}
-.b-red{background:rgba(251,113,133,.13);color:#fda4af;border-color:rgba(251,113,133,.35)}
-.b-blue{background:var(--cyan-soft);color:var(--cyan);border-color:rgba(34,211,238,.35)}
+.b-green{background:#E9F0DD;color:#435D30;border-color:#5C7A43}
+.b-amber{background:#FBECD2;color:#A9620F;border-color:#D98E2B}
+.b-red{background:#F9E1D4;color:#9C4221;border-color:#C25B33}
+.b-blue{background:var(--cyan-soft);color:var(--cyan);border-color:rgba(217,142,43,.35)}
 
 /* 막대 */
 .bar-row{display:grid;grid-template-columns:110px 1fr 92px;gap:14px;align-items:center;margin:18px 0;font-size:16px;font-weight:650}
 .bar-row b{font-size:18px;font-variant-numeric:tabular-nums;text-align:right}
-.bar{height:14px;background:rgba(147,197,253,.13);border-radius:999px;position:relative;overflow:hidden}
-.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--grad);box-shadow:0 0 16px rgba(34,211,238,.45)}
+.bar{height:14px;background:rgba(217,195,168,.13);border-radius:999px;position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--grad);box-shadow:0 0 16px rgba(217,142,43,.45)}
 .bar i.warn{background:linear-gradient(90deg,#f59e0b,#fbbf24);box-shadow:0 0 16px rgba(251,191,36,.4)}
 .bar i.risk{background:linear-gradient(90deg,#f43f5e,#fb7185);box-shadow:0 0 16px rgba(251,113,133,.4)}
 
 /* 타임라인 */
 .timeline{display:grid;gap:0}
 .tl{display:grid;grid-template-columns:170px 28px 1fr;gap:12px;position:relative;padding:15px 0}
-.tl:before{content:"";position:absolute;left:183px;top:42px;bottom:-15px;width:2px;background:linear-gradient(180deg,rgba(34,211,238,.5),rgba(147,197,253,.12))}
+.tl:before{content:"";position:absolute;left:183px;top:42px;bottom:-15px;width:2px;background:linear-gradient(180deg,rgba(217,142,43,.5),rgba(217,195,168,.12))}
 .tl:last-child:before{display:none}
 .tl .date{font-weight:850;color:var(--cyan);text-align:right;font-size:16.5px;padding-top:2px;font-variant-numeric:tabular-nums}
-.tl .pt{width:14px;height:14px;border-radius:50%;background:var(--cyan);margin:6px auto 0;position:relative;z-index:1;box-shadow:0 0 0 5px rgba(34,211,238,.16),0 0 14px rgba(34,211,238,.7)}
-.tl .what{font-size:16.5px;line-height:1.55;color:var(--muted)}.tl .what b{color:#fff;font-size:17.5px}
+.tl .pt{width:14px;height:14px;border-radius:50%;background:var(--cyan);margin:6px auto 0;position:relative;z-index:1;box-shadow:0 0 0 5px rgba(217,142,43,.16),0 0 14px rgba(217,142,43,.7)}
+.tl .what{font-size:16.5px;line-height:1.55;color:var(--muted)}.tl .what b{color:var(--ink);font-size:17.5px}
 
 /* 단계 */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .step{
- background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+ background:var(--card);
  border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);
 }
 .step .n{
  width:38px;height:38px;border-radius:12px;background:var(--grad);color:#04101f;
  display:grid;place-items:center;font-weight:900;font-size:17px;margin-bottom:14px;
- box-shadow:0 8px 20px -6px rgba(34,211,238,.6);
+ box-shadow:0 8px 20px -6px rgba(217,142,43,.6);
 }
-.step p{margin:0;line-height:1.6;font-size:15.5px;color:var(--muted)}.step p b{color:#fff;font-size:16.5px}
+.step p{margin:0;line-height:1.6;font-size:15.5px;color:var(--muted)}.step p b{color:var(--ink);font-size:16.5px}
 
 /* 버튼 */
 .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
@@ -166,40 +166,40 @@ td b{color:#fff}
  padding:14px 28px;border-radius:16px;font-weight:850;font-size:17.5px;text-decoration:none;
  letter-spacing:-.01em;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease;
 }
-.btn.primary{background:var(--grad);color:#04101f;border:1px solid transparent;box-shadow:0 14px 34px -12px rgba(34,211,238,.65)}
-.btn.primary:hover{transform:translateY(-2px);box-shadow:0 20px 40px -12px rgba(34,211,238,.75)}
-.btn.ghost{background:rgba(255,255,255,.04);color:#fff;border:1px solid var(--line-strong)}
-.btn.ghost:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.6);background:rgba(34,211,238,.08)}
+.btn.primary{background:var(--grad);color:#FFFDF9;border:1px solid transparent;box-shadow:0 14px 34px -12px rgba(217,142,43,.65)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 20px 40px -12px rgba(217,142,43,.75)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line-strong)}
+.btn.ghost:hover{transform:translateY(-2px);border-color:rgba(217,142,43,.6);background:rgba(217,142,43,.08)}
 
 /* 하단 내비 */
 .nav{
  position:fixed;left:0;right:0;bottom:0;z-index:20;
- background:rgba(6,13,31,.78);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+ background:rgba(253,249,243,.9);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
  border-top:1px solid var(--line);
  padding:10px clamp(16px,4vw,48px) calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
 }
 .nav-in{max-width:1084px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .nav button{
- border:1px solid var(--line-strong);background:rgba(255,255,255,.05);color:#fff;
+ border:1px solid var(--line-strong);background:#fff;color:var(--ink);
  border-radius:14px;padding:11px 24px;font-size:15.5px;font-weight:800;cursor:pointer;min-width:108px;
  font-family:inherit;transition:background .2s ease,border-color .2s ease,transform .2s ease;
 }
-.nav button:hover:not(:disabled){background:rgba(34,211,238,.12);border-color:rgba(34,211,238,.55)}
+.nav button:hover:not(:disabled){background:rgba(217,142,43,.12);border-color:rgba(217,142,43,.55)}
 .nav button:active:not(:disabled){transform:scale(.97)}
 .nav button:disabled{opacity:.3;cursor:default}
 .dots{display:flex;gap:7px;flex-wrap:nowrap;justify-content:center;align-items:center}
-.nav .dots button{min-width:8px;width:8px;height:8px;min-height:8px;padding:0;border-radius:999px;border:0;background:rgba(147,197,253,.35);cursor:pointer;flex:0 0 auto;transition:width .3s ease,background .3s ease}
-.dots button.on{width:26px;background:var(--cyan);box-shadow:0 0 10px rgba(34,211,238,.7)}
+.nav .dots button{min-width:8px;width:8px;height:8px;min-height:8px;padding:0;border-radius:999px;border:0;background:rgba(217,195,168,.35);cursor:pointer;flex:0 0 auto;transition:width .3s ease,background .3s ease}
+.dots button.on{width:26px;background:var(--cyan);box-shadow:0 0 10px rgba(217,142,43,.7)}
 .foot{color:var(--faint);font-size:13.5px;line-height:1.6;margin-top:22px}
 
 /* 허브 복귀 링크 · 표 래퍼 · 마지막 장 CTA */
 .hub-link{
  flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;
  color:var(--cyan);text-decoration:none;white-space:nowrap;
- border:1px solid rgba(34,211,238,.35);background:var(--cyan-soft);
+ border:1px solid #D9C3A8;background:var(--cyan-soft);
  padding:6px 14px;border-radius:999px;transition:border-color .2s ease,background .2s ease;
 }
-.hub-link:hover{border-color:rgba(34,211,238,.65);background:rgba(34,211,238,.18)}
+.hub-link:hover{border-color:rgba(217,142,43,.65);background:rgba(217,142,43,.18)}
 .top-title{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .count{flex:0 0 auto}
 .grid>*{min-width:0}
@@ -285,12 +285,20 @@ td b{color:#fff}
  .dots{gap:5px}
  .nav button{min-width:78px;font-size:14.5px}
 }
+
+/* 2026-12-29 통합 기준: 3x3·경고·부록 */
+.warn{background:#F9E1D4;border:1px solid #E5A992;border-left:5px solid #C25B33;border-radius:16px;padding:15px 17px;margin:18px 0;color:var(--ink)}
+.warn strong{color:#9C4221}.keybox{background:#FBECD2;border-left:5px solid #D98E2B;border-radius:16px;padding:15px 17px;margin:18px 0;color:var(--ink)}
+.matrix{border-spacing:7px;background:transparent;border:0;box-shadow:none;table-layout:fixed}.matrix th,.matrix td{border:1px solid var(--line);border-radius:13px;background:#fff}.matrix .gun{width:64px;text-align:center;background:#F4E9DC}.matrix .th-chal{background:#F9E1D4;color:#9C4221;border-top:3px solid #C25B33}.matrix .th-fit{background:#FBECD2;color:#A9620F;border-top:3px solid #D98E2B}.matrix .th-safe{background:#E9F0DD;color:#435D30;border-top:3px solid #5C7A43}.matrix .cell.chal{border-top:3px solid #C25B33}.matrix .cell.fit{border-top:3px solid #D98E2B}.matrix .cell.safe{border-top:3px solid #5C7A43}.matrix .rec{box-shadow:0 0 0 2px var(--ink) inset}.uni{font-weight:800;margin:6px 0 3px}.meta{color:var(--muted);font-size:.82em}.b-rec{background:var(--ink);color:#FFFDF9;border-color:var(--ink)}
+.mobile-cards{display:none;gap:12px}.gun-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}.gun-card h3{margin:0 0 8px}.slot{border:1px solid var(--line);border-radius:12px;padding:11px;margin-top:8px}.slot.chal{border-left:4px solid #C25B33}.slot.fit{border-left:4px solid #D98E2B}.slot.safe{border-left:4px solid #5C7A43}.slot.rec{box-shadow:0 0 0 2px var(--ink) inset}
+details{background:#FDF9F3;border:1px solid var(--line);border-radius:16px;padding:15px 17px}summary{font-weight:800;cursor:pointer;color:var(--ink)}
+@media(max-width:719px){.matrix-wrap{display:none}.mobile-cards{display:grid}.deck{overflow-x:hidden}.table-wrap{overflow-x:auto;max-width:100%}table{min-width:0}}
 </style>
 <script data-goatcounter="https://ryu-haru-docs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-<header class="top"><a class="hub-link" href="https://ryu7919-crypto.github.io/haru-docs/">← 하루 한컷 자료실</a><span class="top-title">공공데이터 기반 1:1 대학 지원 전략 리포트</span><span class="count" id="count">01 / 09</span></header>
-<div class="progress"><i id="bar" style="width:11.1%"></i></div>
+<header class="top"><a class="hub-link" href="https://ryu7919-crypto.github.io/haru-docs/">← 하루 한컷 자료실</a><span class="top-title">공공데이터 기반 1:1 대학 지원 전략 리포트</span><span class="count" id="count">01 / 11</span></header>
+<div class="progress"><i id="bar" style="width:9.1%"></i></div>
 
 <main class="deck" id="deck">
 
@@ -298,20 +306,21 @@ td b{color:#fff}
 <section class="slide active">
  <p class="kicker">완료 리포트 표지 · 구성</p>
  <h1>지원 전략 리포트 샘플(99,000원)</h1>
- <p class="lead">지원한 가·나·다군을 환산점수와 작년 기준선으로 비교하고, 추가합격·등록 일정까지 한 번에 정리합니다.</p>
+ <p class="lead">수시이월 확정 모집인원을 반영하고, 원서접수 전날 1회 다시 확인합니다. 가·나·다군을 도전·적정·안정 3×3으로 나눠 무안정 조합을 피할 수 있게 정리합니다.</p>
+ <div class="keybox"><strong>수시이월 확정 반영 + 원서접수 전날 1회 재확인 포함</strong> (2027-01-07까지 신청)<br>군별 도전·적정·안정 3×3 요약으로 안정·적정 1곳 이상 포함을 원칙으로 합니다.</div>
  <div class="rule"></div>
  <div class="grid g2">
   <div class="card"><h3>리포트에 포함되는 내용</h3>
    <ul>
     <li><span class="dot"></span><span>가·나·다군 추천 조합과 군별 대안</span></li>
     <li><span class="dot"></span><span>대학별 환산점수와 작년 기준선 대비 위치</span></li>
-    <li><span class="dot"></span><span>상향·안정·보험 시나리오별 장단점</span></li>
+    <li><span class="dot"></span><span>군별 도전·적정·안정 3×3 요약과 추천 조합</span></li>
     <li><span class="dot"></span><span>발표·등록·추가합격 일정 타임라인</span></li>
     <li><span class="dot"></span><span>등록금·기숙사·장학금 반영 4년 총비용</span></li>
     <li><span class="dot"></span><span>최종 추천 3안과 선택 근거</span></li>
    </ul></div>
   <div class="card soft"><h3>전달 형태</h3>
-   <span class="pill">모바일 스크롤본</span><span class="pill">슬라이드본</span><span class="pill">요약 결론표</span><span class="pill">일정표 1장</span>
+   <span class="pill">모바일 스크롤본</span><span class="pill">슬라이드본</span><span class="pill">3×3 요약표</span><span class="pill">일정표 1장</span>
    <p class="note">접수 순 2~3일 내 전달합니다.</p></div>
  </div>
  <p class="foot">이 샘플의 학생·대학·수치는 모두 가상 예시입니다. 실제 리포트는 공공데이터와 모집요강 원문으로 계산합니다.</p>
@@ -337,14 +346,34 @@ td b{color:#fff}
     <tr><td>후보 범위</td><td>맞춤 후보 5곳</td><td>가·나·다군 조합</td></tr>
     <tr><td>점수 분석</td><td>기준선 참고</td><td>환산점수·기준선 대조</td></tr>
     <tr><td>비용·결과</td><td>4년 비용·취업·장학금</td><td>4년 비용·장학금 요약</td></tr>
-    <tr><td>일정 안내</td><td>—</td><td>추가합격·등록 일정표</td></tr>
+    <tr><td>일정 안내</td><td>—</td><td>A안(~1/7) 수시이월 확정 반영 + 전날 1회 재확인<br>B안(1/8~) 추가합격·등록 일정 안내</td></tr>
    </table></div>
-   <p class="note">1월 8일 이후 새 문의는 원서접수 전날 재확인 대신 추가합격·등록 일정 안내를 드립니다. 가격은 99,000원으로 같습니다.</p>
+   <p class="note">2027년 1월 7일까지 신청하시면 수시이월 확정 반영과 원서접수 전날 1회 재확인을 포함합니다. 1월 8일 이후 새 문의는 추가합격·등록 일정 안내로 전환되며, 전날 재확인은 약속하지 않습니다.</p>
   </div>
  </div>
 </section>
 
-<!-- 3 조합표 -->
+<!-- 3 3x3 요약 -->
+<section class="slide">
+ <p class="kicker">군별 도전 · 적정 · 안정</p>
+ <h2>무안정 조합을 피하는 3×3 요약</h2>
+ <p class="lead">추천 조합은 도전 1곳, 적정 1곳, 안정 1곳으로 구성한 가상 예시입니다.</p>
+ <!-- 조건 주석: 아래 경고박스는 고객이 희망 대학만으로 도전권 3곳을 원하는 전원 도전권 구성일 때만 표시합니다. 안정·적정이 포함된 일반 고객 리포트에서는 경고박스를 삭제합니다. -->
+ <div class="warn"><strong>전원 도전권 구성 — 전멸 위험 유의</strong><br>희망 대학만으로 도전권 3곳을 구성하면 모두 떨어질 위험이 커집니다. 이 경우 아래 군별 적정·안정 대안을 함께 확인해 주세요.</div>
+ <div class="matrix-wrap"><table class="matrix" aria-label="군별 도전 적정 안정 3x3 요약"><thead><tr><th class="gun">군</th><th class="th-chal">도전</th><th class="th-fit">적정</th><th class="th-safe">안정</th></tr></thead><tbody>
+ <tr><th class="gun">가군</th><td class="cell chal rec"><span class="badge b-rec">추천</span> <span class="badge b-red">도전</span><div class="uni">A대학교(서울캠퍼스) / 수능위주(일반전형) / 경영학부</div><div class="meta">환산 000.00 · 기준선 000.00 · 모집 00명(이월 반영)</div></td><td class="cell fit"><span class="badge b-amber">적정</span><div class="uni">B대학교(서울캠퍼스) / 수능위주(일반전형) / 경영학부</div><div class="meta">환산 000.00 · 기준선 000.00 · 모집 00명</div></td><td class="cell safe"><span class="badge b-green">안정</span><div class="uni">C대학교(서울캠퍼스) / 수능위주(일반전형) / 경영학부</div><div class="meta">환산 000.00 · 기준선 000.00 · 모집 00명</div></td></tr>
+ <tr><th class="gun">나군</th><td class="cell chal"><span class="badge b-red">도전</span><div class="uni">D대학교(서울캠퍼스) / 수능위주(일반전형) / 경제학부</div><div class="meta">환산 000.00 · 기준선 000.00 · 모집 00명</div></td><td class="cell fit rec"><span class="badge b-rec">추천</span> <span class="badge b-amber">적정</span><div class="uni">E대학교(서울캠퍼스) / 수능위주(일반전형) / 경제학부</div><div class="meta">환산 000.00 · 기준선 000.00 · 모집 00명</div></td><td class="cell safe"><span class="badge b-green">안정</span><div class="uni">F대학교(서울캠퍼스) / 수능위주(일반전형) / 경제학부</div><div class="meta">환산 000.00 · 기준선 000.00 · 모집 00명</div></td></tr>
+ <tr><th class="gun">다군</th><td class="cell chal"><span class="badge b-red">도전</span><div class="uni">G대학교(서울캠퍼스) / 수능위주(일반전형) / 행정학과</div><div class="meta">환산 000.00 · 기준선 000.00 · 모집 00명</div></td><td class="cell fit"><span class="badge b-amber">적정</span><div class="uni">H대학교(서울캠퍼스) / 수능위주(일반전형) / 행정학과</div><div class="meta">환산 000.00 · 기준선 000.00 · 모집 00명</div></td><td class="cell safe rec"><span class="badge b-rec">추천</span> <span class="badge b-green">안정</span><div class="uni">I대학교(서울캠퍼스) / 수능위주(일반전형) / 행정학과</div><div class="meta">환산 000.00 · 기준선 000.00 · 모집 00명</div></td></tr>
+ </tbody></table></div>
+ <div class="mobile-cards">
+  <div class="gun-card"><h3>가군</h3><div class="slot chal rec"><span class="badge b-rec">추천</span> <span class="badge b-red">도전</span><div class="uni">A대학교(서울캠퍼스) / 수능위주(일반전형) / 경영학부</div><div class="meta">환산 000.00 · 기준선 000.00 · 모집 00명</div></div><div class="slot fit"><span class="badge b-amber">적정</span><div class="uni">B대학교(서울캠퍼스) / 수능위주(일반전형) / 경영학부</div><div class="meta">환산 000.00 · 기준선 000.00 · 모집 00명</div></div><div class="slot safe"><span class="badge b-green">안정</span><div class="uni">C대학교(서울캠퍼스) / 수능위주(일반전형) / 경영학부</div><div class="meta">환산 000.00 · 기준선 000.00 · 모집 00명</div></div></div>
+  <div class="gun-card"><h3>나군</h3><div class="slot chal"><span class="badge b-red">도전</span><div class="uni">D대학교(서울캠퍼스) / 수능위주(일반전형) / 경제학부</div><div class="meta">환산 000.00 · 기준선 000.00 · 모집 00명</div></div><div class="slot fit rec"><span class="badge b-rec">추천</span> <span class="badge b-amber">적정</span><div class="uni">E대학교(서울캠퍼스) / 수능위주(일반전형) / 경제학부</div><div class="meta">환산 000.00 · 기준선 000.00 · 모집 00명</div></div><div class="slot safe"><span class="badge b-green">안정</span><div class="uni">F대학교(서울캠퍼스) / 수능위주(일반전형) / 경제학부</div><div class="meta">환산 000.00 · 기준선 000.00 · 모집 00명</div></div></div>
+  <div class="gun-card"><h3>다군</h3><div class="slot chal"><span class="badge b-red">도전</span><div class="uni">G대학교(서울캠퍼스) / 수능위주(일반전형) / 행정학과</div><div class="meta">환산 000.00 · 기준선 000.00 · 모집 00명</div></div><div class="slot fit"><span class="badge b-amber">적정</span><div class="uni">H대학교(서울캠퍼스) / 수능위주(일반전형) / 행정학과</div><div class="meta">환산 000.00 · 기준선 000.00 · 모집 00명</div></div><div class="slot safe rec"><span class="badge b-rec">추천</span> <span class="badge b-green">안정</span><div class="uni">I대학교(서울캠퍼스) / 수능위주(일반전형) / 행정학과</div><div class="meta">환산 000.00 · 기준선 000.00 · 모집 00명</div></div></div>
+ </div>
+ <p class="foot">산업대학·전문대학 별도 카드는 해당 지역 출신이거나 통학·기숙사가 가능할 때 3×3 아래 별도 줄로 검토합니다.</p>
+</section>
+
+<!-- 4 조합표 -->
 <section class="slide">
  <p class="kicker">가·나·다군 조합</p>
  <h2>한 군이 흔들려도, 다른 군이 받쳐 주는 조합</h2>
@@ -352,7 +381,7 @@ td b{color:#fff}
  <div class="rule"></div>
  <div class="table-wrap"><table>
   <tr><th>군</th><th>지원 대학·학과 <span class="tag">가상</span></th><th class="num">모집인원</th><th class="num">작년 70%컷 기준선</th><th>역할</th></tr>
-  <tr><td><b>가군</b></td><td>A대학교 경영학과</td><td class="num">42명</td><td class="num">384.2점</td><td><span class="badge b-red">상향</span></td></tr>
+  <tr><td><b>가군</b></td><td>A대학교 경영학과</td><td class="num">42명</td><td class="num">384.2점</td><td><span class="badge b-red">도전</span></td></tr>
   <tr><td><b>나군</b></td><td>B대학교 경영학과</td><td class="num">68명</td><td class="num">371.5점</td><td><span class="badge b-amber">적정</span></td></tr>
   <tr><td><b>다군</b></td><td>C대학교 경영학과</td><td class="num">55명</td><td class="num">358.9점</td><td><span class="badge b-green">안정</span></td></tr>
  </table></div>
@@ -470,7 +499,28 @@ td b{color:#fff}
  <p class="foot">대학명과 조합은 가상 예시입니다. 실제 리포트에서는 각 안의 환산점수 차이와 4년 비용을 함께 놓고 추천 이유를 적습니다.</p>
 </section>
 
-<!-- 9 신청·보안 -->
+<!-- 10 필수요소·부록 -->
+<section class="slide">
+ <p class="kicker">필수 전형요소 · 부록</p>
+ <h2>확인 가능한 항목은 채우고, 비공개만 구분합니다</h2>
+ <p class="lead">공식 모집요강·입결에서 확인 가능한 항목은 발송 전까지 채웁니다. 대학이 실제로 공개하지 않는 항목만 “대학 공식 비공개”로 표기합니다.</p>
+ <div class="rule"></div>
+ <div class="table-wrap"><table>
+  <tr><th>추천 후보</th><th>학교폭력</th><th>한국사</th><th>제2외국어/한문</th><th>동점자</th></tr>
+  <tr><td>A대학교(서울캠퍼스) / 수능위주(일반전형) / 경영학부</td><td>공식 기준 표기</td><td>가산·감점·미응시 기준 표기</td><td>탐구 대체 여부 표기</td><td>공식 순서 표기</td></tr>
+  <tr><td>E대학교(서울캠퍼스) / 수능위주(일반전형) / 경제학부</td><td>공식 기준 표기</td><td>가산·감점·미응시 기준 표기</td><td>탐구 대체 여부 표기</td><td>공식 순서 표기</td></tr>
+  <tr><td>I대학교(서울캠퍼스) / 수능위주(일반전형) / 행정학과</td><td>공식 기준 표기</td><td>가산·감점·미응시 기준 표기</td><td>탐구 대체 여부 표기</td><td>공식 순서 표기</td></tr>
+ </table></div>
+ <details style="margin-top:20px"><summary>부록 펼치기 — 스나이핑 참고 후보와 교차 확인</summary>
+  <div class="warn"><strong>세 장 중 한 장 안에서만 검토하세요.</strong> 스나이핑 후보만으로 세 장을 모두 채우지 않습니다.</div>
+  <div class="table-wrap"><table><tr><th>군</th><th>후보</th><th>전년·재작년 기준선</th><th>교차 확인</th></tr>
+  <tr><td>가군</td><td>J대학교(서울캠퍼스) / 수능위주(일반전형) / 경영학부</td><td>000.00 / 000.00</td><td>출처 확인 시에만 보수적·낙관적 차이 1줄</td></tr>
+  <tr><td>나군</td><td>K대학교(서울캠퍼스) / 수능위주(일반전형) / 경제학부</td><td>000.00 / 000.00</td><td>출처 확인 시에만 보수적·낙관적 차이 1줄</td></tr>
+  <tr><td>다군</td><td>L대학교(서울캠퍼스) / 수능위주(일반전형) / 행정학과</td><td>000.00 / 000.00</td><td>출처 확인 시에만 보수적·낙관적 차이 1줄</td></tr></table></div>
+ </details>
+</section>
+
+<!-- 11 신청·보안 -->
 <section class="slide slide-final">
  <p class="kicker">신청 절차 · 보안 안내</p>
  <h2>숫자만 적어 주시면, 나머지는 저희가 정리합니다</h2>
